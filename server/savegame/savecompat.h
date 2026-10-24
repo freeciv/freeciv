@@ -207,7 +207,6 @@ int ascii_hex2bin(char ch, int halfbyte);
 
 int char2num(char ch);
 
-enum ai_level ai_level_convert(int old_level);
 enum barbarian_type barb_type_convert(int old_type);
 
 /* Old savegames might have padding up to this amount of trade routes */

@@ -2760,35 +2760,6 @@ static void compat_post_load_dev(struct loaddata *loading)
 #endif /* FREECIV_DEV_SAVE_COMPAT */
 
 /************************************************************************//**
-  Convert old ai level value to ai_level
-****************************************************************************/
-enum ai_level ai_level_convert(int old_level)
-{
-  switch (old_level) {
-  case 1:
-    return AI_LEVEL_AWAY;
-  case 2:
-    return AI_LEVEL_NOVICE;
-  case 3:
-    return AI_LEVEL_EASY;
-  case 5:
-    return AI_LEVEL_NORMAL;
-  case 7:
-    return AI_LEVEL_HARD;
-  case 8:
-    return AI_LEVEL_CHEATING;
-  case 10:
-#ifdef FREECIV_DEBUG
-    return AI_LEVEL_EXPERIMENTAL;
-#else  /* FREECIV_DEBUG */
-    return AI_LEVEL_HARD;
-#endif /* FREECIV_DEBUG */
-  }
-
-  return ai_level_invalid();
-}
-
-/************************************************************************//**
   Convert old barbarian type value to barbarian_type
 ****************************************************************************/
 enum barbarian_type barb_type_convert(int old_type)
