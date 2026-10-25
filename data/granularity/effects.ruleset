@@ -130,6 +130,10 @@ value   = 100
 type    = "Ceasefire_Length_Pct"
 value   = 100
 
+[effect_contact_len_pct]
+type    = "Contact_Length_Pct"
+value   = 100
+
 [effect_tile_land_workable]
 type    = "Tile_Workable"
 value   = 1

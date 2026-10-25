@@ -168,6 +168,7 @@ values
   TILE_CLAIMABLE                    "Tile_Claimable"
   ARMISTICE_LENGTH_PCT              "Armistice_Length_Pct"
   CEASEFIRE_LENGTH_PCT              "Ceasefire_Length_Pct"
+  CONTACT_LENGTH_PCT                "Contact_Length_Pct"
   USER_EFFECT_1                     "User_Effect_1"
   USER_EFFECT_2                     "User_Effect_2"
   USER_EFFECT_3                     "User_Effect_3"

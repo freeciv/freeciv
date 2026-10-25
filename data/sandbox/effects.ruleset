@@ -4038,6 +4038,10 @@ value   = 100
 type    = "Ceasefire_Length_Pct"
 value   = 100
 
+[effect_contact_len_pct]
+type    = "Contact_Length_Pct"
+value   = 100
+
 ; Cities can always work tiles
 [effect_tile_workable]
 type    = "Tile_Workable"

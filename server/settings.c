@@ -2771,7 +2771,8 @@ static struct setting settings[] = {
           N_("Turns until player contact is lost"),
           N_("Players may meet for diplomacy this number of turns "
              "after their units have last met, even when they do not have "
-             "an embassy. If set to zero, then players cannot meet unless "
+             "an embassy. This is a base value, which ruleset may adjust. "
+             "If set to zero, then players cannot meet unless "
              "they have an embassy."),
           nullptr, nullptr, nullptr,
           GAME_MIN_CONTACTTURNS, GAME_MAX_CONTACTTURNS,

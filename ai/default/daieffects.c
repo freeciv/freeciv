@@ -625,6 +625,7 @@ adv_want dai_effect_value(struct player *pplayer,
   case EFT_SHIELD2GOLD_PCT:
   case EFT_ARMISTICE_LENGTH_PCT:
   case EFT_CEASEFIRE_LENGTH_PCT:
+  case EFT_CONTACT_LENGTH_PCT:
     break;
     /* This has no effect for AI */
   case EFT_VISIBLE_WALLS:

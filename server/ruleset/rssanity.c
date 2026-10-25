@@ -54,6 +54,7 @@ enum effect_type req_base_effects_3_4[] =
   {
     EFT_ARMISTICE_LENGTH_PCT,
     EFT_CEASEFIRE_LENGTH_PCT,
+    EFT_CONTACT_LENGTH_PCT,
     EFT_COUNT
   };
 

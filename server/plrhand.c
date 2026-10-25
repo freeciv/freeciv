@@ -2319,8 +2319,33 @@ void make_contact(struct player *pplayer1, struct player *pplayer2,
 
   if (get_player_bonus(pplayer1, EFT_NO_DIPLOMACY) <= 0
       && get_player_bonus(pplayer2, EFT_NO_DIPLOMACY) <= 0) {
-    ds_plr1plr2->contact_turns_left = game.server.contactturns;
-    ds_plr2plr1->contact_turns_left = game.server.contactturns;
+    int ct_1, ct_2;
+    int contact_turns;
+
+    if (game.server.contactturns == 0) {
+      contact_turns = 0;
+    } else {
+      ct_1 = get_target_bonus_effects(nullptr,
+                                      &(const struct req_context) {
+                                        .player = pplayer1,
+                                      },
+                                      &(const struct req_context) {
+                                        .player = pplayer2,
+                                      }, EFT_CONTACT_LENGTH_PCT);
+      ct_2 = get_target_bonus_effects(nullptr,
+                                      &(const struct req_context) {
+                                        .player = pplayer2,
+                                      },
+                                      &(const struct req_context) {
+                                        .player = pplayer1,
+                                      }, EFT_CONTACT_LENGTH_PCT);
+      contact_turns
+        = game.server.contactturns * MIN(ct_1, ct_2) / 100;
+      contact_turns = MAX(1, contact_turns);
+    }
+
+    ds_plr1plr2->contact_turns_left = contact_turns;
+    ds_plr2plr1->contact_turns_left = contact_turns;
   }
   if (ds_plr1plr2->type == DS_NO_CONTACT) {
     enum diplstate_type new_state = get_default_diplstate(pplayer1,

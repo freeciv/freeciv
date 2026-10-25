@@ -746,6 +746,10 @@ value   = 100
 type    = "Ceasefire_Length_Pct"
 value   = 100
 
+[effect_contact_len_pct]
+type    = "Contact_Length_Pct"
+value   = 100
+
 [effect_mood_center]
 type    = "Make_Content"
 value	= 3
