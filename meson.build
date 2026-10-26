@@ -1336,7 +1336,7 @@ rs_upgrade = custom_target('rs_upgrade', output: 'rulesets_upgrade.sh',
                                      '@OUTPUT@'],
                            depends: rs_save)
 
-if host_system == 'windows'
+if threads == 'tinycthread'
   tinycthr_files = files('dependencies/tinycthread/fc_tinycthread.c')
 else
   tinycthr_files = files()
