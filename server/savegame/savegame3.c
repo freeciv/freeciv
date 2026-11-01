@@ -6877,6 +6877,17 @@ static void sg_save_player_units(struct savedata *saving,
       secfile_insert_int(saving->file, 0, "%s.goto_y", buf);
     }
 
+    if (punit->server.scout_vision != nullptr) {
+      index_to_native_pos(&nat_x, &nat_y,
+                          tile_index(punit->server.scout_vision->tile));
+      secfile_insert_int(saving->file, nat_x, "%s.scout_x", buf);
+      secfile_insert_int(saving->file, nat_y, "%s.scout_y", buf);
+    } else {
+      /* Set this values to allow saving it as table. */
+      secfile_insert_int(saving->file, -1, "%s.scout_x", buf);
+      secfile_insert_int(saving->file, -1, "%s.scout_y", buf);
+    }
+
     secfile_insert_int(saving->file, punit->ssa_controller,
                         "%s.server_side_agent", buf);
 

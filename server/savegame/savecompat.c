@@ -2655,6 +2655,20 @@ static void compat_load_030400(struct loaddata *loading,
       secfile_entry_ignore(loading->file, "player%d.c%d.allow_specialists",
                            plrno, cnro);
     }
+
+    if (format_class != SAVEGAME_2) {
+      int nunits = secfile_lookup_int_default(loading->file, 0,
+                                              "player%d.nunits",
+                                              plrno);
+      int unro;
+
+      for (unro = 0; unro < nunits; unro++) {
+        secfile_insert_int(loading->file, -1, "player%d.u%d.scout_x",
+                           plrno, unro);
+        secfile_insert_int(loading->file, -1, "player%d.u%d.scout_y",
+                           plrno, unro);
+      }
+    }
   } player_slots_iterate_end;
 }
 
@@ -2684,6 +2698,8 @@ static void compat_load_dev(struct loaddata *loading)
       int plrno = player_slot_index(pslot);
       int ncities;
       int cnro;
+      int nunits;
+      int unro;
 
       if (secfile_section_lookup(loading->file, "player%d", plrno) == nullptr) {
         continue;
@@ -2695,6 +2711,20 @@ static void compat_load_dev(struct loaddata *loading)
       for (cnro = 0; cnro < ncities; cnro++) {
         secfile_entry_ignore(loading->file, "player%d.c%d.allow_specialists",
                              plrno, cnro);
+      }
+
+      nunits = secfile_lookup_int_default(loading->file, 0,
+                                          "player%d.nunits",
+                                          plrno);
+
+      for (unro = 0; unro < nunits; unro++) {
+        if (secfile_entry_lookup(loading->file, "player%d.u%d.scout_x",
+                                 plrno, unro) == nullptr) {
+          secfile_insert_int(loading->file, -1, "player%d.u%d.scout_x",
+                             plrno, unro);
+          secfile_insert_int(loading->file, -1, "player%d.u%d.scout_y",
+                             plrno, unro);
+        }
       }
     } player_slots_iterate_end;
 
