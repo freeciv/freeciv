@@ -1420,7 +1420,6 @@ static void dai_go_to_war(struct ai_type *ait, struct player *pplayer,
       pplayer->government = real_gov;
       handle_player_change_government(pplayer,
                                       game.info.government_during_revolution_id);
-      def_ai_player_data(pplayer, ait)->diplomacy.war_target = target;
       return;
     } else {
       /* There would be Senate even during revolution. Better not to revolt for nothing */
@@ -1445,20 +1444,19 @@ static void dai_go_to_war(struct ai_type *ait, struct player *pplayer,
 **********************************************************************/
 void dai_revolution_start(struct ai_type *ait, struct player *pplayer)
 {
-  struct ai_plr *data = def_ai_player_data(pplayer, ait);
+  players_iterate_alive(opponent) {
+    struct ai_dip_intel *adip = dai_diplomacy_get(ait, pplayer, opponent);
 
-  if (data->diplomacy.war_target != NULL) {
-    /* Target might have died since it was set. */
-    if (data->diplomacy.war_target->is_alive) {
-      if (gives_shared_vision(pplayer, data->diplomacy.war_target)) {
-        remove_shared_vision(pplayer, data->diplomacy.war_target);
+    if (adip->countdown < -1 && !pplayers_at_war(pplayer, opponent)) {
+      /* We were waiting for opportunity to declare war without
+       * the senate intervening. */
+      if (gives_shared_vision(pplayer, opponent)) {
+        remove_shared_vision(pplayer, opponent);
       }
 
-      dai_declare_war(ait, pplayer, data->diplomacy.war_target);
+      dai_declare_war(ait, pplayer, opponent);
     }
-
-    data->diplomacy.war_target = NULL;
-  }
+  } players_iterate_alive_end;
 }
 
 /******************************************************************//**
