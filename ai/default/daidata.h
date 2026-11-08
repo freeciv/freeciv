@@ -94,7 +94,6 @@ struct ai_plr
     char love_incr;           /* Modify love with this fixed amount */
     int req_love_for_peace;
     int req_love_for_alliance;
-    struct player *war_target;
   } diplomacy;
 
   /* Cache map for AI settlers; defined in daisettler.c. */
