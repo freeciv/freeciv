@@ -483,7 +483,6 @@ PACKET_TILE_INFO = 15; sc, lsend, is-game-info
   STRING label[MAX_LEN_MAP_LABEL];
 end
 
-# The variables in the packet are listed in alphabetical order.
 PACKET_GAME_INFO = 16; sc, is-info
   UINT8 add_to_size_limit;
   PLAYER aifill;
