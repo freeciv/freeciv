@@ -139,9 +139,9 @@ extern const char forced_tileset_name[];
 static int last_turn = 0;
 
 /* Refresh the action selection dialog */
-#define REQEST_BACKGROUND_REFRESH (1)
+#define REQUEST_BACKGROUND_REFRESH (1)
 /* Get possible actions for fast auto attack. */
-#define REQEST_BACKGROUND_FAST_AUTO_ATTACK (2)
+#define REQUEST_BACKGROUND_FAST_AUTO_ATTACK (2)
 
 /* A unit will auto attack with the following actions. */
 const action_id auto_attack_actions[] = {
@@ -987,7 +987,7 @@ void handle_city_info(const struct packet_city_info *packet)
                                   action_selection_target_unit(),
                                   city_tile(pcity)->index,
                                   action_selection_target_extra(),
-                                  REQEST_BACKGROUND_REFRESH);
+                                  REQUEST_BACKGROUND_REFRESH);
   }
 
   if (gui_options.draw_city_trade_routes
@@ -1691,7 +1691,7 @@ static void action_decision_handle(struct unit *punit)
                                       IDENTITY_NUMBER_ZERO,
                                       tile_index(punit->action_decision_tile),
                                       EXTRA_NONE,
-                                      REQEST_BACKGROUND_FAST_AUTO_ATTACK);
+                                      REQUEST_BACKGROUND_FAST_AUTO_ATTACK);
         return;
       }
     } action_array_iterate_end;
@@ -2020,7 +2020,7 @@ static bool handle_unit_packet_common(struct unit *packet_unit)
                                       tile_index(
                                         packet_unit->action_decision_tile),
                                       action_selection_target_extra(),
-                                      REQEST_BACKGROUND_REFRESH);
+                                      REQUEST_BACKGROUND_REFRESH);
       }
     }
     punit->action_decision_want = packet_unit->action_decision_want;
@@ -2913,7 +2913,7 @@ void handle_player_diplstate(const struct packet_player_diplstate *packet)
                                     action_selection_target_unit(),
                                     tgt_tile->index,
                                     action_selection_target_extra(),
-                                    REQEST_BACKGROUND_REFRESH);
+                                    REQUEST_BACKGROUND_REFRESH);
     }
   }
 }
@@ -5065,7 +5065,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
     log_error("handle_unit_action_answer() the action %d doesn't exist.",
               action_type);
 
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       action_selection_no_longer_in_progress(actor_id);
       action_decision_clear_want(actor_id);
       action_selection_next_in_focus(actor_id);
@@ -5077,7 +5077,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
   if (!pactor) {
     log_debug("Bad actor %d.", actor_id);
 
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       action_selection_no_longer_in_progress(actor_id);
       action_selection_next_in_focus(actor_id);
     }
@@ -5089,7 +5089,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
   case ACTION_SPY_BRIBE_UNIT:
     if (punit != nullptr && client.conn.playing
         && is_human(client.conn.playing)) {
-      if (request_kind == REQEST_PLAYER_INITIATED) {
+      if (request_kind == REQUEST_PLAYER_INITIATED) {
         /* Focus on the unit so the player knows where it is */
         unit_focus_set(pactor);
 
@@ -5100,7 +5100,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
       }
     } else {
       log_debug("Bad target %d.", target_id);
-      if (request_kind == REQEST_PLAYER_INITIATED) {
+      if (request_kind == REQUEST_PLAYER_INITIATED) {
         action_selection_no_longer_in_progress(actor_id);
         action_decision_clear_want(actor_id);
         action_selection_next_in_focus(actor_id);
@@ -5110,7 +5110,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
   case ACTION_SPY_BRIBE_STACK:
     if (ptile != nullptr && client.conn.playing
         && is_human(client.conn.playing)) {
-      if (request_kind == REQEST_PLAYER_INITIATED) {
+      if (request_kind == REQUEST_PLAYER_INITIATED) {
         /* Focus on the unit so the player knows where it is */
         unit_focus_set(pactor);
 
@@ -5121,7 +5121,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
       }
     } else {
       log_debug("Bad target %d.", target_id);
-      if (request_kind == REQEST_PLAYER_INITIATED) {
+      if (request_kind == REQUEST_PLAYER_INITIATED) {
         action_selection_no_longer_in_progress(actor_id);
         action_decision_clear_want(actor_id);
         action_selection_next_in_focus(actor_id);
@@ -5132,7 +5132,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
   case ACTION_SPY_INCITE_CITY_ESC:
     if (pcity && client.conn.playing
         && is_human(client.conn.playing)) {
-      if (request_kind == REQEST_PLAYER_INITIATED) {
+      if (request_kind == REQUEST_PLAYER_INITIATED) {
         /* Focus on the unit so the player knows where it is */
         unit_focus_set(pactor);
 
@@ -5143,7 +5143,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
       }
     } else {
       log_debug("Bad target %d.", target_id);
-      if (request_kind == REQEST_PLAYER_INITIATED) {
+      if (request_kind == REQUEST_PLAYER_INITIATED) {
         action_selection_no_longer_in_progress(actor_id);
         action_decision_clear_want(actor_id);
         action_selection_next_in_focus(actor_id);
@@ -5165,7 +5165,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
     break;
   case ACTION_NONE:
     log_debug("Server didn't respond to query.");
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       action_selection_no_longer_in_progress(actor_id);
       action_decision_clear_want(actor_id);
       action_selection_next_in_focus(actor_id);
@@ -5174,7 +5174,7 @@ void handle_unit_action_answer(int actor_id, int target_id, int cost,
   default:
     log_error("handle_unit_action_answer() invalid action_type (%d).",
               action_type);
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       action_selection_no_longer_in_progress(actor_id);
       action_decision_clear_want(actor_id);
       action_selection_next_in_focus(actor_id);
@@ -5283,7 +5283,7 @@ static void action_decision_maybe_auto(struct unit *actor_unit,
   Handle reply to possible actions.
 
   Note that a reply to a foreground request (a reply where
-  request_kind is REQEST_PLAYER_INITIATED) must result in its clean up.
+  request_kind is REQUEST_PLAYER_INITIATED) must result in its clean up.
 ****************************************************************************/
 void handle_unit_actions(const struct packet_unit_actions *packet)
 {
@@ -5312,7 +5312,7 @@ void handle_unit_actions(const struct packet_unit_actions *packet)
   }
 
   switch (request_kind) {
-  case REQEST_PLAYER_INITIATED:
+  case REQUEST_PLAYER_INITIATED:
     if (valid) {
       /* The player can select an action and should be informed. */
 
@@ -5328,7 +5328,7 @@ void handle_unit_actions(const struct packet_unit_actions *packet)
       action_selection_next_in_focus(packet->actor_unit_id);
     }
     break;
-  case REQEST_BACKGROUND_REFRESH:
+  case REQUEST_BACKGROUND_REFRESH:
     /* This was a background action selection dialog refresh. */
 
     if (actor_unit != nullptr
@@ -5340,7 +5340,7 @@ void handle_unit_actions(const struct packet_unit_actions *packet)
                                act_probs);
     }
     break;
-  case REQEST_BACKGROUND_FAST_AUTO_ATTACK:
+  case REQUEST_BACKGROUND_FAST_AUTO_ATTACK:
     if (actor_unit != nullptr) {
       action_decision_maybe_auto(actor_unit, act_probs,
                                  target_unit, target_city, target_tile);
@@ -5367,7 +5367,7 @@ void handle_city_sabotage_list(int actor_id, int city_id,
   if (!pactor) {
     log_debug("Bad diplomat %d.", actor_id);
 
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       action_selection_no_longer_in_progress(actor_id);
       action_selection_next_in_focus(actor_id);
     }
@@ -5378,7 +5378,7 @@ void handle_city_sabotage_list(int actor_id, int city_id,
   if (!pcity) {
     log_debug("Bad city %d.", city_id);
 
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       action_selection_no_longer_in_progress(actor_id);
       action_decision_clear_want(actor_id);
       action_selection_next_in_focus(actor_id);
@@ -5394,7 +5394,7 @@ void handle_city_sabotage_list(int actor_id, int city_id,
                                               improvement_index(pimprove)));
     } improvement_iterate_end;
 
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       /* Focus on the unit so the player knows where it is */
       unit_focus_set(pactor);
 
@@ -5405,7 +5405,7 @@ void handle_city_sabotage_list(int actor_id, int city_id,
     }
   } else {
     log_debug("Can't issue orders");
-    if (request_kind == REQEST_PLAYER_INITIATED) {
+    if (request_kind == REQUEST_PLAYER_INITIATED) {
       action_selection_no_longer_in_progress(actor_id);
       action_decision_clear_want(actor_id);
     }

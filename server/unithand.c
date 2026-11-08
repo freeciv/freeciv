@@ -2514,7 +2514,7 @@ void handle_unit_get_actions(struct connection *pc,
                             request_kind,
                             probabilities);
 
-  if (request_kind == REQEST_PLAYER_INITIATED && !at_least_one_action) {
+  if (request_kind == REQUEST_PLAYER_INITIATED && !at_least_one_action) {
     /* The user should get an explanation why no action is possible. */
     explain_why_no_action_enabled(actor_unit,
                                   target_tile, target_city, target_unit);
@@ -3153,7 +3153,7 @@ static void illegal_action(struct player *pplayer,
                                                  target_city, target_unit,
                                                  target_tile, nullptr));
 
-  if (request_kind == REQEST_PLAYER_INITIATED) {
+  if (request_kind == REQUEST_PLAYER_INITIATED) {
     /* This is a foreground request. */
     illegal_action_msg(pplayer, (information_revealed
                                  ? E_UNIT_ILLEGAL_ACTION : E_BAD_COMMAND),
@@ -3166,7 +3166,7 @@ static void illegal_action(struct player *pplayer,
                                           tgt_player, target_tile,
                                           requester);
 
-  if (request_kind != REQEST_PLAYER_INITIATED && was_punished) {
+  if (request_kind != REQUEST_PLAYER_INITIATED && was_punished) {
     /* FIXME: Temporary work around to prevent wrong information and/or
      * crashes. See hrm Bug #879880 */
     /* TODO: Get the explanation before the punishment and show it here.
@@ -3544,7 +3544,7 @@ bool unit_perform_action(struct player *pplayer,
   } else {                                                                \
     illegal_action(pplayer, actor_unit, action_type,                      \
                    pcity ? city_owner(pcity) : nullptr, nullptr, pcity,   \
-                   nullptr, REQEST_PLAYER_INITIATED, requester);          \
+                   nullptr, REQUEST_PLAYER_INITIATED, requester);         \
   }
 
 #define ACTION_PERFORM_UNIT_SELF(action, actor, action_performer)         \
@@ -3568,7 +3568,7 @@ bool unit_perform_action(struct player *pplayer,
   } else {                                                                \
     illegal_action(pplayer, actor_unit, action_type,                      \
                    unit_owner(actor_unit), nullptr, nullptr, actor_unit,  \
-                   REQEST_PLAYER_INITIATED, requester);                   \
+                   REQUEST_PLAYER_INITIATED, requester);                  \
   }
 
 #define ACTION_PERFORM_UNIT_UNIT(action, actor, target, action_performer) \
@@ -3599,7 +3599,7 @@ bool unit_perform_action(struct player *pplayer,
   } else {                                                                \
     illegal_action(pplayer, actor_unit, action_type,                      \
                    punit ? unit_owner(punit) : nullptr, nullptr, nullptr, \
-                   punit, REQEST_PLAYER_INITIATED, requester);            \
+                   punit, REQUEST_PLAYER_INITIATED, requester);           \
   }
 
 #define ACTION_PERFORM_UNIT_STACK(action, actor, target, action_performer)\
@@ -3631,7 +3631,7 @@ bool unit_perform_action(struct player *pplayer,
   } else {                                                                \
     illegal_action(pplayer, actor_unit, action_type,                      \
                    nullptr, target_tile, nullptr, nullptr,                \
-                   REQEST_PLAYER_INITIATED, requester);                   \
+                   REQUEST_PLAYER_INITIATED, requester);                  \
   }
 
 #define ACTION_PERFORM_UNIT_TILE(action, actor, target, action_performer) \
@@ -3659,7 +3659,7 @@ bool unit_perform_action(struct player *pplayer,
     illegal_action(pplayer, actor_unit, action_type,                      \
                    target_tile ? tile_owner(target_tile) : nullptr,       \
                    target_tile, nullptr, nullptr,                         \
-                   REQEST_PLAYER_INITIATED, requester);                   \
+                   REQUEST_PLAYER_INITIATED, requester);                  \
   }
 
 #define ACTION_PERFORM_UNIT_EXTRAS(action, actor, target, action_performer)\
@@ -3687,7 +3687,7 @@ bool unit_perform_action(struct player *pplayer,
     illegal_action(pplayer, actor_unit, action_type,                      \
                    target_tile ? target_tile->extras_owner : nullptr,     \
                    target_tile, nullptr, nullptr,                         \
-                   REQEST_PLAYER_INITIATED, requester);                   \
+                   REQUEST_PLAYER_INITIATED, requester);                  \
   }
 
 #define ACTION_PERFORM_UNIT_ANY(paction, actor,                           \

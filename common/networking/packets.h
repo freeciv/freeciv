@@ -60,7 +60,7 @@ do {                                                    \
 /* Indicates that the player initiated a request.
  *
  * Used in network protocol. */
-#define REQEST_PLAYER_INITIATED (0)
+#define REQUEST_PLAYER_INITIATED (0)
 
 /* Used in network protocol. */
 enum unit_info_use {
