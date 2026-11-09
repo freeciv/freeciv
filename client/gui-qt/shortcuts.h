@@ -195,6 +195,7 @@ class fc_shortcuts_dialog : public  QDialog
   QMap<shortcut_id, fc_shortcut*> *hashcopy;
   void add_option(fc_shortcut *sc);
   void init();
+  void populate_scroll_layout();
   void refresh();
 public:
   fc_shortcuts_dialog(QWidget *parent = 0);
