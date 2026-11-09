@@ -65,7 +65,7 @@ static struct citizens_column {
   {TRUE, COL_FLAG, N_("Flag"), NULL, "flag"},
   {TRUE, COL_TEXT, N_("Nation"), col_nation, "nation"}
 };
-static const int num_citizens_cols = ARRAY_SIZE(citizens_cols);
+#define num_citizens_cols            ARRAY_SIZE(citizens_cols)
 #define CITIZENS_DLG_COL_STYLE       (0 + num_citizens_cols)
 #define CITIZENS_DLG_COL_WEIGHT      (1 + num_citizens_cols)
 #define CITIZENS_DLG_COL_ID          (2 + num_citizens_cols)
