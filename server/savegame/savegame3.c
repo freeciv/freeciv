@@ -6187,6 +6187,7 @@ static bool sg_load_player_unit(struct loaddata *loading,
   int unconverted;
   const char *str;
   enum gen_action action;
+  int gnat_x, gnat_y;
 
   sg_warn_ret_val(secfile_lookup_int(loading->file, &punit->id, "%s.id",
                                      unitstr), FALSE, "%s", secfile_error());
@@ -6355,8 +6356,6 @@ static bool sg_load_player_unit(struct loaddata *loading,
 
   if (secfile_lookup_bool_default(loading->file, FALSE,
                                   "%s.go", unitstr)) {
-    int gnat_x, gnat_y;
-
     sg_warn_ret_val(secfile_lookup_int(loading->file, &gnat_x,
                                        "%s.goto_x", unitstr), FALSE,
                     "%s", secfile_error());
@@ -6379,6 +6378,33 @@ static bool sg_load_player_unit(struct loaddata *loading,
      * Load them to prevent unused variables errors. */
     secfile_entry_ignore(loading->file, "%s.goto_x", unitstr);
     secfile_entry_ignore(loading->file, "%s.goto_y", unitstr);
+  }
+
+  sg_warn_ret_val(secfile_lookup_int(loading->file, &gnat_x,
+                                     "%s.scout_x", unitstr), FALSE,
+                  "%s", secfile_error());
+  sg_warn_ret_val(secfile_lookup_int(loading->file, &gnat_y,
+                                     "%s.scout_y", unitstr), FALSE,
+                  "%s", secfile_error());
+
+  if (gnat_x >= 0) {
+    if (gnat_y >= 0) {
+      struct tile *scout_tile = native_pos_to_tile(&(wld.map), gnat_x, gnat_y);
+
+      unit_scout_vision_gain(punit, scout_tile);
+    } else {
+      log_sg("Unit %d has valid scout tile x-coordinate, "
+             "but invalid y-coordinate.",
+             punit->id);
+      punit->server.scout_vision = nullptr;
+    }
+  } else {
+    if (gnat_y >= 0) {
+      log_sg("Unit %d has valid scout tile y-coordinate, "
+             "but invalid x-coordinate.",
+             punit->id);
+    }
+    punit->server.scout_vision = nullptr;
   }
 
   /* Load AI data of the unit. */
