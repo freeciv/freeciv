@@ -42,6 +42,9 @@ Andreas Schiffler -- aschiffler at ferzkopp dot net
 #include <stdlib.h>
 #include <string.h>
 
+/* utility */
+#include "support.h"
+
 #include "SDL3_rotozoom.h"
 
 /* ---- Internally used structures */
@@ -199,10 +202,10 @@ static int _zoomSurfaceRGBA(SDL_Surface * src, SDL_Surface * dst, int flipx, int
 	/*
 	* Allocate memory for row/column increments
 	*/
-	if ((sax = (int *) malloc((dst->w + 1) * sizeof(Uint32))) == NULL) {
+	if ((sax = (int *) malloc((dst->w + 1) * sizeof(Uint32))) == nullptr) {
 		return (-1);
 	}
-	if ((say = (int *) malloc((dst->h + 1) * sizeof(Uint32))) == NULL) {
+	if ((say = (int *) malloc((dst->h + 1) * sizeof(Uint32))) == nullptr) {
 		free(sax);
 		return (-1);
 	}
@@ -536,7 +539,7 @@ no scanning or interpolation takes place. Input surface must be 8/16/24/32 bit.
 \param src Source surface to rotate.
 \param numClockwiseTurns Number of clockwise 90 degree turns to apply to the source.
 
-\returns The new, rotated surface; or NULL for surfaces with incorrect input format.
+\returns The new, rotated surface; or nullptr for surfaces with incorrect input format.
 */
 SDL_Surface* rotateSurface90Degrees(SDL_Surface* src, int numClockwiseTurns)
 {
@@ -550,15 +553,15 @@ SDL_Surface* rotateSurface90Degrees(SDL_Surface* src, int numClockwiseTurns)
 
 	/* Has to be a valid surface pointer and be a Nbit surface where n is divisible by 8 */
 	if (!src) {
-		SDL_SetError("NULL source surface or source surface format");
-	    return NULL;
+		SDL_SetError("nullptr source surface or source surface format");
+	    return nullptr;
 	}
 
         details = SDL_GetPixelFormatDetails(src->format);
 
 	if ((details->bits_per_pixel % 8) != 0) {
 		SDL_SetError("Invalid source surface bit depth");
-	    return NULL;
+	    return nullptr;
 	}
 
 	/* normalize numClockwiseTurns */
@@ -579,7 +582,7 @@ SDL_Surface* rotateSurface90Degrees(SDL_Surface* src, int numClockwiseTurns)
 	dst = SDL_CreateSurface( newWidth, newHeight, SDL_PIXELFORMAT_RGBA8888);
 	if(!dst) {
 		SDL_SetError("Could not create destination surface");
-		return NULL;
+		return nullptr;
 	}
 
 	if (SDL_MUSTLOCK(src)) {
@@ -803,8 +806,8 @@ SDL_Surface *rotozoomSurfaceXY(SDL_Surface * src, double angle, double zoomx, do
 	/*
 	* Sanity check
 	*/
-	if (src == NULL) {
-		return (NULL);
+	if (src == nullptr) {
+		return (nullptr);
 	}
 
         details = SDL_GetPixelFormatDetails(src->format);
@@ -826,7 +829,7 @@ SDL_Surface *rotozoomSurfaceXY(SDL_Surface * src, double angle, double zoomx, do
 		rz_src =
 			SDL_CreateSurface(src->w, src->h, SDL_PIXELFORMAT_RGBA8888);
 
-		SDL_BlitSurface(src, NULL, rz_src, NULL);
+		SDL_BlitSurface(src, nullptr, rz_src, nullptr);
 
 		src_converted = 1;
 	}
@@ -872,7 +875,7 @@ SDL_Surface *rotozoomSurfaceXY(SDL_Surface * src, double angle, double zoomx, do
 		/*
 		* Alloc space to completely contain the rotated surface
 		*/
-		rz_dst = NULL;
+		rz_dst = nullptr;
 
                 /*
                  * Target surface is 32bit with source RGBA/ABGR ordering
@@ -882,8 +885,8 @@ SDL_Surface *rotozoomSurfaceXY(SDL_Surface * src, double angle, double zoomx, do
                                     rz_src->format);
 
 		/* Check target */
-		if (rz_dst == NULL)
-			return NULL;
+		if (rz_dst == nullptr)
+			return nullptr;
 
 		/* Adjust for guard rows */
 		rz_dst->h = dstheight;
@@ -931,7 +934,7 @@ SDL_Surface *rotozoomSurfaceXY(SDL_Surface * src, double angle, double zoomx, do
 		/*
 		* Alloc space to completely contain the zoomed surface
 		*/
-		rz_dst = NULL;
+		rz_dst = nullptr;
 
                 /*
                  * Target surface is 32bit with source RGBA/ABGR ordering
@@ -941,8 +944,8 @@ SDL_Surface *rotozoomSurfaceXY(SDL_Surface * src, double angle, double zoomx, do
                                     rz_src->format);
 
 		/* Check target */
-		if (rz_dst == NULL)
-			return NULL;
+		if (rz_dst == nullptr)
+			return nullptr;
 
 		/* Adjust for guard rows */
 		rz_dst->h = dstheight;
@@ -1058,8 +1061,8 @@ SDL_Surface *zoomSurface(SDL_Surface * src, double zoomx, double zoomy, int smoo
 	/*
 	* Sanity check
 	*/
-	if (src == NULL)
-		return (NULL);
+	if (src == nullptr)
+		return (nullptr);
 
         details = SDL_GetPixelFormatDetails(src->format);
 
@@ -1080,10 +1083,10 @@ SDL_Surface *zoomSurface(SDL_Surface * src, double zoomx, double zoomy, int smoo
 		rz_src =
 			SDL_CreateSurface(src->w, src->h,
                                           SDL_PIXELFORMAT_RGBA8888);
-		if (rz_src == NULL) {
-			return NULL;
+		if (rz_src == nullptr) {
+			return nullptr;
 		}
-		SDL_BlitSurface(src, NULL, rz_src, NULL);
+		SDL_BlitSurface(src, nullptr, rz_src, nullptr);
 		src_converted = 1;
 	}
 
@@ -1098,7 +1101,7 @@ SDL_Surface *zoomSurface(SDL_Surface * src, double zoomx, double zoomy, int smoo
 	/*
 	* Alloc space to completely contain the zoomed surface
 	*/
-	rz_dst = NULL;
+	rz_dst = nullptr;
 
         /*
          * Target surface is 32bit with source RGBA/ABGR ordering
@@ -1108,14 +1111,14 @@ SDL_Surface *zoomSurface(SDL_Surface * src, double zoomx, double zoomy, int smoo
                             rz_src->format);
 
 	/* Check target */
-	if (rz_dst == NULL) {
+	if (rz_dst == nullptr) {
 		/*
 		* Cleanup temp surface
 		*/
 		if (src_converted) {
 			SDL_DestroySurface(rz_src);
 		}
-		return NULL;
+		return nullptr;
 	}
 
 	/* Adjust for guard rows */
@@ -1178,7 +1181,7 @@ SDL_Surface *shrinkSurface(SDL_Surface *src, int factorx, int factory)
 {
 	int result;
 	SDL_Surface *rz_src;
-	SDL_Surface *rz_dst = NULL;
+	SDL_Surface *rz_dst = nullptr;
 	int dstwidth, dstheight;
 	int src_converted;
 	int haveError = 0;
@@ -1187,8 +1190,8 @@ SDL_Surface *shrinkSurface(SDL_Surface *src, int factorx, int factory)
 	/*
 	* Sanity check
 	*/
-	if (src == NULL) {
-		return (NULL);
+	if (src == nullptr) {
+		return (nullptr);
 	}
 
         details = SDL_GetPixelFormatDetails(src->format);
@@ -1209,12 +1212,12 @@ SDL_Surface *shrinkSurface(SDL_Surface *src, int factorx, int factory)
 		*/
 		rz_src = SDL_CreateSurface(src->w, src->h,
                                            SDL_PIXELFORMAT_RGBA8888);
-		if (rz_src==NULL) {
+		if (rz_src==nullptr) {
 			haveError = 1;
 			goto exitShrinkSurface;
 		}
 
-		SDL_BlitSurface(src, NULL, rz_src, NULL);
+		SDL_BlitSurface(src, nullptr, rz_src, nullptr);
 		src_converted = 1;
 	}
 
@@ -1247,7 +1250,7 @@ SDL_Surface *shrinkSurface(SDL_Surface *src, int factorx, int factory)
                             rz_src->format);
 
 	/* Check target */
-	if (rz_dst == NULL) {
+	if (rz_dst == nullptr) {
 		haveError = 1;
 		goto exitShrinkSurface;
 	}
@@ -1263,13 +1266,13 @@ SDL_Surface *shrinkSurface(SDL_Surface *src, int factorx, int factory)
          * Call the 32bit transformation routine to do the shrinking (using alpha)
          */
         result = _shrinkSurfaceRGBA(rz_src, rz_dst, factorx, factory);
-        if ((result!=0) || (rz_dst==NULL)) {
+        if ((result!=0) || (rz_dst==nullptr)) {
           haveError = 1;
           goto exitShrinkSurface;
         }
 
 exitShrinkSurface:
-	if (rz_src!=NULL) {
+	if (rz_src!=nullptr) {
 		/*
 		* Unlock source surface
 		*/
@@ -1287,10 +1290,10 @@ exitShrinkSurface:
 
 	/* Check error state; maybe need to cleanup destination */
 	if (haveError==1) {
-		if (rz_dst!=NULL) {
+		if (rz_dst!=nullptr) {
 			SDL_DestroySurface(rz_dst);
 		}
-		rz_dst=NULL;
+		rz_dst=nullptr;
 	}
 
 	/*
