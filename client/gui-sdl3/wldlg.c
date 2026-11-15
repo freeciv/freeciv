@@ -81,7 +81,7 @@ struct wl_editor {
 
   int stock;
   struct universal currently_building;
-} *editor = NULL;
+} *editor = nullptr;
 
 
 static int worklist_editor_item_callback(struct widget *pwidget);
@@ -179,11 +179,11 @@ static int ok_worklist_editor_callback(struct widget *pwidget)
 static int rename_worklist_editor_callback(struct widget *pwidget)
 {
   if (PRESSED_EVENT(main_data.event)) {
-    if (pwidget->string_utf8->text != NULL) {
+    if (pwidget->string_utf8->text != nullptr) {
       fc_snprintf(editor->worklist_name, MAX_LEN_NAME, "%s",
                   pwidget->string_utf8->text);
     } else {
-      /* empty input -> restore previous content */
+      /* Empty input -> restore previous content */
       copy_chars_to_utf8_str(pwidget->string_utf8, editor->worklist_name);
       widget_redraw(pwidget);
       widget_mark_dirty(pwidget);
@@ -201,8 +201,8 @@ static int rename_worklist_editor_callback(struct widget *pwidget)
 **************************************************************************/
 static void add_target_to_worklist(struct widget *target)
 {
-  struct widget *buf = NULL, *dock = NULL;
-  utf8_str *pstr = NULL;
+  struct widget *buf = nullptr, *dock = nullptr;
+  utf8_str *pstr = nullptr;
   int i;
   struct universal prod = cid_decode(MAX_ID - target->id);
 
@@ -241,7 +241,7 @@ static void add_target_to_worklist(struct widget *target)
   }
 
   pstr->style |= SF_CENTER;
-  buf = create_iconlabel(NULL, target->dst, pstr,
+  buf = create_iconlabel(nullptr, target->dst, pstr,
                           (WF_RESTORE_BACKGROUND|WF_FREE_DATA));
 
   set_wstate(buf, FC_WS_NORMAL);
@@ -348,25 +348,25 @@ static void add_target_to_production(struct widget *target)
   int dummy;
   struct universal prod;
 
-  fc_assert_ret(target != NULL);
+  fc_assert_ret(target != nullptr);
 
-  /* redraw Target Icon */
+  /* Redraw Target Icon */
   set_wstate(target, FC_WS_SELECTED);
   widget_redraw(target);
   widget_flush(target);
 
   prod = cid_decode(MAX_ID - target->id);
 
-  /* check if we change to the same target */
+  /* Check if we change to the same target */
   if (are_universals_equal(&prod, &editor->currently_building)) {
-    /* commit changes and exit - double click detection */
-    ok_worklist_editor_callback(NULL);
+    /* Commit changes and exit - double click detection */
+    ok_worklist_editor_callback(nullptr);
     return;
   }
 
   change_production(&prod);
 
-  /* change Production Text Label in Worklist Widget list */
+  /* Change Production Text Label in Worklist Widget list */
   copy_chars_to_utf8_str(editor->work->end_active_widget_list->string_utf8,
                          get_production_name(editor->pcity, prod, &dummy));
 
@@ -385,12 +385,12 @@ static void get_target_help_data(struct widget *target)
 {
   struct universal prod;
 
-  fc_assert_ret(target != NULL);
+  fc_assert_ret(target != nullptr);
 
-  /* redraw Target Icon */
+  /* Redraw Target Icon */
   set_wstate(target, FC_WS_SELECTED);
   widget_redraw(target);
-  /*widget_flush(target);*/
+  /* widget_flush(target); */
 
   prod = cid_decode(MAX_ID - target->id);
 
@@ -695,14 +695,14 @@ static void add_global_worklist(struct widget *pwidget)
 
     /* Create widget */
     if (VUT_UTYPE == pworklist->entries[count].kind) {
-      buf = create_iconlabel(NULL, pwidget->dst,
+      buf = create_iconlabel(nullptr, pwidget->dst,
                               create_utf8_from_char_fonto(
                       utype_name_translation(pworklist->entries[count].value.utype),
                       FONTO_DEFAULT),
                               (WF_RESTORE_BACKGROUND|WF_FREE_DATA));
       buf->id = MAX_ID - cid_encode_unit(pworklist->entries[count].value.utype);
     } else {
-      buf = create_iconlabel(NULL, pwidget->dst,
+      buf = create_iconlabel(nullptr, pwidget->dst,
                               create_utf8_from_char_fonto(
                       city_improvement_name_translation(editor->pcity,
                                                         pworklist->entries[count].value.building),
@@ -799,13 +799,13 @@ static void set_global_worklist(struct widget *pwidget)
       }
 
       if (VUT_UTYPE == target.kind) {
-        buf = create_iconlabel(NULL, pwidget->dst,
+        buf = create_iconlabel(nullptr, pwidget->dst,
           create_utf8_from_char_fonto(utype_name_translation(target.value.utype),
                                       FONTO_DEFAULT),
                                (WF_RESTORE_BACKGROUND|WF_FREE_DATA));
         buf->id = MAX_ID - B_LAST - utype_number(target.value.utype);
       } else {
-        buf = create_iconlabel(NULL, pwidget->dst,
+        buf = create_iconlabel(nullptr, pwidget->dst,
           create_utf8_from_char_fonto(city_improvement_name_translation(editor->pcity,
                                                                   target.value.building),
                                       FONTO_DEFAULT),
@@ -876,7 +876,7 @@ static int global_worklist_callback(struct widget *pwidget)
 static const char *get_production_name(struct city *pcity,
                                        struct universal prod, int *cost)
 {
-  fc_assert_ret_val(cost != NULL, NULL);
+  fc_assert_ret_val(cost != nullptr, nullptr);
 
   *cost = universal_build_shield_cost(pcity, &prod);
 
@@ -895,10 +895,10 @@ static const char *get_production_name(struct city *pcity,
 **************************************************************************/
 static SDL_Surface *get_progress_icon(int stock, int cost, int *progress)
 {
-  SDL_Surface *icon = NULL;
+  SDL_Surface *icon = nullptr;
   int width;
 
-  fc_assert_ret_val(progress != NULL, NULL);
+  fc_assert_ret_val(progress != nullptr, nullptr);
 
   if (stock < cost) {
     width = ((float)stock / cost) * adj_size(116.0);
@@ -919,7 +919,7 @@ static SDL_Surface *get_progress_icon(int stock, int cost, int *progress)
     SDL_Surface *buf = create_bcgnd_surf(current_theme->button, FC_WS_DISABLED, width,
                                          adj_size(28));
 
-    alphablit(buf, NULL, icon, &dst, 255);
+    alphablit(buf, nullptr, icon, &dst, 255);
     FREESURFACE(buf);
   }
 
@@ -1017,12 +1017,12 @@ static void refresh_worklist_count_label(void)
   SDL_Rect area;
   int len = worklist_length(&editor->worklist_copy);
 
-  if (editor->pcity != NULL) {
+  if (editor->pcity != nullptr) {
     len += 1;  /* External entry from current production */
   }
 
   fc_snprintf(cbuf, sizeof(cbuf),
-              /* TRANS: length of worklist */
+              /* TRANS: Length of worklist */
               PL_("( %d entry )", "( %d entries )", len), len);
   copy_chars_to_utf8_str(editor->worklist_counter->string_utf8, cbuf);
 
@@ -1051,8 +1051,8 @@ static void refresh_worklist_count_label(void)
 
 /**********************************************************************//**
   Global/City worklist editor.
-  if pcity == NULL then function takes worklist as global worklist.
-  worklist must be not NULL.
+  if pcity == nullptr then function takes worklist as global worklist.
+  worklist must be not nullptr.
 **************************************************************************/
 void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
 {
@@ -1060,15 +1060,15 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
   SDL_Color bg_color2 = {255,255,255,136};
   int count = 0, turns;
   int widget_w = 0, widget_h = 0;
-  utf8_str *pstr = NULL;
-  struct widget *buf = NULL, *pwindow, *last;
-  SDL_Surface *text = NULL, *text_name = NULL, *zoomed = NULL;
+  utf8_str *pstr = nullptr;
+  struct widget *buf = nullptr, *pwindow, *last;
+  SDL_Surface *text = nullptr, *text_name = nullptr, *zoomed = nullptr;
   SDL_Surface *main_surf;
   SDL_Surface *icon;
   SDL_Rect dst;
   char cbuf[128];
-  struct unit_type *punittype = NULL;
-  char *state = NULL;
+  struct unit_type *punittype = nullptr;
+  char *state = nullptr;
   bool advanced_tech;
   bool can_build, can_eventually_build;
   SDL_Rect area;
@@ -1089,8 +1089,8 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
     worklist_copy(&editor->worklist_copy, &pcity->worklist);
     fc_snprintf(editor->worklist_name, sizeof(editor->worklist_name),
                 "%s worklist", city_name_get(pcity));
-  } else if (gwl != NULL) {
-    editor->pcity = NULL;
+  } else if (gwl != nullptr) {
+    editor->pcity = nullptr;
     editor->global_worklist_id = global_worklist_id(gwl);
     worklist_copy(&editor->worklist_copy, global_worklist_get(gwl));
     sz_strlcpy(editor->worklist_name, global_worklist_name(gwl));
@@ -1100,12 +1100,12 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
   }
 
   len = worklist_length(&editor->worklist_copy);
-  advanced_tech = (pcity == NULL);
+  advanced_tech = (pcity == nullptr);
 
   /* --------------- */
   /* Create Target Background Icon */
   main_surf = create_surf(adj_size(116), adj_size(116));
-  SDL_FillSurfaceRect(main_surf, NULL, map_rgba(main_surf->format, bg_color));
+  SDL_FillSurfaceRect(main_surf, nullptr, map_rgba(main_surf->format, bg_color));
 
   create_frame(main_surf,
                0, 0, main_surf->w - 1, main_surf->h - 1,
@@ -1113,7 +1113,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
 
   /* ---------------- */
   /* Create Main Window */
-  pwindow = create_window_skeleton(NULL, NULL, 0);
+  pwindow = create_window_skeleton(nullptr, nullptr, 0);
   pwindow->action = window_worklist_editor_callback;
   set_wstate(pwindow, FC_WS_NORMAL);
 
@@ -1133,7 +1133,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
   pstr = create_utf8_from_char_fonto(cbuf, FONTO_ATTENTION);
   pstr->style |= (TTF_STYLE_BOLD|SF_CENTER);
 
-  buf = create_iconlabel(NULL, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
+  buf = create_iconlabel(nullptr, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
 
   add_to_gui_list(ID_LABEL, buf);
   /* --------------------------- */
@@ -1143,7 +1143,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
               PL_("( %d entry )", "( %d entries )", len), len);
   pstr = create_utf8_from_char_fonto(cbuf, FONTO_DEFAULT);
   pstr->bgcol = (SDL_Color) {0, 0, 0, 0};
-  buf = create_iconlabel(NULL, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
+  buf = create_iconlabel(nullptr, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
   editor->worklist_counter = buf;
   add_to_gui_list(ID_LABEL, buf);
   /* --------------------------- */
@@ -1188,7 +1188,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
     }
     pstr = create_utf8_from_char_fonto(cbuf, FONTO_DEFAULT);
     pstr->style |= SF_CENTER;
-    buf = create_iconlabel(NULL, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
+    buf = create_iconlabel(nullptr, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
 
     editor->production_name = buf;
     add_to_gui_list(ID_LABEL, buf);
@@ -1206,12 +1206,12 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
     buf = create_iconlabel(icon, pwindow->dst, pstr,
                            (WF_RESTORE_BACKGROUND|WF_ICON_CENTER|WF_FREE_THEME));
 
-    icon = NULL;
+    icon = nullptr;
     turns = 0;
     editor->production_progress = buf;
     add_to_gui_list(ID_LABEL, buf);
   } else {
-    buf = create_edit_from_chars_fonto(NULL, pwindow->dst,
+    buf = create_edit_from_chars_fonto(nullptr, pwindow->dst,
                                        global_worklist_name(gwl), FONTO_DEFAULT,
                                        adj_size(120), WF_RESTORE_BACKGROUND);
     buf->action = rename_worklist_editor_callback;
@@ -1240,14 +1240,14 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
 
   add_to_gui_list(ID_BUTTON, buf);
   /* --------------------------- */
-  /* work list */
+  /* Work list */
 
   /*
      pwidget->data filed will contains position of target in worklist all
      action on worklist (swap/remove/add) must correct this fields
 
      Production Widget Label in worklist Widget list
-     will have this field NULL
+     will have this field nullptr
   */
 
   editor->work = fc_calloc(1, sizeof(struct advanced_dialog));
@@ -1257,7 +1257,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
   editor->work->scroll->active = MAX_LEN_WORKLIST;
   editor->work->scroll->step = 1;
 
-/* FIXME: this should replace the 4 lines above, but
+/* FIXME: This should replace the 4 lines above, but
  *        editor->work->end_widget_list is not set yet */
 #if 0
   create_vertical_scrollbar(editor->work, 1, MAX_LEN_WORKLIST, TRUE, TRUE);
@@ -1269,7 +1269,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
                                        FONTO_DEFAULT);
     turns = city_production_build_shield_cost(pcity);
     pstr->style |= SF_CENTER;
-    buf = create_iconlabel(NULL, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
+    buf = create_iconlabel(nullptr, pwindow->dst, pstr, WF_RESTORE_BACKGROUND);
 
     set_wstate(buf, FC_WS_NORMAL);
     buf->action = worklist_editor_item_callback;
@@ -1300,7 +1300,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
                                          FONTO_DEFAULT);
     }
     pstr->style |= SF_CENTER;
-    buf = create_iconlabel(NULL, pwindow->dst, pstr,
+    buf = create_iconlabel(nullptr, pwindow->dst, pstr,
                             (WF_RESTORE_BACKGROUND|WF_FREE_DATA));
 
     set_wstate(buf, FC_WS_NORMAL);
@@ -1364,7 +1364,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
     count = 0;
 
     global_worklists_iterate(iter_gwl) {
-      buf = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+      buf = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                               global_worklist_name(iter_gwl),
                                               FONTO_DEFAULT,
                                               WF_RESTORE_BACKGROUND);
@@ -1409,7 +1409,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
   /* ----------------------------- */
   count = 0;
   /* Targets units and imprv. to build */
-  pstr = create_utf8_str_fonto(NULL, 0, FONTO_DEFAULT);
+  pstr = create_utf8_str_fonto(nullptr, 0, FONTO_DEFAULT);
   pstr->style |= (SF_CENTER|TTF_STYLE_BOLD);
   pstr->bgcol = (SDL_Color) {0, 0, 0, 0};
 
@@ -1430,7 +1430,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
     if ((advanced_tech && can_eventually_build)
         || (!advanced_tech && can_build)) {
 
-      icon = crop_rect_from_surface(main_surf, NULL);
+      icon = crop_rect_from_surface(main_surf, nullptr);
 
       fc_snprintf(cbuf, sizeof(cbuf), "%s", improvement_name_translation(pimprove));
       copy_chars_to_utf8_str(pstr, cbuf);
@@ -1461,7 +1461,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
           }
         }
       } else {
-        state = NULL;
+        state = nullptr;
       }
 
       if (pcity) {
@@ -1514,7 +1514,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
       } else {
         /* Non city mode */
         if (!is_convert_improvement(pimprove)) {
-          int cost = impr_build_shield_cost(NULL, pimprove);
+          int cost = impr_build_shield_cost(nullptr, pimprove);
 
           if (state) {
             fc_snprintf(cbuf, sizeof(cbuf), _("(%s)\n%d %s"),
@@ -1549,17 +1549,17 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
                            DEFAULT_ZOOM * ((float)54 / zoomed->w), 1);
       dst.x = (icon->w - zoomed->w) / 2;
       dst.y = (icon->h/2 - zoomed->h) / 2;
-      alphablit(zoomed, NULL, icon, &dst, 255);
+      alphablit(zoomed, nullptr, icon, &dst, 255);
       dst.y += zoomed->h;
       FREESURFACE(zoomed);
 
       dst.x = (icon->w - text_name->w) / 2;
       dst.y += ((icon->h - dst.y) - (text_name->h + text->h)) / 2;
-      alphablit(text_name, NULL, icon, &dst, 255);
+      alphablit(text_name, nullptr, icon, &dst, 255);
 
       dst.x = (icon->w - text->w) / 2;
       dst.y += text_name->h;
-      alphablit(text, NULL, icon, &dst, 255);
+      alphablit(text, nullptr, icon, &dst, 255);
 
       FREESURFACE(text);
       FREESURFACE(text_name);
@@ -1602,7 +1602,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
 
       punittype = un;
 
-      icon = crop_rect_from_surface(main_surf, NULL);
+      icon = crop_rect_from_surface(main_surf, nullptr);
 
       fc_snprintf(cbuf, sizeof(cbuf), "%s", utype_name_translation(un));
 
@@ -1612,7 +1612,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
 
       if (pcity) {
         struct universal univ = cid_production(cid_encode_unit(un));
-        int cost = utype_build_shield_cost(pcity, NULL, un);
+        int cost = utype_build_shield_cost(pcity, nullptr, un);
 
         turns = city_turns_to_build(pcity, &univ, TRUE);
 
@@ -1635,7 +1635,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
                       turns, PL_("turn", "turns", turns));
         }
       } else {
-        int cost = utype_build_shield_cost(NULL, client_player(), un);
+        int cost = utype_build_shield_cost(nullptr, client_player(), un);
 
         fc_snprintf(cbuf, sizeof(cbuf),
                     _("(%d/%d/%s)\n%d %s"),
@@ -1654,16 +1654,16 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
       zoomed = adj_surf(get_unittype_surface(un, direction8_invalid()));
       dst.x = (icon->w - zoomed->w) / 2;
       dst.y = (icon->h / 2 - zoomed->h) / 2;
-      alphablit(zoomed, NULL, icon, &dst, 255);
+      alphablit(zoomed, nullptr, icon, &dst, 255);
       FREESURFACE(zoomed);
 
       dst.x = (icon->w - text_name->w) / 2;
       dst.y = icon->h / 2 + (icon->h / 2 - (text_name->h + text->h)) / 2;
-      alphablit(text_name, NULL, icon, &dst, 255);
+      alphablit(text_name, nullptr, icon, &dst, 255);
 
       dst.x = (icon->w - text->w) / 2;
       dst.y += text_name->h;
-      alphablit(text, NULL, icon, &dst, 255);
+      alphablit(text, nullptr, icon, &dst, 255);
 
       FREESURFACE(text);
       FREESURFACE(text_name);
@@ -1711,7 +1711,7 @@ void popup_worklist_editor(struct city *pcity, struct global_worklist *gwl)
   area.h = MAX(area.h, widget_h * TARGETS_ROW);
 
   icon = theme_get_background(active_theme, BACKGROUND_WLDLG);
-  if (resize_window(pwindow, icon, NULL,
+  if (resize_window(pwindow, icon, nullptr,
                     (pwindow->size.w - pwindow->area.w) + area.w,
                     (pwindow->size.h - pwindow->area.h) + area.h)) {
     FREESURFACE(icon);
