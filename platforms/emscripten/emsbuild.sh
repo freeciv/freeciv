@@ -50,6 +50,7 @@ if ! meson setup \
      --cross-file=cross.txt \
      -Ddefault_library=static \
      -Ddebug=true \
+     -Dwerror=true \
      -Daudio=none \
      -Dmwand=false \
      -Dtools=[] \
