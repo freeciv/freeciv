@@ -775,7 +775,7 @@ enum gen_action select_actres_action_unit_on_stack(struct civ_map *nmap,
                                                    enum action_result actres,
                                                    struct unit *punit,
                                                    struct tile *ptile);
-enum gen_action select_actres_action_unit_on_tile(struct civ_map *nmap,
+enum gen_action select_actres_action_unit_on_tile(const struct civ_map *nmap,
                                                   enum action_result actres,
                                                   struct unit *punit,
                                                   struct tile *ptile);
@@ -783,7 +783,7 @@ enum gen_action select_actres_action_unit_on_city(struct civ_map *nmap,
                                                   enum action_result actres,
                                                   struct unit *punit,
                                                   struct city *pcity);
-enum gen_action select_actres_action_unit_on_unit(struct civ_map *nmap,
+enum gen_action select_actres_action_unit_on_unit(const struct civ_map *nmap,
                                                   enum action_result actres,
                                                   struct unit *punit,
                                                   struct unit *target);
