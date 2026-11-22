@@ -566,7 +566,7 @@ static void select_impr_or_unit_callback(GSimpleAction *action,
         g_free(buf);
         res = blocking_dialog(w);    /* Synchron. */
         gtk_window_destroy(GTK_WINDOW(w));
-        if (res == GTK_RESPONSE_NO) {
+        if (res != GTK_RESPONSE_YES) {
           break;
         }
 
