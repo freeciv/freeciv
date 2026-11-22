@@ -56,6 +56,7 @@
 #include "daidata.h"
 #include "daidiplomacy.h"
 #include "daidomestic.h"
+#include "daiferry.h"
 #include "daihand.h"
 #include "daimilitary.h"
 #include "daieffects.h"
@@ -1103,7 +1104,9 @@ static void resolve_city_emergency(struct ai_type *ait,
     if (city_unhappy(pcity)
         && (utype_happy_cost(unit_type_get(punit), pplayer) > 0
             && (unit_being_aggressive(nmap, punit) || is_field_unit(punit)))
-        && def_ai_unit_data(punit, ait)->passenger == 0) {
+        /* Spare anything that carries units, and a booked ferry */
+        && get_transporter_occupancy(punit) == 0
+        && !dai_ferry_in_use(ait, punit)) {
       UNIT_LOG(LOG_EMERGENCY, punit, "is causing unrest, disbanded");
       /* TODO: If Help Wonder stops blocking Disband Unit there may be
        * cases where Disband Unit should be selected. Example: Field unit
