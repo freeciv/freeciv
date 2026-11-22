@@ -4498,11 +4498,10 @@ action_prob_vs_stack_full(const struct civ_map *nmap,
         continue;
       }
 
-      /* Probability against all target units considered until this moment
-       * and the probability against this target unit. */
-      prob_all.min = (prob_all.min * prob_unit.min) / ACTPROB_VAL_MAX;
-      prob_all.max = (prob_all.max * prob_unit.max) / ACTPROB_VAL_MAX;
-      break;
+      /* The action is done once against the whole stack, so its chance
+       * is that of the least likely unit. */
+      prob_all.min = MIN(prob_all.min, prob_unit.min);
+      prob_all.max = MIN(prob_all.max, prob_unit.max);
     }
   } unit_list_iterate_end;
 
