@@ -341,11 +341,13 @@ static gint gui_dialog_delete_handler(GtkWidget *widget, gpointer data)
 {
   struct gui_dialog *dlg = data;
 
-  /* emit response signal. */
+  /* Emit response signal. */
   gui_dialog_response(dlg, GTK_RESPONSE_DELETE_EVENT);
 
-  /* do the destroy by default. */
-  return FALSE;
+  /* Never let gtk destroy the window. As with a tab, the response
+   * callback decides, and destroys the dialog with gui_dialog_destroy()
+   * so the owner's pointer is cleared. */
+  return TRUE;
 }
 
 /**********************************************************************//**
