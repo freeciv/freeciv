@@ -76,6 +76,7 @@ bool dai_amphibious_goto_constrained(struct ai_type *ait,
 bool is_boat_free(struct ai_type *ait, struct unit *boat,
                   struct unit *punit, int cap);
 bool is_boss_of_boat(struct ai_type *ait, struct unit *punit);
+bool dai_ferry_in_use(struct ai_type *ait, struct unit *pferry);
 
 /*
  * Main boat managing function.  Gets units on board to where they want to

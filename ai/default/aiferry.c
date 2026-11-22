@@ -468,6 +468,21 @@ bool is_boat_free(struct ai_type *ait, struct unit *boat,
 }
 
 /**********************************************************************//**
+  Does the ferry carry units, or has a passenger booked it? The passenger
+  field alone cannot tell: it is negative, never 0, for a ferry nobody
+  has booked. Always FALSE for a unit that is not a ferry.
+**************************************************************************/
+bool dai_ferry_in_use(struct ai_type *ait, struct unit *pferry)
+{
+  if (!dai_is_ferry(pferry, ait)) {
+    return FALSE;
+  }
+
+  return get_transporter_occupancy(pferry) > 0
+    || def_ai_unit_data(pferry, ait)->passenger > 0;
+}
+
+/**********************************************************************//**
   Check if unit is boss in ferry
 **************************************************************************/
 bool is_boss_of_boat(struct ai_type *ait, struct unit *punit)
