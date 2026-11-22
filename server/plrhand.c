@@ -1963,6 +1963,10 @@ void server_remove_player(struct player *pplayer)
     server.nbarbarians--;
   }
 
+  /* Treaties point to the player. Cancel them while the player's own
+   * connections are still attached to hear it. */
+  cancel_all_meetings(pplayer);
+
   /* Don't use conn_list_iterate here because connection_detach() can be
    * recursive and free the next connection pointer. */
   while (conn_list_size(pplayer->connections) > 0) {
