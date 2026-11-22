@@ -375,7 +375,8 @@ adv_want adv_city_worker_act_get(const struct city *pcity,
   city 'pcity'.
 **************************************************************************/
 void adv_city_worker_extra_set(struct city *pcity, int city_tile_index,
-                               const struct extra_type *pextra, int value)
+                               const struct extra_type *pextra,
+                               adv_want value)
 {
   if (pcity->server.adv->act_cache_radius_sq
       != city_map_radius_sq_get(pcity)) {
@@ -401,7 +402,8 @@ void adv_city_worker_extra_set(struct city *pcity, int city_tile_index,
   city 'pcity'.
 **************************************************************************/
 void adv_city_worker_rmextra_set(struct city *pcity, int city_tile_index,
-                                 const struct extra_type *pextra, int value)
+                                 const struct extra_type *pextra,
+                                 adv_want value)
 {
   if (pcity->server.adv->act_cache_radius_sq
       != city_map_radius_sq_get(pcity)) {
@@ -426,8 +428,9 @@ void adv_city_worker_rmextra_set(struct city *pcity, int city_tile_index,
   Return the value for extra on tile 'city_tile_index' of
   city 'pcity'.
 **************************************************************************/
-int adv_city_worker_extra_get(const struct city *pcity, int city_tile_index,
-                              const struct extra_type *pextra)
+adv_want adv_city_worker_extra_get(const struct city *pcity,
+                                   int city_tile_index,
+                                   const struct extra_type *pextra)
 {
   fc_assert_ret_val(NULL != pcity, 0);
   fc_assert_ret_val(NULL != pcity->server.adv, 0);
@@ -443,8 +446,9 @@ int adv_city_worker_extra_get(const struct city *pcity, int city_tile_index,
   Return the value for extra removal on tile 'city_tile_index' of
   city 'pcity'.
 **************************************************************************/
-int adv_city_worker_rmextra_get(const struct city *pcity, int city_tile_index,
-                                const struct extra_type *pextra)
+adv_want adv_city_worker_rmextra_get(const struct city *pcity,
+                                     int city_tile_index,
+                                     const struct extra_type *pextra)
 {
   fc_assert_ret_val(NULL != pcity, 0);
   fc_assert_ret_val(NULL != pcity->server.adv, 0);
