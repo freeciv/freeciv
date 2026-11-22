@@ -3030,12 +3030,14 @@ static void unit_disband_callback(GSimpleAction *action, GVariant *parameter,
     return;
   }
 
+  /* The question below waits in a nested main loop, where the city
+   * dialog may be closed. */
+  close_citydlg_unit_popover(g_object_get_data(G_OBJECT(action), "dlg"));
+
   punits = unit_list_new();
   unit_list_append(punits, punit);
   popup_disband_dialog(punits);
   unit_list_destroy(punits);
-
-  close_citydlg_unit_popover(g_object_get_data(G_OBJECT(action), "dlg"));
 }
 
 /***********************************************************************//**
@@ -3069,12 +3071,14 @@ static void unit_upgrade_callback(GSimpleAction *action, GVariant *parameter,
     return;
   }
 
+  /* The question below waits in a nested main loop, where the city
+   * dialog may be closed. */
+  close_citydlg_unit_popover(g_object_get_data(G_OBJECT(action), "dlg"));
+
   punits = unit_list_new();
   unit_list_append(punits, punit);
   popup_upgrade_dialog(punits);
   unit_list_destroy(punits);
-
-  close_citydlg_unit_popover(g_object_get_data(G_OBJECT(action), "dlg"));
 }
 
 /******** Callbacks for citizen bar, map funcs that are not update ********/
