@@ -629,7 +629,7 @@ static void select_impr_or_unit_callback(GtkWidget *wdg, gpointer data)
         g_free(buf);
         res = gtk_dialog_run(GTK_DIALOG(w));    /* Synchron. */
         gtk_widget_destroy(w);
-        if (res == GTK_RESPONSE_NO) {
+        if (res != GTK_RESPONSE_YES) {
           break;
         }
 
