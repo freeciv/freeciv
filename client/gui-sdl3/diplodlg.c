@@ -1783,3 +1783,11 @@ void popup_diplomacy_dialog(struct player *pplayer)
     flush_dirty();
   }
 }
+
+/**********************************************************************//**
+  Player's gold may have changed.
+**************************************************************************/
+void update_diplomacy_gold(struct player *pplayer)
+{
+  /* PORTME */
+}
