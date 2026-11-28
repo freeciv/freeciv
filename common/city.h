@@ -842,11 +842,12 @@ bool city_exist(int id);
 
 
 /* Iterates over all output types in the game. */
-#define output_type_iterate(output)					    \
-{									    \
-  Output_type_id output;						    \
-									    \
-  for (output = 0; output < O_LAST; output++) {
+#define output_type_iterate(output)                                         \
+{                                                                           \
+  int _oi_##output;                                                         \
+                                                                            \
+  for (_oi_##output = 0; _oi_##output < O_LAST; _oi_##output++) {           \
+    Output_type_id output = (enum output_type_id)_oi_##output;
 
 #define output_type_iterate_end						    \
   }									    \
