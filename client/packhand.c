@@ -62,6 +62,7 @@
 #include "cityrep_g.h"
 #include "connectdlg_g.h"
 #include "dialogs_g.h"
+#include "diplodlg_g.h"
 #include "editgui_g.h"
 #include "gui_main_g.h"
 #include "inteldlg_g.h"
@@ -2665,6 +2666,7 @@ void handle_player_info(const struct packet_player_info *pinfo)
     /* Just about any changes above require an update to the intelligence
      * dialog. */
     update_intel_dialog(pplayer);
+    update_diplomacy_gold(pplayer);
   }
 
   editgui_refresh();

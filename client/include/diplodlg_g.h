@@ -37,5 +37,6 @@ GUI_FUNC_PROTO(void, gui_recv_accept_treaty, struct Treaty *ptreaty,
                struct player *they)
 
 GUI_FUNC_PROTO(void, close_all_diplomacy_dialogs, void)
+GUI_FUNC_PROTO(void, update_diplomacy_gold, struct player *pplayer)
 
 #endif  /* FC__DIPLODLG_G_H */

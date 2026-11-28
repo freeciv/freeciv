@@ -1339,6 +1339,14 @@ static void diplo_dialog_returnkey(GtkWidget *w, gpointer data)
 }
 
 /************************************************************************//**
+  Player's gold may have changed
+****************************************************************************/
+void update_diplomacy_gold(struct player *pplayer)
+{
+  /* PORTME */
+}
+
+/************************************************************************//**
   Close all dialogs, for when client disconnects from game.
 ****************************************************************************/
 void close_all_diplomacy_dialogs(void)

@@ -1121,3 +1121,11 @@ void close_all_diplomacy_dialogs(void)
   dd->close();
   delete dd;
 }
+
+/************************************************************************//**
+  Player's gold may have changed.
+****************************************************************************/
+void update_diplomacy_gold(struct player *pplayer)
+{
+  /* PORTME */
+}
