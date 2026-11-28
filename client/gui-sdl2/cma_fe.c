@@ -699,6 +699,8 @@ static void set_cma_hscrollbars(void)
   /* Exit button */
   pbuf = cma->dlg->end_widget_list->prev;
   output_type_iterate(i) {
+    (void)i;
+
     /* Min label */
     pbuf = pbuf->prev;
     fc_snprintf(cbuf, sizeof(cbuf), "%d", *(int *)pbuf->prev->data.ptr);
