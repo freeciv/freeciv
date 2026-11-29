@@ -65,8 +65,11 @@
   background-repeat: repeat;
 }
 
-.notebook {
-  background-image: linear-gradient(to bottom right, #e8ddaa, #d1c4a7);
+/* gtk3 does not restyle a notebook page when the gtk theme's
+ * "notebook > stack:not(:only-child)" starts to match, unless some rule
+ * depends on the stack's position. This one does, and changes nothing. */
+notebook > stack:only-child {
+  background-image: none;
 }
 
 .toolbar {
