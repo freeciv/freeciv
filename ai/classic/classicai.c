@@ -77,7 +77,7 @@ static void cai_module_close(void)
 {
   struct ai_type *deftype = classic_ai_get_self();
 
-  FC_FREE(deftype->private);
+  FC_FREE(deftype->pprivate);
 }
 
 /**********************************************************************//**
@@ -613,7 +613,7 @@ bool fc_ai_classic_setup(struct ai_type *ai)
 
   private = fc_malloc(sizeof(struct dai_private_data));
   private->contemplace_workers = TRUE;
-  ai->private = private;
+  ai->pprivate = private;
 
   ai->funcs.module_close = cai_module_close;
 

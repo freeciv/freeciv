@@ -75,7 +75,7 @@ static void texai_module_close(void)
 {
   TEXAI_AIT;
 
-  FC_FREE(ait->private);
+  FC_FREE(ait->pprivate);
 }
 
 /**********************************************************************//**
@@ -610,7 +610,7 @@ bool fc_ai_tex_setup(struct ai_type *ai)
 
   private = fc_malloc(sizeof(struct dai_private_data));
   private->contemplace_workers = FALSE; /* We use custom code to set worker want and type */
-  ai->private = private;
+  ai->pprivate = private;
 
   texai_init_self(ai);
 
