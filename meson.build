@@ -4624,6 +4624,7 @@ install_data(
 install_data(
   'COPYING',
   'NEWS',
+  'NEWS-3.3',
   'INSTALL',
   'ChangeLog',
   'doc/BUGS',
