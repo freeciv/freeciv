@@ -57,7 +57,7 @@ msgstr ""
 "Project-Id-Version: Freeciv 3.4\n"
 "Report-Msgid-Bugs-To: https://redmine.freeciv.org/projects/freeciv\n"
 "POT-Creation-Date: 2026-07-26 04:27+0300\n"
-"PO-Revision-Date: 2026-11-24 20:39+0200\n"
+"PO-Revision-Date: 2026-12-02 22:37+0200\n"
 "Last-Translator: Codex (AI-assisted translation draft)\n"
 "Language-Team: Swedish <freeciv.sv@freelists.org>\n"
 "Language: sv\n"
@@ -317,7 +317,7 @@ msgstr "Det gick inte att tillämpa lösningen %1 för %2 på %3."
 #: tools/ruledit/requirers_dlg.cpp:57
 #, c-format
 msgid "Removing %s"
-msgstr "Tar bort %s"
+msgstr "Borttagning av %s"
 
 #. TRANS: %s could be any of a number of ruleset items (e.g., tech,
 #. * unit type, ...
@@ -591,11 +591,11 @@ msgstr "En byggnad med det regelnamnet finns redan!"
 
 #: tools/ruledit/tab_counters.cpp:100
 msgid "Default Value"
-msgstr "Standardvärde"
+msgstr "Startvärde"
 
 #: tools/ruledit/tab_counters.cpp:109
 msgid "Checkpoint"
-msgstr "Kontrollpunkt"
+msgstr "Tröskelvärde"
 
 #: tools/ruledit/tab_counters.cpp:121
 msgid "Behavior"
