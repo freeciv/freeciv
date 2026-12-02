@@ -58,7 +58,7 @@ msgstr ""
 "Project-Id-Version: Freeciv 3.4\n"
 "Report-Msgid-Bugs-To: https://redmine.freeciv.org/projects/freeciv\n"
 "POT-Creation-Date: 2026-11-04 18:41+0200\n"
-"PO-Revision-Date: 2026-11-24 20:39+0200\n"
+"PO-Revision-Date: 2026-12-03 06:25+0200\n"
 "Last-Translator: Codex (AI-assisted translation draft)\n"
 "Language-Team: Swedish <freeciv.sv@freelists.org>\n"
 "Language: sv\n"
@@ -5705,7 +5705,7 @@ msgstr "_Fjärrserver"
 #: client/gui-gtk-3.22/menu.c:298 client/gui-gtk-4.0/menu.c:576
 #: client/gui-gtk-5.0/menu.c:576
 msgid "Save Options _Now"
-msgstr "_Spara tillval"
+msgstr "_Spara tillval nu"
 
 #: client/gui-gtk-3.22/menu.c:300 client/gui-gtk-4.0/menu.c:584
 #: client/gui-gtk-5.0/menu.c:584
@@ -5999,7 +5999,7 @@ msgstr "Om Freeciv"
 #: client/gui-gtk-3.22/menu.c:443 client/gui-gtk-4.0/menu.c:579
 #: client/gui-gtk-5.0/menu.c:579
 msgid "Save Options on _Exit"
-msgstr "Spara val vid _avslut"
+msgstr "Spara tillval vid _avslut"
 
 #: client/gui-gtk-3.22/menu.c:445 client/gui-gtk-4.0/menu.c:627
 #: client/gui-gtk-5.0/menu.c:627
@@ -9028,11 +9028,11 @@ msgstr "Läs in en annan rutbildsuppsättning"
 
 #: client/gui-qt/menu.cpp:1003
 msgid "Save Options Now"
-msgstr "Spara inställningar nu"
+msgstr "Spara tillval nu"
 
 #: client/gui-qt/menu.cpp:1006
 msgid "Save Options on Exit"
-msgstr "Spara inställningar vid avslut"
+msgstr "Spara tillval vid avslut"
 
 #: client/gui-qt/menu.cpp:1016 client/gui-qt/menu.cpp:3917
 msgid "Save Game As..."
@@ -14753,15 +14753,15 @@ msgstr "Slå på detta val så sätts fokus på nyligen väckta enheter automati
 
 #: client/options.c:2309
 msgid "Keyboardless goto"
-msgstr "Tangentbordslöst gå-till"
+msgstr "Gå till utan tangentbord"
 
 #: client/options.c:2310
 msgid ""
 "If this option is set then a goto may be initiated by left-clicking and then "
 "holding down the mouse button while dragging the mouse onto a different tile."
 msgstr ""
-"Detta tillval gör det möjligt att utfärda ett gå-till-kommando genom att "
-"klicka och dra med vänsterknappen."
+"Med det här alternativet kan du ange vart en enhet ska gå genom att hålla "
+"ned vänster musknapp och dra pekaren till en annan ruta."
 
 #: client/options.c:2315
 msgid "Allow goto into the unknown"
@@ -24163,7 +24163,7 @@ msgstr "Magellans världsomsegling"
 
 #: data/civ1/buildings.ruleset:1160
 msgid "Gives all sea units 1 additional movement point."
-msgstr "Ger alla marina enheter ytterligare 1 drag. "
+msgstr "Ger alla dina marina enheter en extra förflyttningspoäng."
 
 #: data/civ1/buildings.ruleset:1165 data/civ2/buildings.ruleset:1612
 #: data/classic/buildings.ruleset:1665 data/sandbox/buildings.ruleset:2043
@@ -26366,9 +26366,9 @@ msgid ""
 "railroads. Units expend no movement points when moving along a railroad; you "
 "may ride a railroad indefinitely. (As may your enemies!)"
 msgstr ""
-"När du har lärt dig teknologin järnväg kan du uppgradera dina vägar till "
-"järnvägar. Trupper förbrukar inga drag när de färdas längs en järnväg; de "
-"kan färdas obegränsat långt på järnväg. (Det kan dina fiender också!)"
+"Med järnvägsteknik kan du uppgradera dina vägar till järnvägar. Det kostar "
+"inga förflyttningspoäng att färdas längs en järnväg, så dina trupper kan "
+"färdas hur långt som helst på den. Det kan även dina fienders trupper!"
 
 #: data/civ1/terrain.ruleset:1212
 msgid ""
@@ -27363,9 +27363,10 @@ msgid ""
 "the unit's movement points.  A unit must have some movement points left to "
 "be airlifted."
 msgstr ""
-"Två städer med flygplatser kan flygfrakta en trupp per omgång. Flygfrakt "
-"transporterar omedelbart truppen från en stad till en annan och förbrukar "
-"alla dess drag. En trupp måste ha drag kvar för att kunna flygfraktas."
+"Mellan två städer med flygplats kan en markenhet flygtransporteras per "
+"omgång. Enheten måste ha förflyttningspoäng kvar. Den flyttas omedelbart "
+"till den andra staden och förbrukar då alla sina återstående "
+"förflyttningspoäng."
 
 #: data/civ2/buildings.ruleset:136 data/classic/buildings.ruleset:136
 #: data/multiplayer/buildings.ruleset:164
@@ -27857,12 +27858,12 @@ msgid ""
 "Gives all your sea units 1 additional movement point. Makes all your new "
 "military sea units veterans (for all cities)."
 msgstr ""
-"Ger alla dina marina enheter 1 extra drag. Gör alla dina nya stridande "
-"marina enheter erfarna (i alla städer)."
+"Ger alla dina marina enheter en extra förflyttningspoäng. Militära "
+"sjöenheter som byggs i dina städer börjar på nivån ”erfaren”."
 
 #: data/civ2/buildings.ruleset:1607
 msgid "Gives all sea units 2 additional movement points."
-msgstr "Ger alla marina enheter 2 ytterligare drag."
+msgstr "Ger alla dina marina enheter två extra förflyttningspoäng."
 
 #: data/civ2/buildings.ruleset:1634 data/classic/buildings.ruleset:1687
 #: data/sandbox/buildings.ruleset:2065 data/civ2civ3/buildings.ruleset:1909
@@ -29772,12 +29773,12 @@ msgid ""
 "Gives all your sea units 1 additional movement point. Makes all your new "
 "military sea units veterans (for all your cities)."
 msgstr ""
-"Ger alla dina marina enheter 1 extra drag. Gör alla dina nya stridande "
-"marina enheter erfarna (i alla dina städer)."
+"Ger alla dina marina enheter en extra förflyttningspoäng. Militära "
+"sjöenheter som byggs i dina städer börjar på nivån ”erfaren”."
 
 #: data/classic/buildings.ruleset:1660
 msgid "Gives all your sea units 2 additional movement points."
-msgstr "Ger alla dina marina enheter 2 ytterligare drag."
+msgstr "Ger alla dina marina enheter två extra förflyttningspoäng."
 
 #: data/classic/buildings.ruleset:1759
 msgid ""
@@ -30608,10 +30609,10 @@ msgid ""
 "the unit's movement points. A unit must have some movement points left to be "
 "airlifted, and cannot carry cargo."
 msgstr ""
-"En stad med flygplats kan flygfrakta ytterligare en trupp per omgång. "
-"Flygfrakt transporterar omedelbart truppen från en stad till en annan och "
-"förbrukar alla dess drag. En trupp måste ha drag kvar för att kunna "
-"flygfraktas och får inte transportera någon last."
+"En flygplats gör att staden kan flygtransportera ytterligare en enhet per "
+"omgång. Enheten måste ha förflyttningspoäng kvar och får inte ha andra "
+"enheter ombord. Den flyttas omedelbart till destinationsstaden och förbrukar "
+"då alla sina återstående förflyttningspoäng."
 
 #: data/sandbox/buildings.ruleset:116
 msgid ""
@@ -31443,8 +31444,9 @@ msgid ""
 "Gives all your sea units 1 additional movement point. The chance of a sea "
 "unit getting the next veteran level after a battle increases by half."
 msgstr ""
-"Ger alla dina marina enheter 1 extra dragpoäng. Chansen att en marin enhet "
-"når nästa veterannivå efter ett slag ökar med hälften."
+"Dina enheter i klassen ”marin” får en extra förflyttningspoäng. För militära "
+"enheter i den klassen ökar chansen att nå nästa veterannivå efter strid med "
+"hälften av grundchansen för enhetens nuvarande nivå."
 
 #: data/sandbox/buildings.ruleset:2086 data/civ2civ3/buildings.ruleset:1930
 msgid ""
@@ -33929,10 +33931,10 @@ msgid ""
 "use all of the unit's movement points. A unit must have some movement points "
 "left to be airlifted, and cannot carry cargo."
 msgstr ""
-"Två städer med flygplatser kan flygfrakta 1 trupp per omgång (inklusive "
-"luftfartyg). Flygfrakt flyttar omedelbart truppen från den ena staden till "
-"den andra och förbrukar truppens samtliga dragpoäng. En trupp måste ha några "
-"dragpoäng kvar för att kunna flygfraktas och får inte bära last."
+"Mellan två städer med flygplats kan en enhet flygtransporteras per omgång. "
+"Det gäller även luftfartyg. Enheten måste ha förflyttningspoäng kvar och får "
+"inte ha andra enheter ombord. Den flyttas omedelbart till den andra staden "
+"och förbrukar då alla sina återstående förflyttningspoäng."
 
 #: data/civ2civ3/buildings.ruleset:652
 #, no-c-format
@@ -39582,7 +39584,7 @@ msgstr ""
 "                                 trupporder vid markering” är aktiverat)\n"
 "  Skift-vänsterklicka på trupp:  Lägg till truppen i markeringen (GTK)\n"
 "  Vänsterklicka och dra trupp:   Gå-till-kommando för truppen\n"
-"                                 (om ”Tangentbordslöst gå-till” är "
+"                                 (om ”Gå till utan tangentbord” är "
 "aktiverat)\n"
 "  Mittenklicka, Alt-vänsterklicka: Visa information om rutan\n"
 "  Högerklicka:                   Centrera rutan i vyn\n"
@@ -39600,17 +39602,15 @@ msgid ""
 "preferred. If keyboardless goto is enabled, dragging allows the unit to be "
 "selected and moved in one gesture."
 msgstr ""
-"  Snabb truppmarkering:\n"
-"  ======================\n"
-"  Ctrl-vänsterklicka på ruta:    Markera en marin enhet (transportörer "
-"föredras)\n"
-"  Ctrl-högerklicka på ruta:      Markera en marktrupp (stridande enheter "
-"föredras)\n"
+"  Snabbmarkering av enheter (GTK):\n"
+"  ================================\n"
+"  Ctrl-vänsterklick på en ruta:  Prioritera transportenheter och sjöenheter\n"
+"  Ctrl-högerklick på en ruta:    Prioritera markenheter, särskilt militära\n"
 "\n"
-"  Dessa kombinationer väljer och markerar en enda trupp bland dem som står "
-"på en ruta. När allt annat är lika föredras trupper som har "
-"förflyttningspoäng kvar. Om tangentbordslöst gå-till är aktiverat kan "
-"truppen markeras och flyttas med en enda dragrörelse."
+"  Dessa kombinationer markerar en enda enhet på rutan. Om flera enheter "
+"annars är likvärdiga väljs i första hand en som har förflyttningspoäng kvar. "
+"Om ”Gå till utan tangentbord” är aktiverat kan du markera och flytta enheten "
+"med en enda dragrörelse."
 
 #: data/helpdata.txt:1754
 msgid ""
@@ -39862,8 +39862,8 @@ msgid ""
 "Use 'Game' --> 'Options' --> 'Save Settings' to store your presets "
 "permanently."
 msgstr ""
-"Använd ”Spel” → ”Inställningar” → ”Spara inställningar” för att spara "
-"förinställningarna permanent."
+"Välj ”Spel” → ”Tillval” → ”Spara tillval nu” för att spara dina förval "
+"permanent."
 
 #: data/helpdata.txt:1869
 msgid ""
@@ -52360,17 +52360,19 @@ msgstr ""
 
 #: server/settings.c:2771
 msgid "Turns until player contact is lost"
-msgstr "Omgångar innan kontakt tappas"
+msgstr "Omgångar med diplomatisk kontakt utan ambassad"
 
 #: server/settings.c:2772
 msgid ""
 "Players may meet for diplomacy this number of turns after their units have "
-"last met, even when they do not have an embassy. If set to zero, then "
-"players cannot meet unless they have an embassy."
+"last met, even when they do not have an embassy. This is a base value, which "
+"ruleset may adjust. If set to zero, then players cannot meet unless they "
+"have an embassy."
 msgstr ""
-"Spelare kan ha diplomatiska möten så här många omgångar efter att deras "
-"trupper senast möttes, även om de inte har ambassader hos varandra. Sätt "
-"detta till 0 för att förhindra möte utan ambassad."
+"Efter den senaste kontakten, till exempel när två spelares enheter möttes, "
+"kan spelarna inleda diplomatiska möten utan ambassad i så här många "
+"omgångar. Regelverket kan justera antalet omgångar. Om värdet är noll kan "
+"ett möte bara inledas om minst en av spelarna har en ambassad hos den andra."
 
 #: server/settings.c:2783
 msgid "Rebuild palace whenever capital is conquered"
