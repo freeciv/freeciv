@@ -71,7 +71,7 @@ struct unit_type_ai
 #define IS_ATTACKER(ptype) \
   (ptype->attack_strength > ptype->transport_capacity)
 #define POTENTIALLY_HOSTILE_PLAYER(ait, pplayer, aplayer)               \
-  (WAR(pplayer, aplayer) || NEVER_MET(pplayer, aplayer)                 \
+  (WAR(pplayer, aplayer)                                                \
    || dai_diplomacy_get(ait, pplayer, aplayer)->countdown >= 0)
 #define UNITTYPE_COSTS(ut)						\
   (ut->pop_cost * 3 + ut->happy_cost					\
