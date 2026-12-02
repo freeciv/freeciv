@@ -1,6 +1,6 @@
                   Freeciv Frequently Asked Questions (FAQ)
 
-                 (from https://www.freeciv.org/wiki/FAQ_3.2)
+                 (from https://www.freeciv.org/wiki/FAQ_3.3)
 
    Contents
 
@@ -662,7 +662,7 @@ Starting game.
    wrong with your setup.
 
    First, check your Freeciv version. Freeciv clients can only talk to
-   servers of the same major version (3.2.x can only talk to 3.2.y), and
+   servers of the same major version (3.3.x can only talk to 3.3.y), and
    there may simply be no public servers for the version you're running.
    Check out the https://meta.freeciv.org/ web interface
    (which shows servers for all versions) and look at the "version" column.
@@ -711,8 +711,8 @@ Starting game.
    Clients and servers of different major versions are generally
    incompatible due to changes in the client/server protocol. You will see
    incompatibilities as a 'mismatched capabilities' error. Different minor
-   versions should be compatible, however. For example, 3.2.7 and 3.2.0
-   are compatible; 3.1.5 and 3.2.0 are not.
+   versions should be compatible, however. For example, 3.3.2 and 3.3.0
+   are compatible; 3.2.6 and 3.3.0 are not.
 
 -------
 
@@ -731,11 +731,11 @@ Starting game.
 3.7 HOME directory not set?
 
    The Freeciv client wants to write a configuration file named
-   freeciv-client-rc-3.2 (for Freeciv 3.2.x) in a directory called
+   freeciv-client-rc-3.3 (for Freeciv 3.3.x) in a directory called
    .freeciv in your $HOME directory. On Windows that's %APPDATA%.
-   So for instance for Freeciv 3.2 the Windows clients might put
+   So for instance for Freeciv 3.3 the Windows clients might put
    their common configuration file in
-   C:\Users\username\AppData\Roaming\.freeciv\freeciv-client-rc-3.2.
+   C:\Users\username\AppData\Roaming\.freeciv\freeciv-client-rc-3.3.
 
 -------
 
@@ -1040,13 +1040,13 @@ freeciv-gtk4 -d verbose -P <plugin> -S stdsounds
 
    Then you have to unpack the tileset into the appropriate place. It's
    best to install it in your user directory. Locate the existing client
-   settings file freeciv-client-rc-3.2; see the question HOME directory
+   settings file freeciv-client-rc-3.3; see the question HOME directory
    not set? to see where that might be. You want to put the tileset in a
-   subdirectory named after the current version (e.g., 3.2\) in the same
+   subdirectory named after the current version (e.g., 3.3\) in the same
    place as the client settings file. Usually, the main tilespec file
-   foo.tilespec goes directly under 3.2\, and the rest of the tileset
+   foo.tilespec goes directly under 3.3\, and the rest of the tileset
    files will go in a subdirectory named after the tileset (e.g.,
-   3.2\foo).
+   3.3\foo).
 
    You can alternatively unpack the tileset into the same data directory
    as the rest of your Freeciv installation, alongside the supplied
@@ -1078,7 +1078,7 @@ freeciv-gtk4 --tiles hexemplio
    previous question). Generally, the .ruleset and .lua files go in a
    subdirectory named after the ruleset (for instance ancients\*.ruleset;
    if there is a .serv or .modpack file it generally goes directly
-   in the 3.2\ directory.
+   in the 3.3\ directory.
 
    Then you need to tell Freeciv to use it. For single-player games, if
    there is a .modpack file, the ruleset should be available to select from
