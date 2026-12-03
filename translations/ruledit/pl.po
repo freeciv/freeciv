@@ -3,10 +3,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Freeciv (ruledit) S3_2\n"
+"Project-Id-Version: Freeciv (ruledit) S3_3\n"
 "Report-Msgid-Bugs-To: https://redmine.freeciv.org/projects/freeciv\n"
 "POT-Creation-Date: 2026-07-26 04:27+0300\n"
-"PO-Revision-Date: 2026-08-18 13:57+0200\n"
+"PO-Revision-Date: 2026-12-01 19:29+0100\n"
 "Last-Translator: Hubert Kowalewski <hubkow@gmail.com>\n"
 "Language-Team: hubkow@gmail.com\n"
 "Language: pl\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 "
 "|| n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.9\n"
 
 #: tools/ruledit/conversion_log.cpp:41 tools/ruledit/effect_edit.cpp:133
 #: tools/ruledit/helpeditor.cpp:54 tools/ruledit/req_vec_fix.cpp:191
@@ -346,10 +346,8 @@ msgid "Unrecognized option: \"%s\"\n"
 msgstr "Nierozpoznana opcja: \"%s\"\n"
 
 #: tools/ruledit/ruledit_qt.cpp:127
-#, fuzzy
-#| msgid "built in Qt6 mode."
 msgid "built in Qt6x mode."
-msgstr "skompilowano w trybie Qt6."
+msgstr "skompilowano w trybie Qt6x."
 
 #: tools/ruledit/ruledit_qt.cpp:129
 msgid "built in Qt6 mode."
