@@ -30,7 +30,7 @@ to load rulesets that are not meant to be used with current
 version of freeciv, one usually wants to set FREECIV_DATA_PATH
 environment variable to point to datadir of the old freeciv
 version before using it. By default it saves updated ruleset
-to directory named after ruleset name with prefix ".ruleup"
+to directory named after ruleset name with suffix ".ruleup"
 added.
 
 .SH BUGS
