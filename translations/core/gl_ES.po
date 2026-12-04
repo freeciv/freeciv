@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freeciv 3.2.92.1-dev\n"
 "Report-Msgid-Bugs-To: https://redmine.freeciv.org/projects/freeciv\n"
-"POT-Creation-Date: 2026-11-04 20:02+0200\n"
+"POT-Creation-Date: 2026-11-30 22:36+0200\n"
 "PO-Revision-Date: 2026-11-02 22:27+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -545,7 +545,7 @@ msgstr "personalizado"
 #: client/gui-sdl2/cityrep.c:572 client/gui-sdl2/cityrep.c:1114
 #: client/gui-sdl2/wldlg.c:1481 client/gui-sdl2/wldlg.c:1485
 #: client/gui-sdl3/cityrep.c:568 client/gui-sdl3/cityrep.c:1110
-#: client/gui-sdl3/wldlg.c:1477 client/gui-sdl3/wldlg.c:1481 client/text.c:951
+#: client/gui-sdl3/wldlg.c:1477 client/gui-sdl3/wldlg.c:1481 client/text.c:952
 msgid "never"
 msgstr "xamais"
 
@@ -556,8 +556,8 @@ msgstr "xamais"
 #: client/gui-gtk-4.0/helpdlg.c:1392 client/gui-gtk-4.0/helpdlg.c:1402
 #: client/gui-gtk-4.0/helpdlg.c:1413 client/gui-qt/citydlg.cpp:3252
 #: client/gui-qt/helpdlg.cpp:1345 client/gui-qt/helpdlg.cpp:1367
-#: client/gui-qt/helpdlg.cpp:1390 client/helpdata.c:3814 client/text.c:949
-#: client/text.c:1440
+#: client/gui-qt/helpdlg.cpp:1390 client/helpdata.c:3814 client/text.c:950
+#: client/text.c:1441
 #, c-format
 msgid "%d turn"
 msgid_plural "%d turns"
@@ -1220,7 +1220,7 @@ msgstr "Mellores unidades de defensa"
 #: client/gui-gtk-3.22/cityrep.c:1554 client/gui-gtk-3.22/cityrep.c:1573
 #: client/gui-gtk-3.22/cityrep.c:1593 client/gui-gtk-3.22/menu.c:404
 #: client/gui-gtk-3.22/repodlgs.c:1665 client/gui-gtk-4.0/menu.c:985
-#: client/gui-gtk-4.0/repodlgs.c:1697 client/gui-qt/cityrep.cpp:740
+#: client/gui-gtk-4.0/repodlgs.c:1683 client/gui-qt/cityrep.cpp:740
 #: client/gui-qt/menu.cpp:1557 client/gui-qt/pages.cpp:756
 #: client/gui-qt/pages.cpp:1341 client/gui-sdl2/helpdlg.c:768
 #: client/gui-sdl2/mapctrl.c:1732 client/gui-sdl2/repodlgs.c:394
@@ -1315,7 +1315,7 @@ msgstr "Corrupción"
 
 #: client/cityrepdata.c:802 client/gui-gtk-3.22/menu.c:396
 #: client/gui-gtk-3.22/repodlgs.c:1129 client/gui-gtk-4.0/menu.c:973
-#: client/gui-gtk-4.0/repodlgs.c:1163 client/gui-qt/menu.cpp:1569
+#: client/gui-gtk-4.0/repodlgs.c:1149 client/gui-qt/menu.cpp:1569
 #: client/gui-qt/pages.cpp:771 client/gui-sdl2/mapctrl.c:1498
 #: client/gui-sdl3/mapctrl.c:1494 client/include/helpdlg_g.h:45
 #: data/helpdata.txt:453
@@ -1872,12 +1872,12 @@ msgstr ""
 msgid "Starting local server..."
 msgstr "Iniciando servidor local..."
 
-#: client/connectdlg_common.c:282 client/connectdlg_common.c:564
+#: client/connectdlg_common.c:282 client/connectdlg_common.c:567
 msgid "Couldn't start the server."
 msgstr "Non se puido iniciar o servidor."
 
-#: client/connectdlg_common.c:284 client/connectdlg_common.c:566
-#: client/connectdlg_common.c:605
+#: client/connectdlg_common.c:284 client/connectdlg_common.c:569
+#: client/connectdlg_common.c:608
 msgid "You'll have to start one manually. Sorry..."
 msgstr "Terás que iniciar un manualmente. Sentímolo..."
 
@@ -1889,22 +1889,22 @@ msgstr "Non se pode atopar o directorio de almacenamento de freeciv"
 msgid "You'll have to start server manually. Sorry..."
 msgstr "Terá que iniciar o servidor manualmente. Sentímolo..."
 
-#: client/connectdlg_common.c:601
+#: client/connectdlg_common.c:604
 msgid "Couldn't connect to the server."
 msgstr "Non se puido conectar ao servidor."
 
-#: client/connectdlg_common.c:603
+#: client/connectdlg_common.c:606
 msgid "We probably couldn't start it from here."
 msgstr "Probablemente non puidemos comezalo dende aquí."
 
-#: client/connectdlg_common.c:735
+#: client/connectdlg_common.c:738
 msgid ""
 "Established control over the server. You have command access level 'hack'."
 msgstr ""
 "Control establecido sobre o servidor. Tes o nivel de acceso a comandos "
 "'hack'."
 
-#: client/connectdlg_common.c:741
+#: client/connectdlg_common.c:744
 msgid ""
 "Failed to obtain the required access level to take control of the server. "
 "Attempting to shut down server."
@@ -2210,7 +2210,7 @@ msgstr "(sen nome)"
 #: client/gui-gtk-3.22/repodlgs.c:1620 client/gui-gtk-4.0/action_dialog.c:501
 #: client/gui-gtk-4.0/action_dialog.c:540
 #: client/gui-gtk-4.0/action_dialog.c:1037 client/gui-gtk-4.0/citydlg.c:3355
-#: client/gui-gtk-4.0/repodlgs.c:1653 client/gui-qt/citydlg.cpp:3526
+#: client/gui-gtk-4.0/repodlgs.c:1639 client/gui-qt/citydlg.cpp:3526
 #: client/gui-qt/dialogs.cpp:4340 client/gui-qt/dialogs.cpp:4403
 #: client/gui-qt/dialogs.cpp:4451 client/gui-qt/repodlgs.cpp:214
 #: client/gui-sdl2/action_dialog.c:1664 client/gui-sdl2/action_dialog.c:1943
@@ -2218,7 +2218,7 @@ msgstr "(sen nome)"
 #: client/gui-sdl2/repodlgs.c:211 client/gui-sdl3/action_dialog.c:1664
 #: client/gui-sdl3/action_dialog.c:1943 client/gui-sdl3/action_dialog.c:2107
 #: client/gui-sdl3/citydlg.c:1188 client/gui-sdl3/repodlgs.c:211
-#: client/text.c:1348 common/unit.c:2126 server/unithand.c:2183
+#: client/text.c:1349 common/unit.c:2126 server/unithand.c:2183
 #: server/unithand.c:2893
 #, c-format
 msgid "Treasury contains %d gold."
@@ -2944,7 +2944,7 @@ msgstr "Ciencia"
 
 #: client/gui-gtk-3.22/citydlg.c:1511 client/gui-gtk-3.22/editprop.c:4589
 #: client/gui-gtk-3.22/repodlgs.c:1334 client/gui-gtk-4.0/citydlg.c:1436
-#: client/gui-gtk-4.0/editprop.c:4599 client/gui-gtk-4.0/repodlgs.c:1367
+#: client/gui-gtk-4.0/editprop.c:4599 client/gui-gtk-4.0/repodlgs.c:1353
 #: client/gui-qt/citydlg.cpp:1919 client/gui-qt/pages.cpp:1347
 #: client/plrdlg_common.c:586 common/city.c:92 data/civ1/terrain.ruleset:1246
 #: data/civ2/terrain.ruleset:1389 data/classic/terrain.ruleset:1689
@@ -3015,8 +3015,8 @@ msgstr "_Listar as unidades presentes..."
 #: client/gui-gtk-4.0/gamedlgs.c:317 client/gui-gtk-4.0/helpdlg.c:554
 #: client/gui-gtk-4.0/inteldlg.c:259 client/gui-gtk-4.0/inteldlg.c:405
 #: client/gui-gtk-4.0/luaconsole.c:242 client/gui-gtk-4.0/messagewin.c:383
-#: client/gui-gtk-4.0/plrdlg.c:595 client/gui-gtk-4.0/repodlgs.c:628
-#: client/gui-gtk-4.0/repodlgs.c:1234 client/gui-gtk-4.0/repodlgs.c:1761
+#: client/gui-gtk-4.0/plrdlg.c:595 client/gui-gtk-4.0/repodlgs.c:614
+#: client/gui-gtk-4.0/repodlgs.c:1220 client/gui-gtk-4.0/repodlgs.c:1747
 #: client/gui-gtk-4.0/spaceshipdlg.c:229 client/gui-gtk-4.0/unitselect.c:273
 #: client/gui-gtk-4.0/wldlg.c:232 client/gui-gtk-4.0/wldlg.c:393
 msgid "_Close"
@@ -3518,7 +3518,7 @@ msgstr "Maximizar o crecemento"
 
 #: client/gui-gtk-3.22/cma_fe.c:441 client/gui-gtk-3.22/repodlgs.c:613
 #: client/gui-gtk-3.22/wldlg.c:1229 client/gui-gtk-4.0/cma_fe.c:462
-#: client/gui-gtk-4.0/repodlgs.c:645 client/gui-gtk-4.0/wldlg.c:1314
+#: client/gui-gtk-4.0/repodlgs.c:631 client/gui-gtk-4.0/wldlg.c:1314
 #: client/gui-qt/menu.cpp:1653
 msgid "Help"
 msgstr "Axuda"
@@ -3680,7 +3680,7 @@ msgid "Upgrade Unit!"
 msgstr "Actualiza unidade!"
 
 #: client/gui-gtk-3.22/dialogs.c:1457 client/gui-gtk-3.22/repodlgs.c:1640
-#: client/gui-gtk-4.0/dialogs.c:1497 client/gui-gtk-4.0/repodlgs.c:1673
+#: client/gui-gtk-4.0/dialogs.c:1497 client/gui-gtk-4.0/repodlgs.c:1659
 #: client/gui-qt/dialogs.cpp:5130 client/gui-qt/repodlgs.cpp:226
 #: client/gui-sdl2/dialogs.c:704 client/gui-sdl2/repodlgs.c:225
 #: client/gui-sdl3/dialogs.c:700 client/gui-sdl3/repodlgs.c:225
@@ -3689,7 +3689,7 @@ msgstr "Actualizar unidades obsoletas"
 
 #: client/gui-gtk-3.22/dialogs.c:1486 client/gui-gtk-3.22/dialogs.c:1495
 #: client/gui-gtk-3.22/repodlgs.c:1040 client/gui-gtk-4.0/dialogs.c:1527
-#: client/gui-gtk-4.0/dialogs.c:1536 client/gui-gtk-4.0/repodlgs.c:1074
+#: client/gui-gtk-4.0/dialogs.c:1536 client/gui-gtk-4.0/repodlgs.c:1060
 #: client/gui-qt/repodlgs.cpp:1462 client/gui-sdl2/dialogs.c:905
 #: client/gui-sdl3/dialogs.c:901
 msgid "Disband Units"
@@ -3907,7 +3907,7 @@ msgstr ""
 
 #: client/gui-gtk-3.22/editgui.c:1290 client/gui-gtk-3.22/repodlgs.c:837
 #: client/gui-gtk-3.22/unitselect.c:97 client/gui-gtk-4.0/editgui.c:1294
-#: client/gui-gtk-4.0/repodlgs.c:869 client/gui-gtk-4.0/unitselect.c:97
+#: client/gui-gtk-4.0/repodlgs.c:855 client/gui-gtk-4.0/unitselect.c:97
 #: client/gui-qt/repodlgs.cpp:1222
 msgid "Count"
 msgstr "Cantidade"
@@ -4155,7 +4155,7 @@ msgstr "Nacións"
 #: client/gui-gtk-3.22/editprop.c:4513 client/gui-gtk-3.22/pages.c:1409
 #: client/gui-gtk-3.22/repodlgs.c:831 client/gui-gtk-3.22/wldlg.c:996
 #: client/gui-gtk-4.0/editprop.c:4523 client/gui-gtk-4.0/pages.c:1440
-#: client/gui-gtk-4.0/repodlgs.c:863 client/gui-gtk-4.0/wldlg.c:1019
+#: client/gui-gtk-4.0/repodlgs.c:849 client/gui-gtk-4.0/wldlg.c:1019
 #: client/gui-qt/pages.cpp:342 client/gui-qt/repodlgs.cpp:1221
 msgid "Type"
 msgstr "Tipo"
@@ -4471,7 +4471,7 @@ msgid "Show _All Cities"
 msgstr "Amosar _tódalas cidades"
 
 #: client/gui-gtk-3.22/gotodlg.c:346 client/gui-gtk-4.0/gotodlg.c:346
-#: client/text.c:1175
+#: client/text.c:1176
 msgid "No units selected."
 msgstr "Non se seleccionaron unidades."
 
@@ -5711,7 +5711,7 @@ msgid "C_onvert"
 msgstr "C_onverter"
 
 #: client/gui-gtk-3.22/menu.c:585 client/gui-gtk-3.22/repodlgs.c:1203
-#: client/gui-gtk-4.0/menu.c:801 client/gui-gtk-4.0/repodlgs.c:1237
+#: client/gui-gtk-4.0/menu.c:801 client/gui-gtk-4.0/repodlgs.c:1223
 msgid "_Disband"
 msgstr "_Disolver"
 
@@ -5957,7 +5957,7 @@ msgid "_Save"
 msgstr "_Gardar"
 
 #: client/gui-gtk-3.22/optiondlg.c:373 client/gui-gtk-4.0/optiondlg.c:396
-#: client/gui-qt/optiondlg.cpp:147 client/gui-qt/shortcuts.cpp:632
+#: client/gui-qt/optiondlg.cpp:147 client/gui-qt/shortcuts.cpp:626
 msgid "Reset"
 msgstr "Restablecer"
 
@@ -6516,7 +6516,7 @@ msgstr ""
 #. TRANS: Research report title
 #. TRANS: Research report action
 #. TRANS: Research report title
-#: client/gui-gtk-3.22/repodlgs.c:592 client/gui-gtk-4.0/repodlgs.c:626
+#: client/gui-gtk-3.22/repodlgs.c:592 client/gui-gtk-4.0/repodlgs.c:612
 #: client/gui-qt/menu.cpp:1573 client/gui-qt/pages.cpp:768
 #: client/gui-sdl2/mapctrl.c:1513 client/gui-sdl2/mapview.c:345
 #: client/gui-sdl2/mapview.c:353 client/gui-sdl2/mapview.c:361
@@ -6527,144 +6527,144 @@ msgstr ""
 msgid "Research"
 msgstr "Investigación"
 
-#: client/gui-gtk-3.22/repodlgs.c:606 client/gui-gtk-4.0/repodlgs.c:638
+#: client/gui-gtk-3.22/repodlgs.c:606 client/gui-gtk-4.0/repodlgs.c:624
 #: client/gui-qt/pages.cpp:1425
 msgid "Researching"
 msgstr "Investigando"
 
-#: client/gui-gtk-3.22/repodlgs.c:638 client/gui-gtk-4.0/repodlgs.c:670
+#: client/gui-gtk-3.22/repodlgs.c:638 client/gui-gtk-4.0/repodlgs.c:656
 msgid "Goal"
 msgstr "Obxectivo"
 
 #. TRANS: As in 'Show all (even not reachable) techs'.
-#: client/gui-gtk-3.22/repodlgs.c:671 client/gui-gtk-4.0/repodlgs.c:703
+#: client/gui-gtk-3.22/repodlgs.c:671 client/gui-gtk-4.0/repodlgs.c:689
 msgid "Show all"
 msgstr "Amosar todo"
 
-#: client/gui-gtk-3.22/repodlgs.c:833 client/gui-gtk-4.0/repodlgs.c:865
+#: client/gui-gtk-3.22/repodlgs.c:833 client/gui-gtk-4.0/repodlgs.c:851
 #: client/gui-qt/repodlgs.cpp:1221
 msgid "?Building or Unit type:Name"
 msgstr "Nome"
 
-#: client/gui-gtk-3.22/repodlgs.c:835 client/gui-gtk-4.0/repodlgs.c:867
+#: client/gui-gtk-3.22/repodlgs.c:835 client/gui-gtk-4.0/repodlgs.c:853
 #: client/gui-qt/repodlgs.cpp:1221
 msgid "Redundant"
 msgstr "Redundante"
 
 #: client/gui-gtk-3.22/repodlgs.c:839 client/gui-gtk-3.22/wldlg.c:996
-#: client/gui-gtk-4.0/repodlgs.c:871 client/gui-gtk-4.0/wldlg.c:1019
+#: client/gui-gtk-4.0/repodlgs.c:857 client/gui-gtk-4.0/wldlg.c:1019
 #: client/gui-qt/repodlgs.cpp:1222 tools/manual/manual_buildings.c:60
 msgid "Cost"
 msgstr "Custo"
 
 #. TRANS: Upkeep total, count*cost.
-#: client/gui-gtk-3.22/repodlgs.c:842 client/gui-gtk-4.0/repodlgs.c:874
+#: client/gui-gtk-3.22/repodlgs.c:842 client/gui-gtk-4.0/repodlgs.c:860
 #: client/gui-qt/repodlgs.cpp:1222 client/gui-sdl2/repodlgs.c:2131
 #: client/gui-sdl3/repodlgs.c:2131
 msgid "U Total"
 msgstr "En Total"
 
-#: client/gui-gtk-3.22/repodlgs.c:945 client/gui-gtk-4.0/repodlgs.c:977
+#: client/gui-gtk-3.22/repodlgs.c:945 client/gui-gtk-4.0/repodlgs.c:963
 #: client/gui-qt/pages.cpp:2200 client/gui-qt/repodlgs.cpp:1393
 #, c-format
 msgid "Income: %d    Total Costs: %d"
 msgstr "Ingresos: %d    Custos totais: %d"
 
 #. TRANS: %s is an improvement
-#: client/gui-gtk-3.22/repodlgs.c:1006 client/gui-gtk-4.0/repodlgs.c:1039
+#: client/gui-gtk-3.22/repodlgs.c:1006 client/gui-gtk-4.0/repodlgs.c:1025
 #: client/gui-qt/repodlgs.cpp:1542
 #, c-format
 msgid "Do you really wish to sell every redundant %s (%d total)?"
 msgstr "Realmente queres vender cada %s redundante (%d total)?"
 
 #. TRANS: %s is an improvement
-#: client/gui-gtk-3.22/repodlgs.c:1009 client/gui-gtk-4.0/repodlgs.c:1042
+#: client/gui-gtk-3.22/repodlgs.c:1009 client/gui-gtk-4.0/repodlgs.c:1028
 #: client/gui-qt/repodlgs.cpp:1499
 #, c-format
 msgid "Do you really wish to sell every %s (%d total)?"
 msgstr "Realmente queres vender cada %s (%d total)?"
 
-#: client/gui-gtk-3.22/repodlgs.c:1014 client/gui-gtk-4.0/repodlgs.c:1047
+#: client/gui-gtk-3.22/repodlgs.c:1014 client/gui-gtk-4.0/repodlgs.c:1033
 #: client/gui-qt/repodlgs.cpp:1503 client/gui-qt/repodlgs.cpp:1546
 msgid "Sell Improvements"
 msgstr "Vender melloras"
 
 #. TRANS: %s is a unit
-#: client/gui-gtk-3.22/repodlgs.c:1035 client/gui-gtk-4.0/repodlgs.c:1069
+#: client/gui-gtk-3.22/repodlgs.c:1035 client/gui-gtk-4.0/repodlgs.c:1055
 #: client/gui-qt/repodlgs.cpp:1459
 #, c-format
 msgid "Do you really wish to disband every %s (%d total)?"
 msgstr "Realmente queres disolver cada %s (%d total)?"
 
-#: client/gui-gtk-3.22/repodlgs.c:1060 client/gui-gtk-4.0/repodlgs.c:1094
+#: client/gui-gtk-3.22/repodlgs.c:1060 client/gui-gtk-4.0/repodlgs.c:1080
 #: client/gui-qt/repodlgs.cpp:1519 client/gui-qt/repodlgs.cpp:1562
 msgid "Sell-Off: Results"
 msgstr "Venda masiva: resultados"
 
-#: client/gui-gtk-3.22/repodlgs.c:1207 client/gui-gtk-4.0/repodlgs.c:1241
+#: client/gui-gtk-3.22/repodlgs.c:1207 client/gui-gtk-4.0/repodlgs.c:1227
 msgid "Sell _All"
 msgstr "Vender _todo"
 
-#: client/gui-gtk-3.22/repodlgs.c:1211 client/gui-gtk-4.0/repodlgs.c:1245
+#: client/gui-gtk-3.22/repodlgs.c:1211 client/gui-gtk-4.0/repodlgs.c:1231
 msgid "Sell _Redundant"
 msgstr "Vender _Excedente"
 
-#: client/gui-gtk-3.22/repodlgs.c:1319 client/gui-gtk-4.0/repodlgs.c:1352
+#: client/gui-gtk-3.22/repodlgs.c:1319 client/gui-gtk-4.0/repodlgs.c:1338
 msgid "Unit Type"
 msgstr "Tipo de Unidade"
 
-#: client/gui-gtk-3.22/repodlgs.c:1321 client/gui-gtk-4.0/repodlgs.c:1354
+#: client/gui-gtk-3.22/repodlgs.c:1321 client/gui-gtk-4.0/repodlgs.c:1340
 msgid "?Upgradable unit [short]:U"
 msgstr "M"
 
-#: client/gui-gtk-3.22/repodlgs.c:1322 client/gui-gtk-4.0/repodlgs.c:1355
+#: client/gui-gtk-3.22/repodlgs.c:1322 client/gui-gtk-4.0/repodlgs.c:1341
 msgid "Upgradable"
 msgstr "Actualizable"
 
 #. TRANS: "In progress" abbreviation.
 #. URD_COL_IN_PROGRESS
-#: client/gui-gtk-3.22/repodlgs.c:1326 client/gui-gtk-4.0/repodlgs.c:1359
+#: client/gui-gtk-3.22/repodlgs.c:1326 client/gui-gtk-4.0/repodlgs.c:1345
 msgid "In-Prog"
 msgstr "En Prog"
 
-#: client/gui-gtk-3.22/repodlgs.c:1327 client/gui-gtk-4.0/repodlgs.c:1360
+#: client/gui-gtk-3.22/repodlgs.c:1327 client/gui-gtk-4.0/repodlgs.c:1346
 msgid "In progress"
 msgstr "En proceso"
 
-#: client/gui-gtk-3.22/repodlgs.c:1328 client/gui-gtk-4.0/repodlgs.c:1361
+#: client/gui-gtk-3.22/repodlgs.c:1328 client/gui-gtk-4.0/repodlgs.c:1347
 msgid "Active"
 msgstr "Activo"
 
-#: client/gui-gtk-3.22/repodlgs.c:1330 client/gui-gtk-4.0/repodlgs.c:1363
+#: client/gui-gtk-3.22/repodlgs.c:1330 client/gui-gtk-4.0/repodlgs.c:1349
 #: client/gui-qt/citydlg.cpp:1919 common/city.c:90
 msgid "Shield"
 msgstr "Escudo"
 
-#: client/gui-gtk-3.22/repodlgs.c:1331 client/gui-gtk-4.0/repodlgs.c:1364
+#: client/gui-gtk-3.22/repodlgs.c:1331 client/gui-gtk-4.0/repodlgs.c:1350
 msgid "Total shield upkeep"
 msgstr "Mantemento total de escudos"
 
-#: client/gui-gtk-3.22/repodlgs.c:1332 client/gui-gtk-4.0/repodlgs.c:1365
+#: client/gui-gtk-3.22/repodlgs.c:1332 client/gui-gtk-4.0/repodlgs.c:1351
 #: client/gui-qt/citydlg.cpp:1919 common/city.c:89
 msgid "Food"
 msgstr "Alimento"
 
-#: client/gui-gtk-3.22/repodlgs.c:1333 client/gui-gtk-4.0/repodlgs.c:1366
+#: client/gui-gtk-3.22/repodlgs.c:1333 client/gui-gtk-4.0/repodlgs.c:1352
 msgid "Total food upkeep"
 msgstr "Mantemento total do alimento"
 
-#: client/gui-gtk-3.22/repodlgs.c:1335 client/gui-gtk-4.0/repodlgs.c:1368
+#: client/gui-gtk-3.22/repodlgs.c:1335 client/gui-gtk-4.0/repodlgs.c:1354
 msgid "Total gold upkeep"
 msgstr "Mantemento total do ouro"
 
-#: client/gui-gtk-3.22/repodlgs.c:1478 client/gui-gtk-4.0/repodlgs.c:1511
+#: client/gui-gtk-3.22/repodlgs.c:1478 client/gui-gtk-4.0/repodlgs.c:1497
 msgid "Totals:"
 msgstr "Totais:"
 
 #. TRANS: Last %s is pre-pluralised
 #. * "Treasury contains %d gold."
 #. TRANS: Last %s is pre-pluralised "Treasury contains %d gold."
-#: client/gui-gtk-3.22/repodlgs.c:1631 client/gui-gtk-4.0/repodlgs.c:1664
+#: client/gui-gtk-3.22/repodlgs.c:1631 client/gui-gtk-4.0/repodlgs.c:1650
 #: client/gui-qt/repodlgs.cpp:219 client/gui-sdl2/repodlgs.c:218
 #: client/gui-sdl3/repodlgs.c:218
 #, c-format
@@ -6681,27 +6681,27 @@ msgstr[1] ""
 "Actualizar tantos %s a %s como sexa posible por %d ouros cada un?\n"
 "%s"
 
-#: client/gui-gtk-3.22/repodlgs.c:1733 client/gui-gtk-4.0/repodlgs.c:1764
+#: client/gui-gtk-3.22/repodlgs.c:1733 client/gui-gtk-4.0/repodlgs.c:1750
 msgid "_Upgrade"
 msgstr "_Actualizar"
 
-#: client/gui-gtk-3.22/repodlgs.c:1738 client/gui-gtk-4.0/repodlgs.c:1769
+#: client/gui-gtk-3.22/repodlgs.c:1738 client/gui-gtk-4.0/repodlgs.c:1755
 msgid "Find _Nearest"
 msgstr "Atopar o _máis próximo"
 
-#: client/gui-gtk-3.22/repodlgs.c:1832 client/gui-gtk-4.0/repodlgs.c:1862
+#: client/gui-gtk-3.22/repodlgs.c:1832 client/gui-gtk-4.0/repodlgs.c:1848
 msgid "Player\n"
 msgstr "Xogador\n"
 
-#: client/gui-gtk-3.22/repodlgs.c:1834 client/gui-gtk-4.0/repodlgs.c:1864
+#: client/gui-gtk-3.22/repodlgs.c:1834 client/gui-gtk-4.0/repodlgs.c:1850
 msgid "Nation\n"
 msgstr "Nación\n"
 
-#: client/gui-gtk-3.22/repodlgs.c:1836 client/gui-gtk-4.0/repodlgs.c:1866
+#: client/gui-gtk-3.22/repodlgs.c:1836 client/gui-gtk-4.0/repodlgs.c:1852
 msgid "Score\n"
 msgstr "Puntuación\n"
 
-#: client/gui-gtk-3.22/repodlgs.c:1955 client/gui-gtk-4.0/repodlgs.c:1985
+#: client/gui-gtk-3.22/repodlgs.c:1955 client/gui-gtk-4.0/repodlgs.c:1971
 #: client/gui-qt/repodlgs.cpp:1582 client/plrdlg_common.c:572
 msgid "Score"
 msgstr "Puntuación"
@@ -7275,7 +7275,7 @@ msgid "Results:"
 msgstr "Resultados:"
 
 #: client/gui-qt/citydlg.cpp:1887 client/gui-qt/optiondlg.cpp:167
-#: client/gui-qt/shortcuts.cpp:646
+#: client/gui-qt/shortcuts.cpp:640
 msgid "Save"
 msgstr "Gardar"
 
@@ -7445,7 +7445,7 @@ msgstr "Obsoleto por %1."
 #: client/gui-qt/optiondlg.cpp:140 client/gui-qt/pages.cpp:421
 #: client/gui-qt/pages.cpp:564 client/gui-qt/pages.cpp:631
 #: client/gui-qt/ratesdlg.cpp:78 client/gui-qt/ratesdlg.cpp:168
-#: client/gui-qt/shortcuts.cpp:625 client/gui-sdl2/action_dialog.c:1127
+#: client/gui-qt/shortcuts.cpp:619 client/gui-sdl2/action_dialog.c:1127
 #: client/gui-sdl2/citydlg.c:548 client/gui-sdl2/citydlg.c:1468
 #: client/gui-sdl2/connectdlg.c:314 client/gui-sdl2/connectdlg.c:627
 #: client/gui-sdl2/connectdlg.c:827 client/gui-sdl2/connectdlg.c:1004
@@ -7529,7 +7529,7 @@ msgstr "O teu nome de líder"
 
 #: client/gui-qt/dialogs.cpp:645 client/gui-qt/messagedlg.cpp:69
 #: client/gui-qt/optiondlg.cpp:174 client/gui-qt/ratesdlg.cpp:79
-#: client/gui-qt/ratesdlg.cpp:169 client/gui-qt/shortcuts.cpp:653
+#: client/gui-qt/ratesdlg.cpp:169 client/gui-qt/shortcuts.cpp:647
 msgid "Ok"
 msgstr "De acordo"
 
@@ -7604,7 +7604,7 @@ msgstr[1] "Estás certo de que queres disolver esas %1 unidades?"
 #: client/gui-sdl3/action_dialog.c:1980 client/gui-sdl3/action_dialog.c:2144
 #: client/gui-sdl3/citydlg.c:1258 client/gui-sdl3/cma_fe.c:357
 #: client/gui-sdl3/diplodlg.c:1500 client/gui-sdl3/plrdlg.c:247
-#: client/gui-sdl3/repodlgs.c:268 client/text.c:692
+#: client/gui-sdl3/repodlgs.c:268 client/text.c:693
 msgid "Yes"
 msgstr "Si"
 
@@ -8581,7 +8581,7 @@ msgid "Refresh"
 msgstr "Actualizar"
 
 #: client/gui-qt/optiondlg.cpp:160 client/gui-qt/ratesdlg.cpp:80
-#: client/gui-qt/shortcuts.cpp:639
+#: client/gui-qt/shortcuts.cpp:633
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -9806,16 +9806,16 @@ msgstr "  -t,  --theme THEME\tUsa o tema da GUI THEME\n"
 msgid "Invalid font size %s"
 msgstr "Tamaño de letra non válido %s"
 
-#: client/gui-sdl2/gui_main.c:785 client/gui-sdl3/gui_main.c:778
+#: client/gui-sdl2/gui_main.c:790 client/gui-sdl3/gui_main.c:785
 #, c-format
 msgid "Making screenshot %s"
 msgstr "Facendo captura de pantalla %s"
 
-#: client/gui-sdl2/gui_main.c:1030
+#: client/gui-sdl2/gui_main.c:1035
 msgid "Migrating options from sdl to sdl2 client"
 msgstr "Migrando opcións do cliente sdl ao sdl2"
 
-#: client/gui-sdl2/gui_main.c:1072 client/gui-sdl3/gui_main.c:1072
+#: client/gui-sdl2/gui_main.c:1077 client/gui-sdl3/gui_main.c:1079
 #, c-format
 msgid "Using Video Output: %s"
 msgstr "Usando a saída de vídeo: %s"
@@ -10418,7 +10418,7 @@ msgstr ""
 "Proba co botón dereito do rato para obter intelixencia."
 
 #: client/gui-sdl2/plrdlg.c:722 client/gui-sdl3/plrdlg.c:718
-#: client/plrdlg_common.c:574 server/stdinhand.c:3654 server/stdinhand.c:6822
+#: client/plrdlg_common.c:574 server/stdinhand.c:3654 server/stdinhand.c:6842
 msgid "AI"
 msgstr "IA"
 
@@ -10804,7 +10804,7 @@ msgstr "Cliente SDL3 para Freeciv"
 msgid "Failed to start text input: %s"
 msgstr "Produciuse un erro ao crear textura: %s"
 
-#: client/gui-sdl3/gui_main.c:1023
+#: client/gui-sdl3/gui_main.c:1030
 msgid "Migrating options from sdl2 to sdl3 client"
 msgstr "Migrando opcións do cliente sdl2 ao sdl3"
 
@@ -13150,19 +13150,19 @@ msgstr "Copiar %s no portapapeis."
 msgid "Clipboard is empty."
 msgstr "O portapapeis está baleiro."
 
-#: client/mapview_common.c:4066
+#: client/mapview_common.c:4068
 msgid "ISO|Hex"
 msgstr "ISO|Hex"
 
-#: client/mapview_common.c:4068 common/fc_types.h:476
+#: client/mapview_common.c:4070 common/fc_types.h:476
 msgid "ISO"
 msgstr "ISO"
 
-#: client/mapview_common.c:4071 common/fc_types.h:478
+#: client/mapview_common.c:4073 common/fc_types.h:478
 msgid "Hex"
 msgstr "Hex"
 
-#: client/mapview_common.c:4074 client/tilespec.h:50
+#: client/mapview_common.c:4076 client/tilespec.h:50
 msgid "Overhead"
 msgstr "Vista superior"
 
@@ -15452,51 +15452,51 @@ msgstr "   con %s."
 msgid "Trade from %s: %d"
 msgstr "Comercio desde %s: %d"
 
-#: client/text.c:383
+#: client/text.c:384
 #, c-format
 msgid "Infrastructure: %s"
 msgstr "Infraestrutura: %s"
 
-#: client/text.c:388
+#: client/text.c:389
 #, c-format
 msgid "Activity: %s"
 msgstr "Actividade: %s"
 
 #. TRANS: "Unit: <unit type> | <username> (<nation + team>)"
-#: client/text.c:403
+#: client/text.c:404
 #, c-format
 msgid "Unit: %s | %s (%s)"
 msgstr "Unidade: %s | %s (%s)"
 
 #. TRANS: on own line immediately following \n, "from <city> |
 #. * <nationality> people"
-#: client/text.c:411
+#: client/text.c:412
 #, c-format
 msgid "from %s | %s people"
 msgstr "dende %s | %s persoas"
 
 #. TRANS: Nationality of the people comprising a unit, if
 #. * different from owner.
-#: client/text.c:416 client/text.c:569 client/text.c:1209
+#: client/text.c:417 client/text.c:570 client/text.c:1210
 #, c-format
 msgid "%s people"
 msgstr "xente %s"
 
 #. TRANS: on own line immediately following \n, ... <city>
-#: client/text.c:421 client/text.c:561
+#: client/text.c:422 client/text.c:562
 #, c-format
 msgid "from %s"
 msgstr "dende %s"
 
 #. TRANS: on own line immediately following \n, from ...
-#: client/text.c:426
+#: client/text.c:427
 #, c-format
 msgid "carrying %s"
 msgstr "transportando %s"
 
 #. TRANS:  "Unit: <unit type> | <username> (<nation + team>,
 #. * <number> turn cease-fire)"
-#: client/text.c:437
+#: client/text.c:438
 #, c-format
 msgid "Unit: %s | %s (%s, %d turn cease-fire)"
 msgid_plural "Unit: %s | %s (%s, %d turn cease-fire)"
@@ -15505,7 +15505,7 @@ msgstr[1] "Unidade: %s | %s (%s, %d quenda de Alto o fogo)"
 
 #. TRANS:  "Unit: <unit type> | <username> (<nation + team>,
 #. * <number> turn armistice)"
-#: client/text.c:447
+#: client/text.c:448
 #, c-format
 msgid "Unit: %s | %s (%s, %d turn armistice)"
 msgid_plural "Unit: %s | %s (%s, %d turn armistice)"
@@ -15514,78 +15514,78 @@ msgstr[1] "Unidade: %s | %s (%s, %d quenda de armisticio)"
 
 #. TRANS: "Unit: <unit type> | <username> (<nation + team>,
 #. * <diplomatic state>)"
-#: client/text.c:455
+#: client/text.c:456
 #, c-format
 msgid "Unit: %s | %s (%s, %s)"
 msgstr "Unidade: %s | %s (%s, %s)"
 
-#: client/text.c:461 common/events.c:61
+#: client/text.c:462 common/events.c:61
 #, c-format
 msgid "Unit: %s"
 msgstr "Unidade: %s"
 
-#: client/text.c:468
+#: client/text.c:469
 #, c-format
 msgid "Probable bribe cost: %d"
 msgstr "Custo probable de subornos: %d"
 
-#: client/text.c:472
+#: client/text.c:473
 #, c-format
 msgid "Estimated bribe cost: > %d"
 msgstr "Custo estimado do suborno: > %d"
 
 #. TRANS: "5 more" units on this tile
-#: client/text.c:479
+#: client/text.c:480
 #, c-format
 msgid "  (%d more)"
 msgstr "  (%d máis)"
 
 #. TRANS: on own line immediately following \n, ... <city>
-#: client/text.c:507
+#: client/text.c:508
 #, c-format
 msgid "far from %s"
 msgstr "lonxe de %s"
 
 #. TRANS: on own line immediately following \n, ... <city>
-#: client/text.c:510
+#: client/text.c:511
 #, c-format
 msgid "near %s"
 msgstr "preto de %s"
 
 #. TRANS: on own line immediately following \n, ... <city>
-#: client/text.c:513
+#: client/text.c:514
 #, c-format
 msgid "in %s"
 msgstr "en %s"
 
-#: client/text.c:811 client/text.c:815
+#: client/text.c:812 client/text.c:816
 msgid "Progress: no research"
 msgstr "Progreso: sen investigación"
 
-#: client/text.c:820
+#: client/text.c:821
 #, c-format
 msgid "Progress: %d turn/advance"
 msgid_plural "Progress: %d turns/advance"
 msgstr[0] "Progreso: %d quenda/avance"
 msgstr[1] "Progreso: %d quendas/avance"
 
-#: client/text.c:826
+#: client/text.c:827
 #, c-format
 msgid "Progress: %d turn/advance loss"
 msgid_plural "Progress: %d turns/advance loss"
 msgstr[0] "Progreso: %d quenda/perda de avance"
 msgstr[1] "Progreso: %d quendas/perda de avance"
 
-#: client/text.c:832
+#: client/text.c:833
 msgid "Progress: decreasing!"
 msgstr "Progreso: decrecente!"
 
-#: client/text.c:834
+#: client/text.c:835
 msgid "Progress: none"
 msgstr "Progreso: ningún"
 
 #. TRANS: <perturn> bulbs/turn
-#: client/text.c:838 client/text.c:1453
+#: client/text.c:839 client/text.c:1454
 #, c-format
 msgid "%d bulb/turn"
 msgid_plural "%d bulbs/turn"
@@ -15593,170 +15593,170 @@ msgstr[0] "%d lámpada/quenda"
 msgstr[1] "%d lámpadas/quenda"
 
 #. TRANS: This is appended to "%d bulb/turn" text
-#: client/text.c:843
+#: client/text.c:844
 #, c-format
 msgid ", %d bulb/turn from team"
 msgid_plural ", %d bulbs/turn from team"
 msgstr[0] ", %d lámpada/quenda do equipo"
 msgstr[1] ", %d lámpadas/quendas do equipo"
 
-#: client/text.c:854
+#: client/text.c:855
 #, c-format
 msgid "Bulbs produced per turn: %d"
 msgstr "Lámpadas producidas por quenda: %d"
 
 #. TRANS: keep leading space; appended to "Bulbs produced per turn: %d"
-#: client/text.c:856
+#: client/text.c:857
 #, c-format
 msgid " (needed for technology upkeep: %d)"
 msgstr " (preciso para o mantemento da tecnoloxía: %d)"
 
-#: client/text.c:884
+#: client/text.c:885
 #, c-format
 msgid "%d/- (never)"
 msgstr "%d/- (nunca)"
 
-#: client/text.c:895
+#: client/text.c:896
 #, c-format
 msgid "%d/%d (%d turn)"
 msgid_plural "%d/%d (%d turns)"
 msgstr[0] "%d/%d (%d quenda)"
 msgstr[1] "%d/%d (%d quendas)"
 
-#: client/text.c:898
+#: client/text.c:899
 #, c-format
 msgid "%d/%d (%d turn to loss)"
 msgid_plural "%d/%d (%d turns to loss)"
 msgstr[0] "%d/%d (%d quenda para perder)"
 msgstr[1] "%d/%d (%d quendas para perder)"
 
-#: client/text.c:903
+#: client/text.c:904
 #, c-format
 msgid "%d/%d (never)"
 msgstr "%d/%d (nunca)"
 
-#: client/text.c:943
+#: client/text.c:944
 #, c-format
 msgid "%d step"
 msgid_plural "%d steps"
 msgstr[0] "%d paso"
 msgstr[1] "%d pasos"
 
-#: client/text.c:945
+#: client/text.c:946
 #, c-format
 msgid "%d bulb"
 msgid_plural "%d bulbs"
 msgstr[0] "%d lámpada"
 msgstr[1] "u%d lámpadas"
 
-#: client/text.c:977
+#: client/text.c:978
 #, c-format
 msgid "Population: %s"
 msgstr "Poboación: %s"
 
-#: client/text.c:980
+#: client/text.c:981
 #, c-format
 msgid "Year: %s (T%d)"
 msgstr "Ano: %s (T%d)"
 
-#: client/text.c:984
+#: client/text.c:985
 #, c-format
 msgid "Gold: %d (%+d)"
 msgstr "Ouro: %d (%+d)"
 
-#: client/text.c:987
+#: client/text.c:988
 #, c-format
 msgid "Tax: %d Lux: %d Sci: %d"
 msgstr "Imposto: %d Lux: %d Cie: %d"
 
-#: client/text.c:994 client/text.c:1001
+#: client/text.c:995 client/text.c:1002
 msgid "Moving: Nobody"
 msgstr "Movendo: ninguén"
 
-#: client/text.c:996 client/text.c:1003
+#: client/text.c:997 client/text.c:1004
 #, c-format
 msgid "Moving: %s"
 msgstr "Movendo: %s"
 
-#: client/text.c:1009
+#: client/text.c:1010
 msgid "(Click for more info)"
 msgstr "(Clic para máis info)"
 
-#: client/text.c:1029
+#: client/text.c:1030
 #, c-format
 msgid "%s People"
 msgstr "xente %s"
 
-#: client/text.c:1032 server/gamehand.c:899
+#: client/text.c:1033 server/gamehand.c:899
 #, c-format
 msgid "Year: %s"
 msgstr "Ano: %s"
 
-#: client/text.c:1033
+#: client/text.c:1034
 #, c-format
 msgid "Turn: %d"
 msgstr "Quenda: %d"
 
-#: client/text.c:1040
+#: client/text.c:1041
 #, c-format
 msgid "Gold: %d"
 msgstr "Ouro: %d"
 
-#: client/text.c:1042
+#: client/text.c:1043
 #, c-format
 msgid "Net Income: %d"
 msgstr "Ingresos netos: %d"
 
 #. TRANS: Gold, luxury, and science rates are in percentage values.
-#: client/text.c:1045
+#: client/text.c:1046
 #, c-format
 msgid "Tax rates: Gold:%d%% Luxury:%d%% Science:%d%%"
 msgstr "Tipos de imposto: Ouro:%d%% Luxo:%d%% Ciencia:%d%%"
 
-#: client/text.c:1049
+#: client/text.c:1050
 #, c-format
 msgid "Researching %s: %s"
 msgstr "Investigando %s: %s"
 
-#: client/text.c:1055
+#: client/text.c:1056
 #, c-format
 msgid "Bulbs per turn: %d - %d = %d"
 msgstr "Lámpadas por quenda: %d - %d = %d"
 
-#: client/text.c:1059
+#: client/text.c:1060
 #, c-format
 msgid "Bulbs per turn: %d"
 msgstr "Lámpadas por quenda: %d"
 
-#: client/text.c:1067
+#: client/text.c:1068
 #, c-format
 msgid "Culture: %d (%+d/turn)"
 msgstr "Cultura: %d (%+d/quenda)"
 
-#: client/text.c:1077
+#: client/text.c:1078
 #, c-format
 msgid "Global warming chance: %d%% (%+d%%/turn)"
 msgstr "Probabilidade de quecemento global: %d%% (%+d%%/quenda)"
 
-#: client/text.c:1080 client/text.c:1484
+#: client/text.c:1081 client/text.c:1485
 msgid "Global warming deactivated."
 msgstr "Quencemento global desactivado."
 
-#: client/text.c:1086
+#: client/text.c:1087
 #, c-format
 msgid "Nuclear winter chance: %d%% (%+d%%/turn)"
 msgstr "Probabilidade de inverno nuclear: %d%% (%+d%%/quenda)"
 
-#: client/text.c:1089 client/text.c:1511
+#: client/text.c:1090 client/text.c:1512
 msgid "Nuclear winter deactivated."
 msgstr "Inverno nuclear desactivado."
 
-#: client/text.c:1093
+#: client/text.c:1094
 #, c-format
 msgid "Government: %s"
 msgstr "Goberno: %s"
 
-#: client/text.c:1119
+#: client/text.c:1120
 #, c-format
 msgid "%d unit"
 msgid_plural "%d units"
@@ -15764,54 +15764,54 @@ msgstr[0] "%d unidade"
 msgstr[1] "%d unidades"
 
 #. TRANS: Impossible to reach goto target tile
-#: client/text.c:1157
+#: client/text.c:1158
 msgid "?goto:Unreachable"
 msgstr "Inalcanzable"
 
-#: client/text.c:1159
+#: client/text.c:1160
 #, c-format
 msgid "Turns to target: %d"
 msgstr "Quendas ao obxectivo: %d"
 
-#: client/text.c:1161
+#: client/text.c:1162
 #, c-format
 msgid "Turns to target: %d to %d"
 msgstr "Quendas ao obxectivo: %d a %d"
 
-#: client/text.c:1170
+#: client/text.c:1171
 #, c-format
 msgid "%d unit selected"
 msgid_plural "%d units selected"
 msgstr[0] "%d unidade seleccionada"
 msgstr[1] "u%d unidades seleccionadas"
 
-#: client/text.c:1271
+#: client/text.c:1272
 #, c-format
 msgid "Others: %d civil; %d military"
 msgstr "Outros: %d civís; %d militares"
 
-#: client/text.c:1273
+#: client/text.c:1274
 #, c-format
 msgid "Others: %d civilian"
 msgstr "Outros: %d civil"
 
-#: client/text.c:1275
+#: client/text.c:1276
 #, c-format
 msgid "Others: %d military"
 msgstr "Outros: %d militares"
 
-#: client/text.c:1314
+#: client/text.c:1315
 msgid "No units to upgrade!"
 msgstr "Non hai unidades para actualizar!"
 
-#: client/text.c:1338
+#: client/text.c:1339
 msgid "None of these units may be upgraded."
 msgstr "Ningunha destas unidades se pode actualizar."
 
 #. TRANS: this whole string is a sentence fragment that is only ever
 #. * used by including it in another string (search comments for this
 #. * string to find it)
-#: client/text.c:1355
+#: client/text.c:1356
 #, c-format
 msgid "Upgrade %d unit"
 msgid_plural "Upgrade %d units"
@@ -15822,7 +15822,7 @@ msgstr[1] "Actualiza %d unidades"
 #. * sentence fragment "Upgrade %d unit(s)"; the second is pre-pluralised
 #. * "Treasury contains %d gold." So the whole thing reads
 #. * "Upgrade 13 units for 1000 gold?\nTreasury contains 2000 gold."
-#: client/text.c:1363
+#: client/text.c:1364
 #, c-format
 msgid ""
 "%s for %d gold?\n"
@@ -15837,114 +15837,114 @@ msgstr[1] ""
 "%s por %d ouros?\n"
 "%s"
 
-#: client/text.c:1380
+#: client/text.c:1381
 msgid "No units to disband!"
 msgstr "Non hai unidades que disolver!"
 
-#: client/text.c:1385
+#: client/text.c:1386
 #, c-format
 msgid "%s refuses to disband!"
 msgstr "%s rexeita disolverse!"
 
 #. TRANS: %s is a unit type
-#: client/text.c:1390
+#: client/text.c:1391
 #, c-format
 msgid "Disband %s?"
 msgstr "Disolver %s?"
 
-#: client/text.c:1403
+#: client/text.c:1404
 msgid "None of these units may be disbanded."
 msgstr "Ningunha destas unidades pode ser disolta."
 
 #. TRANS: %d is never 0 or 1
-#: client/text.c:1407
+#: client/text.c:1408
 #, c-format
 msgid "Disband %d unit?"
 msgid_plural "Disband %d units?"
 msgstr[0] "Disolver %d unidade?"
 msgstr[1] "Disolver %d unidades?"
 
-#: client/text.c:1426
+#: client/text.c:1427
 msgid "Shows your progress in researching the current technology."
 msgstr "Amosar o teu progreso na investigación da tecnoloxía actual."
 
-#: client/text.c:1433
+#: client/text.c:1434
 msgid "No research target."
 msgstr "Sen obxectivo de investigación."
 
-#: client/text.c:1442
+#: client/text.c:1443
 #, c-format
 msgid "%d turn to loss"
 msgid_plural "%d turns to loss"
 msgstr[0] "%d quenda para perder"
 msgstr[1] "%d quendas para perder"
 
-#: client/text.c:1446
+#: client/text.c:1447
 msgid "Decreasing"
 msgstr "Decrecente"
 
-#: client/text.c:1448
+#: client/text.c:1449
 msgid "No progress"
 msgstr "Sen progreso"
 
 #. TRANS: <tech>: <amount>/<total bulbs>
-#: client/text.c:1456
+#: client/text.c:1457
 #, c-format
 msgid "%s: %d/%d (%s, %s)."
 msgstr "%s: %d/%d (%s, %s)."
 
-#: client/text.c:1489
+#: client/text.c:1490
 msgid "Shows the progress of global warming:"
 msgstr "Amosar o progreso do quecemento global:"
 
-#: client/text.c:1490
+#: client/text.c:1491
 #, c-format
 msgid "Pollution rate: %d%%"
 msgstr "Taxa de contaminación: %d%%"
 
-#: client/text.c:1491
+#: client/text.c:1492
 #, c-format
 msgid "Chance of catastrophic warming each turn: %d%%"
 msgstr "Posibilidade de quecemento catastrófico cada quenda: %d%%"
 
-#: client/text.c:1516
+#: client/text.c:1517
 msgid "Shows the progress of nuclear winter:"
 msgstr "Amosar o progreso do inverno nuclear:"
 
-#: client/text.c:1517
+#: client/text.c:1518
 #, c-format
 msgid "Fallout rate: %d%%"
 msgstr "Taxa de Choiva radioactiva: %d%%"
 
-#: client/text.c:1518
+#: client/text.c:1519
 #, c-format
 msgid "Chance of catastrophic winter each turn: %d%%"
 msgstr "Probabilidade de inverno catastrófico cada quenda: %d%%"
 
-#: client/text.c:1537
+#: client/text.c:1538
 msgid "Shows your current government:"
 msgstr "Amosar o teu goberno actual:"
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1566
+#: client/text.c:1567
 #, c-format
 msgid "Population:      %5d"
 msgstr "Poboación:      %5d"
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1569
+#: client/text.c:1570
 #, c-format
 msgid "Support:         %5d %%"
 msgstr "Soporte:         %5d %%"
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1573
+#: client/text.c:1574
 #, c-format
 msgid "Energy:          %5d %%"
 msgstr "Enerxía:          %5d %%"
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1577
+#: client/text.c:1578
 #, c-format
 msgid "Mass:            %5d ton"
 msgid_plural "Mass:            %5d tons"
@@ -15952,143 +15952,143 @@ msgstr[0] "Masa:            %5d ton"
 msgstr[1] "Masa:            %5d tons"
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1583
+#: client/text.c:1584
 #, c-format
 msgid "Travel time:     %5.1f years"
 msgstr "Tempo de viaxe:     %5.1f anos"
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1587
+#: client/text.c:1588
 msgid "Travel time:        N/A     "
 msgstr "Tempo de viaxe:        N/D     "
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1591
+#: client/text.c:1592
 #, c-format
 msgid "Success prob.:   %5d %%"
 msgstr "Prob. de éxito: %5d %%"
 
 #. TRANS: spaceship text; should have constant width.
-#: client/text.c:1595
+#: client/text.c:1596
 #, c-format
 msgid "Year of arrival: %8s"
 msgstr "Ano de chegada: %8s"
 
-#: client/text.c:1620
+#: client/text.c:1621
 msgid "?timeout:wait"
 msgstr "agardar"
 
-#: client/text.c:1622
+#: client/text.c:1623
 msgid "?timeout:eta"
 msgstr "tle"
 
-#: client/text.c:1626
+#: client/text.c:1627
 msgid "?timeout:off"
 msgstr "inactivo"
 
-#: client/text.c:1653
+#: client/text.c:1654
 #, c-format
 msgid "?seconds:%02ds"
 msgstr "%02ds"
 
-#: client/text.c:1655
+#: client/text.c:1656
 #, c-format
 msgid "?mins/secs:%02dm %02ds"
 msgstr "%02dm %02ds"
 
-#: client/text.c:1657
+#: client/text.c:1658
 #, c-format
 msgid "?hrs/mns:%02dh %02dm"
 msgstr "%02dh %02dm"
 
-#: client/text.c:1659
+#: client/text.c:1660
 #, c-format
 msgid "?dys/hrs:%02dd %02dh"
 msgstr "%02dd %02dh"
 
-#: client/text.c:1662
+#: client/text.c:1663
 msgid "?duration:overflow"
 msgstr "Exceso"
 
-#: client/text.c:1687
+#: client/text.c:1688
 #, c-format
 msgid "%6d.%02d ms"
 msgstr "%6d.%02d ms"
 
 #. TRANS: <nation adjective> <government name>.
 #. * E.g. "Polish Republic".
-#: client/text.c:1739
+#: client/text.c:1740
 #, c-format
 msgid "?nationgovernment:%s %s"
 msgstr "%s %s"
 
 #. TRANS: Just appending 2 strings, using the correct localized
 #. * syntax.
-#: client/text.c:1745
+#: client/text.c:1746
 #, c-format
 msgid "%s - %s"
 msgstr "%s - %s"
 
 #. TRANS: "Observer - 1985 AD"
-#: client/text.c:1750
+#: client/text.c:1751
 #, c-format
 msgid "Observer - %s"
 msgstr "Observador - %s"
 
 #. TRANS: estimated one time bonus and recurring revenue for
 #. * the Establish Trade _Route action.
-#: client/text.c:1798
+#: client/text.c:1799
 #, c-format
 msgid "%d estimated one time bonus + %d trade"
 msgstr "%d bonificación puntual estimada + %d de comercio"
 
 #. TRANS: one time bonus and recurring revenue for
 #. * the Establish Trade _Route action.
-#: client/text.c:1805
+#: client/text.c:1806
 #, c-format
 msgid "%d one time bonus + %d trade"
 msgstr "%d bonificación única + %d intercambio"
 
 #. TRANS: recurring revenue for
 #. * the Establish Trade _Route action.
-#: client/text.c:1813
+#: client/text.c:1814
 #, c-format
 msgid "%d trade"
 msgstr "%d comercio"
 
 #. TRANS: estimated one time bonus for the Enter Marketplace
 #. * action.
-#: client/text.c:1833
+#: client/text.c:1834
 #, c-format
 msgid "%d estimated one time bonus"
 msgstr "%d bonificación puntual estimada"
 
 #. TRANS: one time bonus for the Enter Marketplace
 #. * action.
-#: client/text.c:1838
+#: client/text.c:1839
 #, c-format
 msgid "%d one time bonus"
 msgstr "%d bonificación única"
 
-#: client/text.c:1851
+#: client/text.c:1852
 #, c-format
 msgid "%d remaining"
 msgstr "%d restante"
 
-#: client/text.c:1889
+#: client/text.c:1890
 #, c-format
 msgid "Buildings: %s."
 msgstr "Edificios: %s."
 
-#: client/text.c:1892
+#: client/text.c:1893
 msgid "Buildings: None."
 msgstr "Edificios: Ningún."
 
-#: client/text.c:1914
+#: client/text.c:1915
 msgid "Nationality: "
 msgstr "Nacionalidade: "
 
-#: client/text.c:1927
+#: client/text.c:1928
 #, c-format
 msgid "%d enemy nationalist"
 msgid_plural "%d enemy nationalists"
@@ -16096,25 +16096,25 @@ msgstr[0] "%d inimigo nacionalista"
 msgstr[1] "u%d inimigos nacionalistas"
 
 #. TRANS: No enemy nationalities, as there's no enemies present.
-#: client/text.c:1934
+#: client/text.c:1935
 msgid "None."
 msgstr "Ningún."
 
 #. TRANS: No nationalities present.
-#: client/text.c:1938
+#: client/text.c:1939
 msgid "Disabled."
 msgstr "Desactivado."
 
-#: client/text.c:1961
+#: client/text.c:1962
 #, c-format
 msgid "Wonders: %s."
 msgstr "Marabillas: %s."
 
-#: client/text.c:1964
+#: client/text.c:1965
 msgid "Wonders: None."
 msgstr "Marabillas: ningunha."
 
-#: client/text.c:1994
+#: client/text.c:1995
 #, c-format
 msgid "Cities: %d total, but no penalty for empire size."
 msgid_plural "Cities: %d total, but no penalty for empire size."
@@ -16122,7 +16122,7 @@ msgstr[0] "Cidades: %d en total, pero sen penalización polo tamaño do imperio.
 msgstr[1] "Cidades: %d en total, pero sen penalización polo tamaño do imperio."
 
 #. TRANS: %d is number of citizens
-#: client/text.c:2000 client/text.c:2074
+#: client/text.c:2001 client/text.c:2075
 #, c-format
 msgid "%d content per city."
 msgid_plural "%d content per city."
@@ -16130,7 +16130,7 @@ msgstr[0] "%d satisfeito por cidade."
 msgstr[1] "%d satisfeitos por cidade."
 
 #. TRANS: sentence fragment, will have text appended
-#: client/text.c:2040
+#: client/text.c:2041
 #, c-format
 msgid "Cities: %d total:"
 msgid_plural "Cities: %d total:"
@@ -16139,7 +16139,7 @@ msgstr[1] "Cidades: %d total:"
 
 #. TRANS: appended to "Cities: %d total:"; preserve leading
 #. * space. Pluralized in "nearest threshold of %d cities".
-#: client/text.c:2047
+#: client/text.c:2048
 #, c-format
 msgid " %d over nearest threshold of %d city."
 msgid_plural " %d over nearest threshold of %d cities."
@@ -16147,21 +16147,21 @@ msgstr[0] " %d por riba do limiar máis próximo de %d cidade."
 msgstr[1] " %d por riba do limiar máis próximo de %d cidades."
 
 #. TRANS: Number of content [citizen(s)] ...
-#: client/text.c:2052
+#: client/text.c:2053
 #, c-format
 msgid "%d content before penalty."
 msgid_plural "%d content before penalty."
 msgstr[0] "%d satisfeito antes da penalización."
 msgstr[1] "%d satisfeitos antes da penalización."
 
-#: client/text.c:2056
+#: client/text.c:2057
 #, c-format
 msgid "%d additional unhappy citizen."
 msgid_plural "%d additional unhappy citizens."
 msgstr[0] "%d cidadán triste adicional."
 msgstr[1] "%d cidadáns tristes adicionais."
 
-#: client/text.c:2061
+#: client/text.c:2062
 #, c-format
 msgid "%d angry citizen."
 msgid_plural "%d angry citizens."
@@ -16170,7 +16170,7 @@ msgstr[1] "%d cidadáns anoxados."
 
 #. TRANS: appended to "Cities: %d total:"; preserve leading
 #. * space.
-#: client/text.c:2069
+#: client/text.c:2070
 #, c-format
 msgid " not more than %d, so no empire size penalty."
 msgid_plural " not more than %d, so no empire size penalty."
@@ -16179,36 +16179,36 @@ msgstr[0] ""
 msgstr[1] ""
 " non máis de %d, polo que non hai penalización polo tamaño do imperio."
 
-#: client/text.c:2080
+#: client/text.c:2081
 #, c-format
 msgid "With %d more city, another citizen will become unhappy."
 msgid_plural "With %d more cities, another citizen will become unhappy."
 msgstr[0] "Con %d cidade máis, outro cidadán quedará triste."
 msgstr[1] "Con %d cidades máis, outro cidadán quedará triste."
 
-#: client/text.c:2091
+#: client/text.c:2092
 #, c-format
 msgid "With %d more city, another citizen will become angry."
 msgid_plural "With %d more cities, another citizen will become angry."
 msgstr[0] "Con %d cidade máis, outro cidadán anoxado."
 msgstr[1] "Con %d cidades máis, outro cidadán anoxado."
 
-#: client/text.c:2101
+#: client/text.c:2102
 msgid "More cities will not cause more unhappy citizens."
 msgstr "Máis cidades non provocarán máis cidadáns tristes."
 
-#: client/text.c:2125
+#: client/text.c:2126
 msgid "Unlimited martial law in effect."
 msgstr "Lei marcial ilimitada en vigor."
 
-#: client/text.c:2127
+#: client/text.c:2128
 #, c-format
 msgid "%d military unit may impose martial law."
 msgid_plural "Up to %d military units may impose martial law."
 msgstr[0] "%d unidade militar pode impoñer a lei marcial."
 msgstr[1] "Ata %d unidades militares poden impoñer a lei marcial."
 
-#: client/text.c:2131
+#: client/text.c:2132
 #, c-format
 msgid "Each military unit makes %d unhappy citizen content."
 msgid_plural "Each military unit makes %d unhappy citizens content."
@@ -16217,33 +16217,33 @@ msgstr[0] ""
 msgstr[1] ""
 "Cada unidade militar fai que %d cidadáns tristes se volvan satisfeitos."
 
-#: client/text.c:2138
+#: client/text.c:2139
 msgid "Military units in the field may cause unhappiness. "
 msgstr "As unidades militares no campo poden causar infelicidade. "
 
-#: client/text.c:2141
+#: client/text.c:2142
 msgid "Military units have no happiness effect. "
 msgstr "As unidades militares non teñen efecto sobre a felicidade. "
 
-#: client/text.c:2159
+#: client/text.c:2160
 #, c-format
 msgid "Luxury: %d total."
 msgstr "Luxo: %d en total."
 
-#: client/text.c:2213
+#: client/text.c:2214
 msgid " (us)"
 msgstr " (nós)"
 
-#: client/text.c:2215
+#: client/text.c:2216
 msgid " (an ally)"
 msgstr " (un aliado)"
 
-#: client/text.c:2219
+#: client/text.c:2220
 msgid " (an enemy)"
 msgstr " (un inimigo)"
 
 #. TRANS: %s is a Nation
-#: client/text.c:2229
+#: client/text.c:2230
 #, c-format
 msgid "%s%s: score %d"
 msgstr "%s%s: puntuación %d"
@@ -17243,7 +17243,7 @@ msgid "a server agent"
 msgstr "un axente de servidor"
 
 #. TRANS: in place of player name or "global observer"
-#: common/actres.h:60 common/fc_types.h:899 server/stdinhand.c:5666
+#: common/actres.h:60 common/fc_types.h:899 server/stdinhand.c:5675
 msgid "nothing"
 msgstr "nada"
 
@@ -17733,7 +17733,7 @@ msgid "Action failed"
 msgstr "Fallou a acción"
 
 #. TRANS: "vote" as a process
-#: common/events.c:183 server/stdinhand.c:4568
+#: common/events.c:183 server/stdinhand.c:4577
 msgid "New vote"
 msgstr "Nova votación"
 
@@ -24268,7 +24268,7 @@ msgstr "Xefa principal %s"
 
 #: data/civ1/nations.ruleset:1562 data/civ2/nations.ruleset:2157
 #: data/nation/barbarian.ruleset:5 data/nation/singlebarbarian.ruleset:5
-#: server/stdinhand.c:3652 server/stdinhand.c:6820
+#: server/stdinhand.c:3652 server/stdinhand.c:6840
 msgid "Barbarian"
 msgstr "Bárbaro"
 
@@ -28341,7 +28341,7 @@ msgstr "Atopaches unha cidade amiga."
 msgid "Friendly nomads are impressed by you, and join you."
 msgstr "Os nómades amigables quedan impresionados contigo e únense a ti."
 
-#: data/default/default.lua:115 server/unittools.c:3323
+#: data/default/default.lua:115 server/unittools.c:3328
 msgid "An abandoned village is here."
 msgstr "Aquí está unha aldea abandonada."
 
@@ -28349,7 +28349,7 @@ msgstr "Aquí está unha aldea abandonada."
 msgid "You have unleashed a horde of barbarians!"
 msgstr "Desataches unha horda de bárbaros!"
 
-#: data/default/default.lua:126 server/unittools.c:3326
+#: data/default/default.lua:126 server/unittools.c:3331
 #, c-format
 msgid "Your %s has been killed by barbarians!"
 msgstr "O teu %s foi asasinado por bárbaros!"
@@ -46847,7 +46847,7 @@ msgid "Scenario information not set. Cannot save scenario."
 msgstr ""
 "Non se define a información do escenario. Non se pode gardar o escenario."
 
-#: server/fcdb.c:130 server/fcdb.c:136
+#: server/fcdb.c:130 server/fcdb.c:135 server/fcdb.c:141
 #, c-format
 msgid ""
 "Cannot load fcdb config file '%s':\n"
@@ -47122,25 +47122,25 @@ msgstr[1] "Saqueas %d ouros!"
 msgid "You conquer %s as loot!"
 msgstr "Conquistas %s como botín!"
 
-#: server/plrhand.c:555
+#: server/plrhand.c:556
 msgid "You can't revolt without selecting target government."
 msgstr "Non se pode comezar unha revolta sen seleccionar o goberno obxectivo."
 
-#: server/plrhand.c:610
+#: server/plrhand.c:611
 msgid "You can't revolt the same turn you finished previous revolution."
 msgstr ""
 "Non podes comezar unha revolta na mesma quenda que remataches a revolución "
 "anterior."
 
 #. TRANS: Switching to a new form of government
-#: server/plrhand.c:631
+#: server/plrhand.c:632
 #, c-format
 msgid "The %s will switch to %s in the end of the player phase."
 msgstr "O %s cambiará a %s ao final da fase do xogador."
 
 #. TRANS: This is a message event so don't make it
 #. * too long.
-#: server/plrhand.c:640
+#: server/plrhand.c:641
 #, c-format
 msgid ""
 "The %s have incited a revolt! %d turn of anarchy will ensue! Target "
@@ -47155,37 +47155,37 @@ msgstr[1] ""
 "Os %s provocaron unha revolta! Daranse %d quendas de anarquía! O goberno "
 "obxectivo é %s."
 
-#: server/plrhand.c:654
+#: server/plrhand.c:655
 msgid "Revolution: returning to anarchy."
 msgstr "Revolución: volta á anarquía."
 
-#: server/plrhand.c:715
+#: server/plrhand.c:716
 msgid "You should choose a new government from the government menu."
 msgstr "Debes escoller un novo goberno no menú do goberno."
 
-#: server/plrhand.c:783
+#: server/plrhand.c:784
 msgid "Tax rate exceeded the max rate; adjusted."
 msgstr "O tipo de imposto superou o tipo máximo; axustado."
 
-#: server/plrhand.c:787
+#: server/plrhand.c:788
 msgid "Science rate exceeded the max rate; adjusted."
 msgstr "A taxa de ciencia superou a taxa máxima; axustado."
 
-#: server/plrhand.c:791
+#: server/plrhand.c:792
 msgid "Luxury rate exceeded the max rate; adjusted."
 msgstr "A taxa de luxo superou a taxa máxima; axustado."
 
-#: server/plrhand.c:906
+#: server/plrhand.c:907
 #, c-format
 msgid "%s no longer gives us shared vision!"
 msgstr "%s xa non nos concede visión compartida!"
 
-#: server/plrhand.c:926
+#: server/plrhand.c:927
 #, c-format
 msgid "%s no longer shares tiles with us!"
 msgstr "%s xa non comparte recadros con nos!"
 
-#: server/plrhand.c:937
+#: server/plrhand.c:938
 #, c-format
 msgid ""
 "The senate will not allow you to break treaty with the %s. You must either "
@@ -47194,7 +47194,7 @@ msgstr ""
 "The senate will not allow you to break treaty with the %s. You must either "
 "dissolve the senate or wait until a more timely moment."
 
-#: server/plrhand.c:1001
+#: server/plrhand.c:1002
 #, c-format
 msgid ""
 "The senate passes your bill because of the constant provocations of the %s."
@@ -47202,7 +47202,7 @@ msgstr ""
 "O Senado aproba o seu proxecto de lei por mor das constantes provocacións "
 "dos %s."
 
-#: server/plrhand.c:1006
+#: server/plrhand.c:1007
 #, c-format
 msgid ""
 "The senate refuses to break treaty with the %s, but you have no trouble "
@@ -47211,12 +47211,12 @@ msgstr ""
 "O Senado négase a romper o tratado cos %s, pero non tes problemas para "
 "atopar un novo Senado."
 
-#: server/plrhand.c:1030
+#: server/plrhand.c:1031
 #, c-format
 msgid "The diplomatic state between the %s and the %s is now %s."
 msgstr "O estado diplomático entre os %s e os %s agora é %s."
 
-#: server/plrhand.c:1036
+#: server/plrhand.c:1037
 #, c-format
 msgid ""
 " %s canceled the diplomatic agreement! The diplomatic state between the %s "
@@ -47225,13 +47225,13 @@ msgstr ""
 " %s cancelou o acordo diplomático! O estado diplomático entre os %s e os %s "
 "agora é %s."
 
-#: server/plrhand.c:1054
+#: server/plrhand.c:1055
 #, c-format
 msgid ""
 "%s has attacked your ally %s! You cancel your alliance to the aggressor."
 msgstr "%s atacou o teu aliado %s! Cancelas a túa alianza co agresor."
 
-#: server/plrhand.c:1067
+#: server/plrhand.c:1068
 #, c-format
 msgid ""
 "Your team mate %s declared war on %s. You are obligated to cancel alliance "
@@ -47240,102 +47240,102 @@ msgstr ""
 "O teu compañeiro de equipo %s declarou a guerra a %s. Estás obrigado a "
 "cancelar a alianza con %s."
 
-#: server/plrhand.c:1722
+#: server/plrhand.c:1723
 msgid ""
 "Can only set player color prior to game start if 'plrcolormode' is PLR_SET."
 msgstr ""
 "Só se pode establecer a cor do xogador antes do comezo do xogo se "
 "'plrcolormode' é PLR_SET."
 
-#: server/plrhand.c:1862
+#: server/plrhand.c:1863
 msgid "no color"
 msgstr "sen cor"
 
-#: server/plrhand.c:1954
+#: server/plrhand.c:1955
 #, c-format
 msgid "Removing player %s."
 msgstr "Eliminando o xogador %s."
 
-#: server/plrhand.c:1957
+#: server/plrhand.c:1958
 msgid "You've been removed from the game!"
 msgstr "Fuches eliminado do xogo!"
 
-#: server/plrhand.c:1960
+#: server/plrhand.c:1961
 #, c-format
 msgid "%s has been removed from the game."
 msgstr "%s foi eliminado do xogo."
 
-#: server/plrhand.c:2116
+#: server/plrhand.c:2117
 msgid "Please choose a non-blank name."
 msgstr "Escolla un nome que non estea en branco."
 
-#: server/plrhand.c:2129
+#: server/plrhand.c:2130
 msgid "That nation is already in use."
 msgstr "Esa nación xa está en uso."
 
-#: server/plrhand.c:2134
+#: server/plrhand.c:2135
 #, c-format
 msgid "Another player already has the name '%s'. Please choose another name."
 msgstr "Outro xogador xa ten o nome '%s'. Escolle outro nome."
 
-#: server/plrhand.c:2158
+#: server/plrhand.c:2159
 msgid "Please choose a name containing only ASCII characters."
 msgstr "Escolla un nome que conteña só caracteres ASCII."
 
-#: server/plrhand.c:2233 server/plrhand.c:2247
+#: server/plrhand.c:2234 server/plrhand.c:2248
 #, c-format
 msgid "Player no. %d"
 msgstr "Xogador no. %d"
 
-#: server/plrhand.c:2262
+#: server/plrhand.c:2263
 msgid "A poorly-named player"
 msgstr "Un xogador mal nomeado"
 
-#: server/plrhand.c:2332 server/plrhand.c:2336
+#: server/plrhand.c:2333 server/plrhand.c:2337
 #, c-format
 msgid "You have made contact with the %s, ruled by %s."
 msgstr "Fixeches contacto cos %s, gobernados por %s."
 
-#: server/plrhand.c:3033
+#: server/plrhand.c:3034
 #, c-format
 msgid "Could not throw %s into civil war - too many players"
 msgstr "Non se puido lanzar %s á guerra civil: demasiados xogadores"
 
-#: server/plrhand.c:3040
+#: server/plrhand.c:3041
 #, c-format
 msgid "Could not throw %s into civil war - maxplayers (%d) reached"
 msgstr ""
 "Non se puido lanzar %s á guerra civil: alcanzouse o número máximo de "
 "xogadores (%d)"
 
-#: server/plrhand.c:3047
+#: server/plrhand.c:3048
 #, c-format
 msgid "Could not throw %s into civil war - no available nations"
 msgstr "Non se puido lanzar %s á guerra civil - non hai nacións dispoñibles"
 
-#: server/plrhand.c:3082
+#: server/plrhand.c:3083
 #, c-format
 msgid "Could not throw %s into civil war - no available cities"
 msgstr "Non se puido lanzar %s á guerra civil - non hai cidades dispoñibles"
 
-#: server/plrhand.c:3105
+#: server/plrhand.c:3106
 msgid "Your nation is thrust into civil war."
 msgstr "A túa nación está metida nunha guerra civil."
 
 #. TRANS: <leader> ... the Poles.
-#: server/plrhand.c:3109
+#: server/plrhand.c:3110
 #, c-format
 msgid "%s is the rebellious leader of the %s."
 msgstr "%s é o líder rebelde dos %s."
 
 #. TRANS: <city> ... the Poles.
-#: server/plrhand.c:3131
+#: server/plrhand.c:3132
 #, c-format
 msgid "%s declares allegiance to the %s."
 msgstr "%s declara fidelidade a %s."
 
 #. TRANS: ... Danes ... Poles ... <7> cities.
-#: server/plrhand.c:3156
+#: server/plrhand.c:3157
 #, c-format
 msgid "Civil war partitions the %s; the %s now hold %d city."
 msgid_plural "Civil war partitions the %s; the %s now hold %d cities."
@@ -47344,7 +47344,7 @@ msgstr[1] "A guerra civil divide os %s; os %s teñen agora %d cidades."
 
 #. TRANS: '/delegate cancel' is a server command and must not
 #. * be translated
-#: server/plrhand.c:3298
+#: server/plrhand.c:3299
 #, c-format
 msgid ""
 "User '%s' is currently allowed to take control of your player while you are "
@@ -47353,19 +47353,19 @@ msgstr ""
 "O usuario '%s' ten permiso actualmente para tomar o control do teu xogador "
 "mentres estás ausente. Usa '/delegate cancel' para revogar este acceso."
 
-#: server/plrhand.c:3311
+#: server/plrhand.c:3312
 #, c-format
 msgid "Control of player '%s' is delegated to you."
 msgstr "O control do xogador '%s' está delegado en ti."
 
 #. TRANS: '/delegate take' is a server command and must not
 #. * be translated; but <player> should be translated.
-#: server/plrhand.c:3320
+#: server/plrhand.c:3321
 msgid "Use '/delegate take <player>' to take control of a delegated player."
 msgstr ""
 "Use '/delegate take <xogador>' para tomar o control dun xogador delegado."
 
-#: server/plrhand.c:3526
+#: server/plrhand.c:3527
 #, c-format
 msgid "WARNING, we're LOW on FUNDS %s."
 msgstr "AVISO, estamos BAIXOS de FONDOS %s."
@@ -48429,7 +48429,7 @@ msgstr ""
 "Executar a función de compatibilidade posterior á carga para a versión: <%d "
 "(gardar ficheiro: %d; servidor: %d)."
 
-#: server/savegame/savecompat.c:1264
+#: server/savegame/savecompat.c:1274
 #, c-format
 msgid ""
 "The save game is wrong about what the closest relationship %s (player %d) "
@@ -52185,7 +52185,7 @@ msgstr ", os %s"
 msgid "Scenario victory to %s."
 msgstr "Vitoria do escenario para %s."
 
-#: server/srv_main.c:427 server/srv_main.c:428 server/stdinhand.c:4776
+#: server/srv_main.c:427 server/srv_main.c:428 server/stdinhand.c:4785
 msgid "Game is over."
 msgstr "O xogo rematou."
 
@@ -52372,12 +52372,12 @@ msgstr ""
 msgid "You are not allowed to edit."
 msgstr "Non tes permiso para editar."
 
-#: server/srv_main.c:2439 server/stdinhand.c:4348
+#: server/srv_main.c:2439 server/stdinhand.c:4357
 #, c-format
 msgid "%s nation is not available for user selection."
 msgstr "A nación %s non está dispoñible para a selección do usuario."
 
-#: server/srv_main.c:2445 server/stdinhand.c:4356
+#: server/srv_main.c:2445 server/stdinhand.c:4365
 #, c-format
 msgid "%s nation is already in use."
 msgstr "A nación %s xa está en uso."
@@ -52422,7 +52422,7 @@ msgstr ""
 "Este programa de servidor freeciv ten soporte para a autenticación de "
 "xogadores, pero actualmente non está en uso."
 
-#: server/srv_main.c:3180 server/stdinhand.c:4037
+#: server/srv_main.c:3180 server/stdinhand.c:4046
 #, c-format
 msgid "Ruleset directory \"%s\" not found"
 msgstr "Non se atopou o directorio do conxunto de regras \"%s\"."
@@ -52752,7 +52752,7 @@ msgstr ""
 msgid "Removed player %s from the game."
 msgstr "Eliminouse o xogador %s do xogo."
 
-#: server/stdinhand.c:1215 server/stdinhand.c:3805 server/stdinhand.c:4028
+#: server/stdinhand.c:1215 server/stdinhand.c:3805 server/stdinhand.c:4037
 #, c-format
 msgid "Name \"%s\" disallowed for security reasons."
 msgstr "Non se permite o nome \"%s\" por motivos de seguranza."
@@ -52772,7 +52772,7 @@ msgstr "Cargando o ficheiro de script '%s'."
 msgid "Cannot read command line scriptfile '%s'."
 msgstr "Non se pode ler o ficheiro de script da liña de comandos '%s'."
 
-#: server/stdinhand.c:1256 server/stdinhand.c:4933
+#: server/stdinhand.c:1256 server/stdinhand.c:4942
 #, c-format
 msgid "Could not read script file '%s'."
 msgstr "Non se puido ler o ficheiro de script '%s'."
@@ -52917,7 +52917,7 @@ msgstr "Opción: %s  -  %s"
 msgid "Option: %s"
 msgstr "Opción: %s"
 
-#: server/stdinhand.c:1789 server/stdinhand.c:6488
+#: server/stdinhand.c:1789 server/stdinhand.c:6508
 msgid "Description:"
 msgstr "Descrición:"
 
@@ -53141,8 +53141,8 @@ msgstr " por unanimidade"
 msgid "There are no votes going on."
 msgstr "Non hai votacións."
 
-#: server/stdinhand.c:2543 server/stdinhand.c:2668 server/stdinhand.c:4597
-#: server/stdinhand.c:4800
+#: server/stdinhand.c:2543 server/stdinhand.c:2668 server/stdinhand.c:4606
+#: server/stdinhand.c:4809
 msgid "You are not allowed to use this command."
 msgstr "Non tes permiso para usar este comando."
 
@@ -53467,7 +53467,7 @@ msgstr "Nación reasignada a %s por %s."
 msgid "%s now controls %s (%s, %s)."
 msgstr "%s agora controla %s (%s, %s)."
 
-#: server/stdinhand.c:3655 server/stdinhand.c:6824
+#: server/stdinhand.c:3655 server/stdinhand.c:6844
 msgid "Human"
 msgstr "Humano"
 
@@ -53512,12 +53512,12 @@ msgstr "Non se pode cargar un xogo mentres outro está en execución."
 msgid "Cannot find savegame or scenario with the name \"%s\"."
 msgstr "Non se pode atopar o xogo gardado nin o escenario co nome \"%s\"."
 
-#: server/stdinhand.c:3865 server/stdinhand.c:3875
+#: server/stdinhand.c:3874 server/stdinhand.c:3884
 #, c-format
 msgid "Could not load savefile: %s"
 msgstr "Non se puido cargar o ficheiro gardado: %s"
 
-#: server/stdinhand.c:3993
+#: server/stdinhand.c:4002
 msgid ""
 "You must provide a ruleset name. Use \"/show ruleset\" to see what is the "
 "current ruleset."
@@ -53525,18 +53525,18 @@ msgstr ""
 "Debes proporcionar un nome de conxunto de regras. Use \"/mostrar conxunto de "
 "regras\" para ver cal é o conxunto de regras actual."
 
-#: server/stdinhand.c:4000
+#: server/stdinhand.c:4009
 msgid "Changing ruleset not allowed. It was locked from the commandline."
 msgstr ""
 "Non se permite trocar o conxunto de regras. Bloqueouse desde a liña de "
 "comandos."
 
-#: server/stdinhand.c:4007
+#: server/stdinhand.c:4016
 msgid "This setting can't be modified after the game has started."
 msgstr "Esta configuración non se pode modificar despois de comezar o xogo."
 
 #. TRANS: scenario name
-#: server/stdinhand.c:4012
+#: server/stdinhand.c:4021
 #, c-format
 msgid ""
 "The ruleset of \"%s\" can be changed by switching to a compatible ruleset "
@@ -53545,327 +53545,327 @@ msgstr ""
 "O conxunto de regras de \"%s\" pódese trocar cambiando a un conxunto de "
 "regras compatible antes de cargalo."
 
-#: server/stdinhand.c:4021
+#: server/stdinhand.c:4030
 #, c-format
 msgid "Ruleset directory is already \"%s\""
 msgstr "O directorio do conxunto de regras xa é \"%s\""
 
-#: server/stdinhand.c:4070
+#: server/stdinhand.c:4079
 #, c-format
 msgid "Ruleset directory set to \"%s\""
 msgstr "O directorio do conxunto de regras definido como \"%s\""
 
-#: server/stdinhand.c:4073
+#: server/stdinhand.c:4082
 #, c-format
 msgid "Failed loading rulesets from directory \"%s\", using \"%s\""
 msgstr ""
 "Produciuse un erro ao cargar os conxuntos de regras do directorio \"%s\", "
 "usando \"%s\""
 
-#: server/stdinhand.c:4093 server/stdinhand.c:4129 server/stdinhand.c:6740
+#: server/stdinhand.c:4102 server/stdinhand.c:4138 server/stdinhand.c:6760
 msgid "That would be rather silly, since you are not a player."
 msgstr "Sería unha tontería, xa que non es xogador."
 
-#: server/stdinhand.c:4100
+#: server/stdinhand.c:4109
 #, c-format
 msgid "%s. Try /help ignore"
 msgstr "%s. Proba /help ignorar"
 
-#: server/stdinhand.c:4112
+#: server/stdinhand.c:4121
 #, c-format
 msgid "Added pattern %s as entry %d to your ignore list."
 msgstr "Engadiuse o patrón %s como entrada %d á túa lista de ignorados."
 
-#: server/stdinhand.c:4138 server/stdinhand.c:6745
+#: server/stdinhand.c:4147 server/stdinhand.c:6765
 msgid "Your ignore list is empty."
 msgstr "A túa lista de ignorados está baleira."
 
-#: server/stdinhand.c:4145
+#: server/stdinhand.c:4154
 msgid "Missing range. Try /help unignore."
 msgstr "Falta intervalo. Proba /help para deixar de ignorar."
 
-#: server/stdinhand.c:4154 server/stdinhand.c:4162 server/stdinhand.c:4168
+#: server/stdinhand.c:4163 server/stdinhand.c:4171 server/stdinhand.c:4177
 #, c-format
 msgid "\"%s\" is not a valid range. Try /help unignore."
 msgstr "\"%s\" non é un intervalo válido. Proba /help para desfacer ignorar."
 
-#: server/stdinhand.c:4177
+#: server/stdinhand.c:4186
 #, c-format
 msgid "Invalid entry number: %d."
 msgstr "Número de entrada non válido: %d."
 
-#: server/stdinhand.c:4180
+#: server/stdinhand.c:4189
 #, c-format
 msgid "Invalid range: %d to %d."
 msgstr "Intervalo non válido: %d a %d."
 
-#: server/stdinhand.c:4194
+#: server/stdinhand.c:4203
 #, c-format
 msgid "Removed pattern %s (entry %d) from your ignore list."
 msgstr "Eliminouse o patrón %s (entrada %d) da túa lista de ignorados."
 
-#: server/stdinhand.c:4224
+#: server/stdinhand.c:4233
 msgid "Two arguments needed. See '/help playercolor'."
 msgstr "Dous argumentos son precisos. Vexa '/help playercolor'."
 
-#: server/stdinhand.c:4251
+#: server/stdinhand.c:4260
 msgid "Can only unset player color before game starts."
 msgstr "Só se pode desactivar a cor do xogador antes de que comece o xogo."
 
-#: server/stdinhand.c:4257
+#: server/stdinhand.c:4266
 msgid "Invalid player color definition. See '/help playercolor'."
 msgstr "Definición da cor do xogador non válida. Vexa '/help playercolor'."
 
 #. TRANS: "... [c0ffee] for Caesar ... to Hammurabi."
-#: server/stdinhand.c:4268
+#: server/stdinhand.c:4277
 #, c-format
 msgid "Warning: new color [%s] for %s is identical to %s."
 msgstr "Aviso: a nova cor [%s] para %s é idéntica a %s."
 
-#: server/stdinhand.c:4281
+#: server/stdinhand.c:4290
 #, c-format
 msgid "Color of player %s set to [%s]."
 msgstr "Cor do xogador %s definida en [%s]."
 
-#: server/stdinhand.c:4310
+#: server/stdinhand.c:4319
 msgid "At least one argument needed. See '/help playernation'."
 msgstr "Necesítase polo menos un argumento. Vexa '/help playernation'."
 
-#: server/stdinhand.c:4317
+#: server/stdinhand.c:4326
 msgid "Can only set player nation before game starts."
 msgstr "Só se pode establecer a nación do xogador antes de que comece o xogo."
 
-#: server/stdinhand.c:4334
+#: server/stdinhand.c:4343
 #, c-format
 msgid "Nation of player %s reset."
 msgstr "Restablecer a nación do xogador %s."
 
-#: server/stdinhand.c:4341
+#: server/stdinhand.c:4350
 #, c-format
 msgid "Unrecognized nation: %s."
 msgstr "Nación non recoñecida: %s."
 
 #. TRANS: Nation resetting form of /playernation does not require sex
-#: server/stdinhand.c:4364
+#: server/stdinhand.c:4373
 msgid "Leader sex must be given when setting nation."
 msgstr "O sexo do líder debe darse ao establecer a nación."
 
-#: server/stdinhand.c:4375
+#: server/stdinhand.c:4384
 #, c-format
 msgid "Unrecognized gender: %s, expecting 1 or 0."
 msgstr "Sexo non recoñecido: %s, esperando 1 ou 0."
 
-#: server/stdinhand.c:4384
+#: server/stdinhand.c:4393
 #, c-format
 msgid "Unrecognized style: %s."
 msgstr "Estilo non recoñecido: %s."
 
-#: server/stdinhand.c:4408
+#: server/stdinhand.c:4417
 #, c-format
 msgid "Nation of player %s set to [%s]."
 msgstr "Nación do xogador %s definida como [%s]."
 
-#: server/stdinhand.c:4425
+#: server/stdinhand.c:4434
 msgid "Goodbye."
 msgstr "Adeus."
 
-#: server/stdinhand.c:4499
+#: server/stdinhand.c:4508
 msgid "Sorry, you are not allowed to use server commands."
 msgstr "Sentímolo, non tes permiso para usar comandos do servidor."
 
-#: server/stdinhand.c:4524
+#: server/stdinhand.c:4533
 #, c-format
 msgid "Warning: '%s' interpreted as '%s', but it is ambiguous.  Try '%shelp'."
 msgstr ""
 "Aviso: '%s' interpretouse como '%s', pero é ambiguo. Proba con '%shelp'."
 
-#: server/stdinhand.c:4528
+#: server/stdinhand.c:4537
 #, c-format
 msgid "Unknown command '%s%s'.  Try '%shelp'."
 msgstr "Comando descoñecido '%s%s'. Proba con '%shelp'."
 
 #. TRANS: "vote" as a process
-#: server/stdinhand.c:4556
+#: server/stdinhand.c:4565
 msgid "Your new vote canceled your previous vote."
 msgstr "O teu novo voto cancelou o teu voto anterior."
 
 #. TRANS: "vote" as a process
-#: server/stdinhand.c:4563
+#: server/stdinhand.c:4572
 msgid "New teamvote"
 msgstr "Novo voto de equipo"
 
 #. TRANS: "[New vote|New teamvote] (number 3)
 #. * by fred: proposed change"
-#: server/stdinhand.c:4575
+#: server/stdinhand.c:4584
 #, c-format
 msgid "%s (number %d) by %s: %s"
 msgstr "%s (número %d) por %s: %s"
 
 #. TRANS: "vote" as a process
-#: server/stdinhand.c:4585
+#: server/stdinhand.c:4594
 #, c-format
 msgid "Your new vote (\"%s\") was not legal or was not recognized."
 msgstr "O teu novo voto (\"%s\") non foi legal ou non foi recoñecido."
 
-#: server/stdinhand.c:4630
+#: server/stdinhand.c:4639
 msgid "(server prompt)"
 msgstr "(indicación do servidor)"
 
-#: server/stdinhand.c:4780
+#: server/stdinhand.c:4789
 msgid ""
 "Ending the game. The server will restart once all clients have disconnected."
 msgstr ""
 "Rematando o xogo. O servidor reiniciarase unha vez que tódolos clientes se "
 "desconecten."
 
-#: server/stdinhand.c:4785
+#: server/stdinhand.c:4794
 msgid "Cannot end the game: no game running."
 msgstr "Non se pode rematar o xogo: non hai xogo en marcha."
 
-#: server/stdinhand.c:4805
+#: server/stdinhand.c:4814
 msgid "You cannot surrender now."
 msgstr "Non te podes render agora."
 
-#: server/stdinhand.c:4812
+#: server/stdinhand.c:4821
 msgid "You have already conceded the game."
 msgstr "Xa concedeches o xogo."
 
-#: server/stdinhand.c:4821
+#: server/stdinhand.c:4830
 #, c-format
 msgid "%s has conceded the game and can no longer win."
 msgstr "%s rendeuse e xa non pode gañar."
 
-#: server/stdinhand.c:4872
+#: server/stdinhand.c:4881
 msgid "Guessing argument 'ruleset'."
 msgstr "Adiviñando o argumento 'ruleset'."
 
-#: server/stdinhand.c:4876
+#: server/stdinhand.c:4885
 msgid "Guessing argument 'game'."
 msgstr "Adiviñando o argumento 'game'."
 
-#: server/stdinhand.c:4884
+#: server/stdinhand.c:4893
 msgid "The valid arguments are: 'game', 'ruleset', 'script' or 'default'."
 msgstr ""
 "Os argumentos válidos son: 'xogo', 'conxunto de regras', 'script' ou "
 "'predeterminado'."
 
-#: server/stdinhand.c:4899
+#: server/stdinhand.c:4908
 msgid "Reset all settings to the values at the game start."
 msgstr "Restablecer tódolos axustes aos valores ao comezo do xogo."
 
-#: server/stdinhand.c:4902
+#: server/stdinhand.c:4911
 msgid "No saved settings from the game start available."
 msgstr "Non hai opcións gardadas dende o inicio do xogo."
 
-#: server/stdinhand.c:4906
+#: server/stdinhand.c:4915
 msgid "No game started..."
 msgstr "Non comezou ningún xogo..."
 
-#: server/stdinhand.c:4915
+#: server/stdinhand.c:4924
 msgid "Reset all settings to ruleset values."
 msgstr "Restablecer toda a configuración aos valores do conxunto de regras."
 
-#: server/stdinhand.c:4918
+#: server/stdinhand.c:4927
 msgid "Failed to reset settings to ruleset values."
 msgstr "Produciuse un erro ao restablecer os valores do conxunto de regras."
 
-#: server/stdinhand.c:4924
+#: server/stdinhand.c:4933
 msgid "Reset all settings and rereading the server start script."
 msgstr ""
 "Restablecer todos os axustes e volver ler o script de inicio do servidor."
 
-#: server/stdinhand.c:4942
+#: server/stdinhand.c:4951
 msgid "Reset all settings to default values."
 msgstr "Restablecer tódolos axustes aos valores predeterminados."
 
-#: server/stdinhand.c:4948
+#: server/stdinhand.c:4957
 msgid "Settings re-initialized."
 msgstr "Axustes reinicializados."
 
-#: server/stdinhand.c:4980
+#: server/stdinhand.c:4989
 #, c-format
 msgid "Option '%s' reset to default value, and will track any default changes."
 msgstr ""
 "A opción '%s' restablecerá o valor predeterminado e fará un seguimento dos "
 "trocos predeterminados."
 
-#: server/stdinhand.c:5045
+#: server/stdinhand.c:5054
 #, c-format
 msgid "Fall back to old syntax '%slua <script command>'."
 msgstr "Volve á sintaxe antiga '%slua <comando de script>'."
 
-#: server/stdinhand.c:5055
+#: server/stdinhand.c:5064
 #, c-format
 msgid "No lua command or lua script file. See '%shelp lua'."
 msgstr "Non hai comando lua nin ficheiro de script lua. Vexa '%shelp lua'."
 
-#: server/stdinhand.c:5068 server/stdinhand.c:5081
+#: server/stdinhand.c:5077 server/stdinhand.c:5090
 msgid "Unsafe Lua code can only be run by explicit command."
 msgstr ""
 "O código Lua non seguro só se pode executar mediante un comando explícito."
 
-#: server/stdinhand.c:5073 server/stdinhand.c:5086
+#: server/stdinhand.c:5082 server/stdinhand.c:5095
 msgid "You aren't allowed to run unsafe Lua code."
 msgstr "Non tes permiso para executar código Lua non seguro."
 
-#: server/stdinhand.c:5105
+#: server/stdinhand.c:5114
 #, c-format
 msgid "Freeciv script '%s' disallowed for security reasons."
 msgstr "O script de Freeciv '%s' non está permitido por motivos de seguridade."
 
-#: server/stdinhand.c:5119
+#: server/stdinhand.c:5128
 #, c-format
 msgid "No Freeciv script found by the name '%s'."
 msgstr "Non se atopou ningún script Freeciv co nome '%s'."
 
-#: server/stdinhand.c:5144 server/stdinhand.c:5157
+#: server/stdinhand.c:5153 server/stdinhand.c:5166
 #, c-format
 msgid "Loading Freeciv script file '%s'."
 msgstr "Cargando o ficheiro de script de Freeciv '%s'."
 
-#: server/stdinhand.c:5151 server/stdinhand.c:5164
+#: server/stdinhand.c:5160 server/stdinhand.c:5173
 #, c-format
 msgid "Cannot read Freeciv script '%s'."
 msgstr "Non se pode ler o script Freeciv '%s'."
 
-#: server/stdinhand.c:5213
+#: server/stdinhand.c:5222
 msgid "Game not started - cannot delegate yet."
 msgstr "O xogo non comezou - aínda non pode delegar."
 
 #. TRANS: do not translate the command 'delegate'.
-#: server/stdinhand.c:5269
+#: server/stdinhand.c:5278
 #, c-format
 msgid "Valid arguments for 'delegate' are: %s."
 msgstr "Os argumentos válidos para ‘delegate’ son: %s."
 
-#: server/stdinhand.c:5289
+#: server/stdinhand.c:5298
 #, c-format
 msgid "Command level '%s' or greater needed to modify others' delegations."
 msgstr ""
 "O nivel de comando '%s' ou superior é preciso para modificar as delegacións "
 "doutros."
 
-#: server/stdinhand.c:5298
+#: server/stdinhand.c:5307
 msgid "Please specify a player for whom delegation should be canceled."
 msgstr "Especifique un xogador para o que se debe cancelar a delegación."
 
-#: server/stdinhand.c:5309 server/stdinhand.c:5339
+#: server/stdinhand.c:5318 server/stdinhand.c:5348
 msgid "You can't switch players from the console."
 msgstr "Non podes cambiar de xogador desde a consola."
 
-#: server/stdinhand.c:5328
+#: server/stdinhand.c:5337
 msgid "Please specify a player for whom the delegation should be shown."
 msgstr "Especifique un xogador para o que se debe mostrar a delegación."
 
-#: server/stdinhand.c:5353
+#: server/stdinhand.c:5362
 msgid "Please specify a player to take control of."
 msgstr "Especifique un xogador para tomar o control."
 
-#: server/stdinhand.c:5375
+#: server/stdinhand.c:5384
 msgid "Please specify a user to whom control is to be delegated."
 msgstr "Especifique un usuario ao que se lle debe delegar o control."
 
-#: server/stdinhand.c:5396
+#: server/stdinhand.c:5405
 #, c-format
 msgid ""
 "Command level '%s' or greater or special permission needed to modify others' "
@@ -53874,11 +53874,11 @@ msgstr ""
 "Nivel de comando '%s' ou superior ou permiso especial preciso para modificar "
 "as delegacións doutros."
 
-#: server/stdinhand.c:5406
+#: server/stdinhand.c:5415
 msgid "You do not control a player."
 msgstr "Non controlas un xogador."
 
-#: server/stdinhand.c:5431
+#: server/stdinhand.c:5440
 #, c-format
 msgid ""
 "Can't delegate control of '%s' belonging to %s while they are controlling "
@@ -53887,14 +53887,14 @@ msgstr ""
 "Non se pode delegar o control de '%s' pertencente a %s mentres controla "
 "outro xogador."
 
-#: server/stdinhand.c:5437
+#: server/stdinhand.c:5446
 #, c-format
 msgid "Can't change delegation of '%s' while controlled by delegate %s."
 msgstr ""
 "Non se pode cambiar a delegación de '%s' mentres está controlada polo "
 "delegado %s."
 
-#: server/stdinhand.c:5444
+#: server/stdinhand.c:5453
 msgid ""
 "You can't delegate control while you are controlling a delegated player "
 "yourself."
@@ -53903,7 +53903,7 @@ msgstr ""
 "mesmo."
 
 #. TRANS: don't translate 'delegate cancel'
-#: server/stdinhand.c:5458
+#: server/stdinhand.c:5467
 #, c-format
 msgid ""
 "%s already owns '%s', so cannot also be delegate. Use '%sdelegate cancel' to "
@@ -53913,7 +53913,7 @@ msgstr ""
 "cancel' para cancelar unha delegación existente."
 
 #. TRANS: don't translate '/delegate cancel'
-#: server/stdinhand.c:5467
+#: server/stdinhand.c:5476
 msgid ""
 "You can't delegate control to yourself. Use '/delegate cancel' to cancel an "
 "existing delegation."
@@ -53921,32 +53921,32 @@ msgstr ""
 "Non podes delegar o control a ti mesmo. Use '/delegate cancel' para cancelar "
 "unha delegación existente."
 
-#: server/stdinhand.c:5480 server/stdinhand.c:5496
+#: server/stdinhand.c:5489 server/stdinhand.c:5505
 #, c-format
 msgid "Control of player '%s' delegated to user %s."
 msgstr "Control do xogador '%s' delegado ao usuario %s."
 
-#: server/stdinhand.c:5492 server/stdinhand.c:5506
+#: server/stdinhand.c:5501 server/stdinhand.c:5515
 #, c-format
 msgid "No delegation defined for '%s'."
 msgstr "Non se definiu ningunha delegación para '%s'."
 
-#: server/stdinhand.c:5526 server/stdinhand.c:5601 server/stdinhand.c:5630
+#: server/stdinhand.c:5535 server/stdinhand.c:5610 server/stdinhand.c:5639
 msgid "Unexpected failure."
 msgstr "Fallo inesperado."
 
-#: server/stdinhand.c:5531
+#: server/stdinhand.c:5540
 #, c-format
 msgid "Your delegated control of player '%s' was canceled."
 msgstr "Cancelouse o teu control delegado do xogador '%s'."
 
-#: server/stdinhand.c:5536
+#: server/stdinhand.c:5545
 #, c-format
 msgid "Delegation of '%s' canceled."
 msgstr "Cancelouse a delegación de '%s'."
 
 #. TRANS: don't translate '/delegate restore'.
-#: server/stdinhand.c:5549
+#: server/stdinhand.c:5558
 msgid ""
 "You are already controlling a delegated player. Use '/delegate restore' to "
 "relinquish control of your current player first."
@@ -53955,7 +53955,7 @@ msgstr ""
 "primeiro o control do teu xogador actual."
 
 #. TRANS: don't translate '/delegate cancel'.
-#: server/stdinhand.c:5563
+#: server/stdinhand.c:5572
 msgid ""
 "Can't take player while you have delegated control yourself. Use '/delegate "
 "cancel' to cancel your own delegation first."
@@ -53963,149 +53963,149 @@ msgstr ""
 "Non se pode tomar o xogador mentres tes delegado o control. Use '/delegate "
 "cancel' para cancelar primeiro a súa propia delegación."
 
-#: server/stdinhand.c:5573
+#: server/stdinhand.c:5582
 #, c-format
 msgid "You already control '%s'."
 msgstr "Xa controlas '%s'."
 
-#: server/stdinhand.c:5582
+#: server/stdinhand.c:5591
 #, c-format
 msgid "Control of player '%s' has not been delegated to you."
 msgstr "Non se che delegou o control do xogador '%s'."
 
-#: server/stdinhand.c:5591
+#: server/stdinhand.c:5600
 #, c-format
 msgid "Another user already controls player '%s'."
 msgstr "Outro usuario xa controla o xogador '%s'."
 
-#: server/stdinhand.c:5607
+#: server/stdinhand.c:5616
 #, c-format
 msgid "%s is now controlling player '%s'."
 msgstr "%s agora está a controlar o xogador '%s'."
 
-#: server/stdinhand.c:5619
+#: server/stdinhand.c:5628
 msgid "You are not currently controlling a delegated player."
 msgstr "Actualmente non estás controlando un xogador delegado."
 
 #. TRANS: "<user> is now connected to <player>" where <player>
 #. * can also be "global observer" or "nothing"
-#: server/stdinhand.c:5638
+#: server/stdinhand.c:5647
 #, c-format
 msgid "%s is now connected as %s."
 msgstr "%s agora está conectado como %s."
 
-#: server/stdinhand.c:5658
+#: server/stdinhand.c:5667
 #, c-format
 msgid "%s (observer)"
 msgstr "%s (observador)"
 
-#: server/stdinhand.c:5663
+#: server/stdinhand.c:5672
 msgid "global observer"
 msgstr "observador global"
 
-#: server/stdinhand.c:5721
+#: server/stdinhand.c:5730
 msgid "Ambiguous 'mapimg' command."
 msgstr "Comando 'mapimg' ambiguo."
 
-#: server/stdinhand.c:5747 server/stdinhand.c:6077
+#: server/stdinhand.c:5756 server/stdinhand.c:6086
 #, c-format
 msgid "The valid arguments are: %s."
 msgstr "Os argumentos válidos son: %s."
 
-#: server/stdinhand.c:5762
+#: server/stdinhand.c:5771
 msgid "Missing argument for 'mapimg define'."
 msgstr "Falta o argumento para 'mapimg define'."
 
-#: server/stdinhand.c:5768 server/stdinhand.c:5777
+#: server/stdinhand.c:5777 server/stdinhand.c:5786
 #, c-format
 msgid "Can't use definition: %s."
 msgstr "Non se pode usar a definición: %s."
 
-#: server/stdinhand.c:5785
+#: server/stdinhand.c:5794
 #, c-format
 msgid "Defined as map image definition %d: '%s'."
 msgstr "Definido como definición de imaxe de mapa %d: '%s'."
 
-#: server/stdinhand.c:5795
+#: server/stdinhand.c:5804
 msgid "Missing argument for 'mapimg delete'."
 msgstr "Falta o argumento para 'mapimg delete'."
 
-#: server/stdinhand.c:5806
+#: server/stdinhand.c:5815
 msgid "All map image definitions deleted."
 msgstr "Elimináronse tódalas definicións das imaxes do mapa."
 
-#: server/stdinhand.c:5816
+#: server/stdinhand.c:5825
 #, c-format
 msgid "Couldn't delete definition: %s."
 msgstr "Non se puido eliminar a definición: %s."
 
-#: server/stdinhand.c:5819
+#: server/stdinhand.c:5828
 #, c-format
 msgid "Map image definition %d deleted."
 msgstr "Eliminouse a definición da imaxe do mapa %d."
 
-#: server/stdinhand.c:5824
+#: server/stdinhand.c:5833
 #, c-format
 msgid "Bad argument for 'mapimg delete': '%s'."
 msgstr "Argumento incorrecto para 'mapimg delete': '%s'."
 
-#: server/stdinhand.c:5847
+#: server/stdinhand.c:5856
 #, c-format
 msgid "Couldn't show definition: %s."
 msgstr "Non se puido mostrar a definición: %s."
 
-#: server/stdinhand.c:5852
+#: server/stdinhand.c:5861
 #, c-format
 msgid "Bad argument for 'mapimg show': '%s'."
 msgstr "Mal argumento para 'mapimg show': '%s'."
 
-#: server/stdinhand.c:5863
+#: server/stdinhand.c:5872
 msgid "Map color test images saved."
 msgstr "Gardáronse as imaxes da proba de cores do mapa."
 
-#: server/stdinhand.c:5869
+#: server/stdinhand.c:5878
 msgid "Missing argument for 'mapimg create'."
 msgstr "Falta o argumento para 'mapimg create'."
 
-#: server/stdinhand.c:5890 server/stdinhand.c:5907
+#: server/stdinhand.c:5899 server/stdinhand.c:5916
 #, c-format
 msgid "Error saving map image %d: %s."
 msgstr "Erro ao gardar a imaxe do mapa %d: %s."
 
-#: server/stdinhand.c:5912
+#: server/stdinhand.c:5921
 #, c-format
 msgid "Bad argument for 'mapimg create': '%s'."
 msgstr "Argumento incorrecto para 'mapimg create': '%s'."
 
-#: server/stdinhand.c:5940
+#: server/stdinhand.c:5949
 msgid "No player given for aicmd."
 msgstr "Non se deu ningún xogador para aicmd."
 
-#: server/stdinhand.c:5957
+#: server/stdinhand.c:5966
 msgid "No command for the AI console defined."
 msgstr "Non se definiu ningún comando para a consola IA."
 
-#: server/stdinhand.c:5971
+#: server/stdinhand.c:5980
 #, c-format
 msgid "AI console for player %s. Command: '%s'."
 msgstr "Consola IA para o xogador %s. Comando: '%s'."
 
-#: server/stdinhand.c:5977
+#: server/stdinhand.c:5986
 #, c-format
 msgid "No AI console defined for the AI '%s' of player %s."
 msgstr "Non se definiu ningunha consola de IA para a IA '%s' do xogador %s."
 
-#: server/stdinhand.c:5981
+#: server/stdinhand.c:5990
 #, c-format
 msgid "No AI defined for player %s."
 msgstr "Non se definiu ningunha IA para o xogador %s."
 
-#: server/stdinhand.c:6021
+#: server/stdinhand.c:6030
 msgid "Freeciv database script deactivated at compile time."
 msgstr ""
 "O script da base de datos Freeciv desactivouse no momento da compilación."
 
-#: server/stdinhand.c:6028
+#: server/stdinhand.c:6037
 msgid ""
 "Freeciv database script not activated at server start. See the Freeciv "
 "server's --auth command line option."
@@ -54113,11 +54113,11 @@ msgstr ""
 "O script da base de datos de Freeciv non está activado ao iniciar o "
 "servidor. Vexa a opción de liña de comandos --auth do servidor Freeciv."
 
-#: server/stdinhand.c:6047
+#: server/stdinhand.c:6056
 msgid "Ambiguous fcdb command."
 msgstr "Comando fcdb ambiguo."
 
-#: server/stdinhand.c:6181
+#: server/stdinhand.c:6190
 #, c-format
 msgid ""
 "Not enough human players ('minplayers' server setting has value %d); game "
@@ -54126,11 +54126,11 @@ msgstr ""
 "Non hai suficientes xogadores humanos (a configuración do servidor "
 "'minplayers' ten o valor %d); o xogo non comezará."
 
-#: server/stdinhand.c:6188
+#: server/stdinhand.c:6197
 msgid "No players; game will not start."
 msgstr "Sen xogadores; o xogo non comezará."
 
-#: server/stdinhand.c:6193
+#: server/stdinhand.c:6202
 msgid ""
 "Not enough nations in the current nation set for all players; game will not "
 "start. (See 'nationset' setting.)"
@@ -54138,12 +54138,12 @@ msgstr ""
 "Non hai suficientes nacións no conxunto nación actual para tódolos "
 "xogadores; o xogo non comezará. (Consulte a configuración \"nationset\")."
 
-#: server/stdinhand.c:6198
+#: server/stdinhand.c:6207
 msgid "Not enough nations for all players; game will not start."
 msgstr ""
 "Non hai suficientes nacións para tódolos xogadores; o xogo non comezará."
 
-#: server/stdinhand.c:6204
+#: server/stdinhand.c:6213
 msgid ""
 "Neither 'startcity' nor 'startunits' setting gives players anything to start "
 "game with; game will not start."
@@ -54151,12 +54151,12 @@ msgstr ""
 "Nin a configuración de 'startcity' nin de 'startunits' lle dan aos xogadores "
 "nada co que comezar o xogo; o xogo non comezará."
 
-#: server/stdinhand.c:6215
+#: server/stdinhand.c:6224
 msgid "All players are ready; starting game."
 msgstr "Tódolos xogadores están preparados; partida inicial."
 
 #. TRANS: given when /start is invoked during gameover.
-#: server/stdinhand.c:6231
+#: server/stdinhand.c:6240
 msgid ""
 "Cannot start the game: the game is waiting for all clients to disconnect."
 msgstr ""
@@ -54165,24 +54165,24 @@ msgstr ""
 
 #. TRANS: given when /start is invoked while the game
 #. * is running.
-#: server/stdinhand.c:6238
+#: server/stdinhand.c:6247
 msgid "Cannot start the game: it is already running."
 msgstr "Non se pode iniciar o xogo: xa se está a executar."
 
-#: server/stdinhand.c:6270
+#: server/stdinhand.c:6279
 #, c-format
 msgid "Cutting connection %s."
 msgstr "Cortando a conexión %s."
 
-#: server/stdinhand.c:6271
+#: server/stdinhand.c:6280
 msgid "connection cut"
 msgstr "corte de conexión"
 
-#: server/stdinhand.c:6359
+#: server/stdinhand.c:6375
 msgid "You may not kick yourself."
 msgstr "Non podes expulsarte a ti mesmo."
 
-#: server/stdinhand.c:6382
+#: server/stdinhand.c:6400
 #, c-format
 msgid ""
 "There must be at least %d unique connections to the server for this command "
@@ -54191,11 +54191,11 @@ msgstr ""
 "Debe haber polo menos %d conexións únicas co servidor para que este comando "
 "sexa válido."
 
-#: server/stdinhand.c:6409
+#: server/stdinhand.c:6429
 msgid "kicked"
 msgstr "expulsado"
 
-#: server/stdinhand.c:6425
+#: server/stdinhand.c:6445
 msgid ""
 "Welcome - this is the introductory help text for the Freeciv server.\n"
 "\n"
@@ -54234,194 +54234,194 @@ msgstr ""
 "  quit   -  para saír"
 
 #. TRANS: <untranslated name> - translated short help
-#: server/stdinhand.c:6462
+#: server/stdinhand.c:6482
 #, c-format
 msgid "Command: %s  -  %s"
 msgstr "Comando: %s  -  %s"
 
 #. TRANS: <untranslated name>
-#: server/stdinhand.c:6468
+#: server/stdinhand.c:6488
 #, c-format
 msgid "Command: %s"
 msgstr "Comando: %s"
 
-#: server/stdinhand.c:6473
+#: server/stdinhand.c:6493
 msgid "Synopsis: "
 msgstr "Sinopse: "
 
-#: server/stdinhand.c:6482
+#: server/stdinhand.c:6502
 #, c-format
 msgid "Level: %s"
 msgstr "Nivel: %s"
 
-#: server/stdinhand.c:6506
+#: server/stdinhand.c:6526
 msgid "The following server commands are available:"
 msgstr "Os seguintes comandos do servidor están dispoñibles:"
 
-#: server/stdinhand.c:6568
+#: server/stdinhand.c:6588
 #, c-format
 msgid "Possible matches: %s"
 msgstr "Posibles coincidencias: %s"
 
-#: server/stdinhand.c:6630
+#: server/stdinhand.c:6650
 #, c-format
 msgid "Help argument '%s' is ambiguous."
 msgstr "O argumento de axuda '%s' é ambiguo."
 
-#: server/stdinhand.c:6637
+#: server/stdinhand.c:6657
 #, c-format
 msgid "No match for help argument '%s'."
 msgstr "Non hai coincidencia para o argumento de axuda '%s'."
 
-#: server/stdinhand.c:6678
+#: server/stdinhand.c:6698
 msgid "List of connections to server:"
 msgstr "Lista de conexións ao servidor:"
 
-#: server/stdinhand.c:6682
+#: server/stdinhand.c:6702
 msgid "<no connections>"
 msgstr "<sen conexións>"
 
-#: server/stdinhand.c:6703
+#: server/stdinhand.c:6723
 msgid "List of all delegations:"
 msgstr "Lista de tódalas delegacións:"
 
 #. TRANS: last %s is either " (active)" or empty string
-#: server/stdinhand.c:6715
+#: server/stdinhand.c:6735
 #, c-format
 msgid "%s delegates control over player '%s' to user %s%s."
 msgstr "%s delega o control do xogador '%s' ao usuario %s%s."
 
 #. TRANS: preserve leading space
-#: server/stdinhand.c:6718
+#: server/stdinhand.c:6738
 msgid " (active)"
 msgstr " (activo)"
 
-#: server/stdinhand.c:6724
+#: server/stdinhand.c:6744
 msgid "No delegations defined."
 msgstr "Non hai delegacións definidas."
 
-#: server/stdinhand.c:6749
+#: server/stdinhand.c:6769
 msgid "Your ignore list:"
 msgstr "A túa lista de ignorados:"
 
-#: server/stdinhand.c:6765
+#: server/stdinhand.c:6785
 msgid "List of players:"
 msgstr "Lista de xogadores:"
 
-#: server/stdinhand.c:6769 server/stdinhand.c:7059
+#: server/stdinhand.c:6789 server/stdinhand.c:7079
 msgid "<no players>"
 msgstr "<sen xogadores>"
 
-#: server/stdinhand.c:6799
+#: server/stdinhand.c:6819
 #, c-format
 msgid ", user %s"
 msgstr ", usuario %s"
 
-#: server/stdinhand.c:6803
+#: server/stdinhand.c:6823
 msgid ", ready"
 msgstr ", listo"
 
-#: server/stdinhand.c:6807
+#: server/stdinhand.c:6827
 msgid ", not ready"
 msgstr ", non listo"
 
-#: server/stdinhand.c:6813
+#: server/stdinhand.c:6833
 msgid ", Dead"
 msgstr ", Morto"
 
-#: server/stdinhand.c:6827
+#: server/stdinhand.c:6847
 #, c-format
 msgid ", %s"
 msgstr ", %s"
 
-#: server/stdinhand.c:6828
+#: server/stdinhand.c:6848
 #, c-format
 msgid ", difficulty level %s"
 msgstr ", nivel de dificultade %s"
 
-#: server/stdinhand.c:6834
+#: server/stdinhand.c:6854
 #, c-format
 msgid ", %d connection:"
 msgid_plural ", %d connections:"
 msgstr[0] ", %d conexión:"
 msgstr[1] ", %d conexións:"
 
-#: server/stdinhand.c:6841
+#: server/stdinhand.c:6861
 #, c-format
 msgid "%s from %s (command access level %s), bufsize=%dkb"
 msgstr "%s de %s (nivel de acceso ao comando %s), tamaño do búfer=%dkb"
 
 #. TRANS: preserve leading space
-#: server/stdinhand.c:6847
+#: server/stdinhand.c:6867
 msgid " (observer mode)"
 msgstr " (modo observador)"
 
 #. TRANS: don't translate text between ''
-#: server/stdinhand.c:6908
+#: server/stdinhand.c:6928
 msgid "List of available rulesets, and how to load them:"
 msgstr "Lista de conxuntos de regras dispoñibles e como cargalos:"
 
-#: server/stdinhand.c:6911
+#: server/stdinhand.c:6931
 msgid "Ruleset : /rulesetdir <dir> : /read <script>"
 msgstr "Conxunto de regras: /dirconxuntodereglas <dir> : /ler <script>"
 
-#: server/stdinhand.c:6930
+#: server/stdinhand.c:6950
 msgid "List of scenarios available:"
 msgstr "Lista de escenarios dispoñibles:"
 
 #. TRANS: don't translate text between ''
-#: server/stdinhand.c:6955
+#: server/stdinhand.c:6975
 msgid "List of nation sets available for 'nationset' option:"
 msgstr "Lista de conxuntos de nacións dispoñibles para a opción 'nationset':"
 
 #. TRANS: nation set description; %d refers to number of playable
 #. * nations in set
-#: server/stdinhand.c:6969
+#: server/stdinhand.c:6989
 #, c-format
 msgid " %-10s  %s (%d playable)"
 msgid_plural " %-10s  %s (%d playable)"
 msgstr[0] " %-10s  %s (%d xogable)"
 msgstr[1] " %-10s  %s (%d xogables)"
 
-#: server/stdinhand.c:6992
+#: server/stdinhand.c:7012
 msgid "List of teams:"
 msgstr "Lista de equipos:"
 
 #. TRANS: There will always be at least 2 players here.
-#: server/stdinhand.c:7002
+#: server/stdinhand.c:7022
 #, c-format
 msgid "%2d : '%s' : %d player :"
 msgid_plural "%2d : '%s' : %d players :"
 msgstr[0] "%2d : '%s' : %d xogador :"
 msgstr[1] "%2d : '%s' : %d xogadores :"
 
-#: server/stdinhand.c:7023
+#: server/stdinhand.c:7043
 msgid "No map image definitions."
 msgstr "Non hai definicións de imaxe de mapa."
 
-#: server/stdinhand.c:7025
+#: server/stdinhand.c:7045
 msgid "List of map image definitions:"
 msgstr "Lista de definicións de imaxes do mapa:"
 
-#: server/stdinhand.c:7030
+#: server/stdinhand.c:7050
 #, c-format
 msgid "[%2d] %s"
 msgstr "[%2d] %s"
 
-#: server/stdinhand.c:7041
+#: server/stdinhand.c:7061
 msgid "List of AI types:"
 msgstr "Lista de tipos de IA:"
 
-#: server/stdinhand.c:7056
+#: server/stdinhand.c:7076
 msgid "List of player colors:"
 msgstr "Lista de cores do xogador:"
 
-#: server/stdinhand.c:7062
+#: server/stdinhand.c:7082
 #, c-format
 msgid "%s (user %s): [%s]"
 msgstr "%s (usuario %s): [%s]"
 
-#: server/stdinhand.c:7125
+#: server/stdinhand.c:7145
 #, c-format
 msgid "Bad list argument: '%s'. Try '%shelp list'."
 msgstr "Argumento da lista incorrecto: '%s'. Proba a '%shelp list'."
@@ -55392,7 +55392,7 @@ msgstr "O teu %s non atopou un %s a %s en %s."
 msgid "Your %s cannot do %s to %s in %s."
 msgstr "O teu %s non pode facer %s a %s en %s."
 
-#: server/unithand.c:5626 server/unittools.c:3193
+#: server/unithand.c:5626 server/unittools.c:3198
 msgid "Cannot attack unless you declare war first."
 msgstr "Non podes atacar a menos que declares a guerra primeiro."
 
@@ -55604,28 +55604,28 @@ msgstr "Moveuse o teu %s."
 msgid "Disbanded your %s."
 msgstr "Disolveuse o teu %s."
 
-#: server/unittools.c:1869
+#: server/unittools.c:1870
 #, c-format
 msgid "Unable to defend %s, %s has lost the game."
 msgstr "Non se puido defender a %s, %s perdeu a partida."
 
-#: server/unittools.c:1873
+#: server/unittools.c:1874
 #, c-format
 msgid "Losing %s meant losing the game! Be more careful next time!"
 msgstr "Perder %s significou perder o xogo! Ten máis coidado a próxima vez!"
 
-#: server/unittools.c:1930
+#: server/unittools.c:1931
 #, c-format
 msgid "%s lost when %s was lost."
 msgstr "%s perdeu cando %s foi perdido.."
 
-#: server/unittools.c:2184
+#: server/unittools.c:2185
 #, c-format
 msgid "%s escaped the destruction of %s, and fled to %s."
 msgstr "%s escapou da destrución de %s e fuxiu a %s."
 
 #. TRANS: "... Cannon ... Destroyer ...."
-#: server/unittools.c:2387
+#: server/unittools.c:2388
 #, c-format
 msgid "Your attacking %s succeeded against %s (and %d other unit)!"
 msgid_plural "Your attacking %s succeeded against %s (and %d other units)!"
@@ -55633,7 +55633,7 @@ msgstr[0] "O teu atacante %s conseguiu contra %s (e %d unidade máis)!"
 msgstr[1] "O teu atacante %s triunfou contra %s (e outras %d unidades)!"
 
 #. TRANS: "... Cannon ... the Polish Destroyer ...."
-#: server/unittools.c:2397
+#: server/unittools.c:2398
 #, c-format
 msgid "Your attacking %s succeeded against the %s %s (and %d other unit)!"
 msgid_plural ""
@@ -55642,55 +55642,55 @@ msgstr[0] "O teu atacante %s triunfou contra o %s %s (e %d unidade máis)!"
 msgstr[1] "O teu atacante %s triunfou contra os %s %s (e outras %d unidades)!"
 
 #. TRANS: "Cannon ... Destroyer."
-#: server/unittools.c:2427
+#: server/unittools.c:2428
 #, c-format
 msgid "%s lost to an attack by %s."
 msgstr "%s perdeu ante un ataque de %s."
 
 #. TRANS: "Cannon ... the Polish Destroyer."
-#: server/unittools.c:2434
+#: server/unittools.c:2435
 #, c-format
 msgid "%s lost to an attack by the %s %s."
 msgstr "%s perdeu ante un ataque do %s %s."
 
 #. TRANS: "Cannon lost when Destroyer
 #. * attacked Musketeers."
-#: server/unittools.c:2448
+#: server/unittools.c:2449
 #, c-format
 msgid "%s lost when %s attacked %s."
 msgstr "%s perdeu cando %s atacou %s."
 
 #. TRANS: "Cannon lost when the Polish Destroyer
 #. * attacked Musketeers."
-#: server/unittools.c:2457
+#: server/unittools.c:2458
 #, c-format
 msgid "%s lost when the %s %s attacked %s."
 msgstr "%s perdeu cando o %s %s atacou %s."
 
 #. TRANS: "Cannon lost when Destroyer
 #. * attacked the German Musketeers."
-#: server/unittools.c:2469
+#: server/unittools.c:2470
 #, c-format
 msgid "%s lost when %s attacked the %s %s."
 msgstr "%s perdeu cando %s atacou a %s %s."
 
 #. TRANS: "Cannon lost when the Polish Destroyer
 #. * attacked the German Musketeers."
-#: server/unittools.c:2479
+#: server/unittools.c:2480
 #, c-format
 msgid "%s lost when the %s %s attacked the %s %s."
 msgstr "%s perdeu cando o %s %s atacou o %s %s."
 
 #. TRANS: "Musketeers (and Cannon) lost to an
 #. * attack from Destroyer."
-#: server/unittools.c:2498
+#: server/unittools.c:2499
 #, c-format
 msgid "%s (and %s) lost to an attack from %s."
 msgstr "%s (e %s) perdeuse por un ataque de %s."
 
 #. TRANS: "Musketeers (and Cannon) lost to an
 #. * attack from the Polish Destroyer."
-#: server/unittools.c:2507
+#: server/unittools.c:2508
 #, c-format
 msgid "%s (and %s) lost to an attack from the %s %s."
 msgstr "%s (e %s) foi derrotado por un ataque do %s %s."
@@ -55698,7 +55698,7 @@ msgstr "%s (e %s) foi derrotado por un ataque do %s %s."
 #. TRANS: "Musketeers and 3 other units lost to
 #. * an attack from Destroyer."
 #. * (only happens with at least 2 other units)
-#: server/unittools.c:2520
+#: server/unittools.c:2521
 #, c-format
 msgid "%s and %d other unit lost to an attack from %s."
 msgid_plural "%s and %d other units lost to an attack from %s."
@@ -55708,7 +55708,7 @@ msgstr[1] "%s e %d unidades máis perderon por un ataque de %s."
 #. TRANS: "Musketeers and 3 other units lost to
 #. * an attack from the Polish Destroyer."
 #. * (only happens with at least 2 other units)
-#: server/unittools.c:2533
+#: server/unittools.c:2534
 #, c-format
 msgid "%s and %d other unit lost to an attack from the %s %s."
 msgid_plural "%s and %d other units lost to an attack from the %s %s."
@@ -55718,7 +55718,7 @@ msgstr[1] "%s e %d unidades máis perderon por un ataque do %s %s."
 #. TRANS: "2 units lost when Destroyer
 #. * attacked Musketeers."
 #. * (only happens with at least 2 other units)
-#: server/unittools.c:2551
+#: server/unittools.c:2552
 #, c-format
 msgid "%d unit lost when %s attacked %s."
 msgid_plural "%d units lost when %s attacked %s."
@@ -55728,7 +55728,7 @@ msgstr[1] "%d unidades perdidas cando %s atacou a %s."
 #. TRANS: "2 units lost when the Polish Destroyer
 #. * attacked Musketeers."
 #. * (only happens with at least 2 other units)
-#: server/unittools.c:2563
+#: server/unittools.c:2564
 #, c-format
 msgid "%d unit lost when the %s %s attacked %s."
 msgid_plural "%d units lost when the %s %s attacked %s."
@@ -55738,7 +55738,7 @@ msgstr[1] "%d unidades perdidas cando o %s %s atacou a %s."
 #. TRANS: "2 units lost when Destroyer
 #. * attacked the German Musketeers."
 #. * (only happens with at least 2 other units)
-#: server/unittools.c:2578
+#: server/unittools.c:2579
 #, c-format
 msgid "%d unit lost when %s attacked the %s %s."
 msgid_plural "%d units lost when %s attacked the %s %s."
@@ -55748,173 +55748,173 @@ msgstr[1] "%d unidades perdidas cando %s atacou a %s %s."
 #. TRANS: "2 units lost when the Polish Destroyer
 #. * attacked the German Musketeers."
 #. * (only happens with at least 2 other units)
-#: server/unittools.c:2591
+#: server/unittools.c:2592
 #, c-format
 msgid "%d unit lost when the %s %s attacked the %s %s."
 msgid_plural "%d units lost when the %s %s attacked the %s %s."
 msgstr[0] "%d unidade perdida cando o %s %s atacou o %s %s."
 msgstr[1] "%d unidades perdidas cando o %s %s atacou o %s %s."
 
-#: server/unittools.c:2614
+#: server/unittools.c:2615
 #, c-format
 msgid "%d unit escaped from attack by %s"
 msgid_plural "%d units escaped from attack by %s"
 msgstr[0] "%d unidade escapou do ataque de %s"
 msgstr[1] "u%d unidades escaparon do ataque de %s"
 
-#: server/unittools.c:2622
+#: server/unittools.c:2623
 #, c-format
 msgid "%d unit escaped from attack by %s %s"
 msgid_plural "%d units escaped from attack by %s %s"
 msgstr[0] "%d unidade escapou do ataque de %s %s"
 msgstr[1] "u%d unidades escaparon do ataque de %s %s"
 
-#: server/unittools.c:2667
+#: server/unittools.c:2668
 #, c-format
 msgid "%d Barbarian leader captured."
 msgid_plural "%d Barbarian leaders captured."
 msgstr[0] "%d líder bárbaro capturado."
 msgstr[1] "%d líderes bárbaros capturados."
 
-#: server/unittools.c:2672
+#: server/unittools.c:2673
 #, c-format
 msgid "%d gold ransom paid."
 msgid_plural "%d gold ransom paid."
 msgstr[0] "Pagouse un rescate de %d ouro."
 msgstr[1] "Pagouse un rescate de %d ouros."
 
-#: server/unittools.c:2712
+#: server/unittools.c:2713
 #, c-format
 msgid "%s %s collected ransom of %s."
 msgstr "%s %s recadou o rescate de %s."
 
-#: server/unittools.c:2718
+#: server/unittools.c:2719
 #, c-format
 msgid "%s %s collected ransom of %s and %d other unit."
 msgid_plural "%s %s collected ransom of %s and %d other units."
 msgstr[0] "%s %s recadou o rescate de %s e %d unidade máis."
 msgstr[1] "%s %s recadou o rescate de %s e outras %d unidades."
 
-#: server/unittools.c:2969
+#: server/unittools.c:2974
 #, c-format
 msgid "Your %s was nuked by %s."
 msgstr "O teu %s foi atacado con armas nucleares por %s."
 
-#: server/unittools.c:2972 server/unittools.c:2994
+#: server/unittools.c:2977 server/unittools.c:2999
 msgid "yourself"
 msgstr "ti mesmo"
 
-#: server/unittools.c:2976
+#: server/unittools.c:2981
 #, c-format
 msgid "The %s %s was nuked."
 msgstr "O %s %s foi atacado con armas nucleares."
 
-#: server/unittools.c:2991
+#: server/unittools.c:2996
 #, c-format
 msgid "%s was nuked by %s."
 msgstr "%s foi atacado con armas nucleares por %s."
 
-#: server/unittools.c:2999
+#: server/unittools.c:3004
 #, c-format
 msgid "You nuked %s."
 msgstr "Lanzaches unha arma nuclear sobre %s."
 
-#: server/unittools.c:3010
+#: server/unittools.c:3015
 #, c-format
 msgid "%s was destroyed by the nuke."
 msgstr "%s foi destruído pola Arma nuclear."
 
-#: server/unittools.c:3014
+#: server/unittools.c:3019
 #, c-format
 msgid "Your nuke destroyed %s."
 msgstr "A túa arma nuclear destruíu %s."
 
-#: server/unittools.c:3063
+#: server/unittools.c:3068
 #, c-format
 msgid "The %s detonated a nuke!"
 msgstr "O %s detonou unha arma nuclear!"
 
-#: server/unittools.c:3078
+#: server/unittools.c:3083
 #, c-format
 msgid "%s transported successfully."
 msgstr "%s transportado con éxito."
 
-#: server/unittools.c:3166
+#: server/unittools.c:3171
 #, c-format
 msgid "This unit cannot paradrop into %s."
 msgstr "Esta unidade non pode caer en %s."
 
 #. TRANS: Paratroopers ... Paradrop Unit
-#: server/unittools.c:3178
+#: server/unittools.c:3183
 #, c-format
 msgid "%s cannot conquer a city with \"%s\"."
 msgstr "%s non pode conquistar unha cidade con \"%s\"."
 
-#: server/unittools.c:3207
+#: server/unittools.c:3212
 #, c-format
 msgid "Your %s paradropped into the %s and was lost."
 msgstr "O teu %s caeu no %s e perdeuse."
 
-#: server/unittools.c:3228
+#: server/unittools.c:3233
 #, c-format
 msgid "Your %s was killed by enemy units at the paradrop destination."
 msgstr ""
 "O teu %s foi asasinado por unidades inimigas no destino do salto en "
 "paracaídas."
 
-#: server/unittools.c:3316
+#: server/unittools.c:3321
 #, c-format
 msgid "You found %d gold."
 msgid_plural "You found %d gold."
 msgstr[0] "Atopaches %d ouro."
 msgstr[1] "Atopaches %d ouros."
 
-#: server/unittools.c:3717
+#: server/unittools.c:3722
 #, c-format
 msgid "Orders for %s aborted after enemy movement was spotted."
 msgstr "As ordes de %s abortáronse despois de detectar o movemento do inimigo."
 
-#: server/unittools.c:4573
+#: server/unittools.c:4578
 #, c-format
 msgid "Orders for %s aborted as there are units nearby."
 msgstr "As ordes de %s abortáronse xa que hai unidades preto."
 
-#: server/unittools.c:4661
+#: server/unittools.c:4666
 #, c-format
 msgid "Orders for %s aborted since they give an invalid activity."
 msgstr "As ordes de %s abortáronse xa que dan a unha actividade non válida."
 
-#: server/unittools.c:4671
+#: server/unittools.c:4676
 #, c-format
 msgid "Orders for %s aborted since they give an invalid location."
 msgstr "OAs ordes de %s abortáronse xa que dan a unha localización non válida."
 
-#: server/unittools.c:4682
+#: server/unittools.c:4687
 #, c-format
 msgid "Orders for %s aborted as there are units in the way."
 msgstr "As ordes de %s abortáronse xa que hai unidades no camiño."
 
-#: server/unittools.c:4727
+#: server/unittools.c:4732
 #, c-format
 msgid "Orders for %s aborted because of failed move."
 msgstr "As ordes de %s abortáronse por mor dun movemento fallido."
 
-#: server/unittools.c:4868
+#: server/unittools.c:4873
 #, c-format
 msgid "%s could not do %s to %s."
 msgstr "%s non puido facer %s a %s."
 
-#: server/unittools.c:4906
+#: server/unittools.c:4911
 #, c-format
 msgid "Orders for %s aborted because doing %s to %s failed."
 msgstr "As ordes para %s foron abortadas porque fallou facer %s a %s."
 
-#: server/unittools.c:4930
+#: server/unittools.c:4935
 #, c-format
 msgid "Your %s has invalid orders."
 msgstr "O teu %s ten ordes non válidas."
 
-#: server/unittools.c:5064
+#: server/unittools.c:5069
 #, c-format
 msgid "Your unit may not act for another %s this turn. See /help unitwaittime."
 msgstr ""

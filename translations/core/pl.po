@@ -7427,7 +7427,6 @@ msgstr "Kup"
 
 #: client/gui-qt/citydlg.cpp:3053
 #, c-format
-#| msgid "Counters"
 msgid "<u>%s</u>"
 msgstr "<u>%s</u>"
 
