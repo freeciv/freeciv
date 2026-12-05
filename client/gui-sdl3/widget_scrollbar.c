@@ -45,13 +45,13 @@ struct up_down {
   int offset; /* Number of pixels the mouse is away from the slider origin */
 };
 
-#define widget_add_next(new_widget, add_dock)	\
-do {						\
+#define widget_add_next(new_widget, add_dock)   \
+do {                                            \
   new_widget->prev = add_dock;                  \
-  new_widget->next = add_dock->next;		\
+  new_widget->next = add_dock->next;            \
   if (add_dock->next) {                         \
     add_dock->next->prev = new_widget;          \
-  }						\
+  }                                             \
   add_dock->next = new_widget;                  \
 } while (FALSE)
 
@@ -71,7 +71,7 @@ static SDL_Surface *create_vertical_surface(SDL_Surface *vert_theme,
                                             enum widget_state state,
                                             Uint16 height)
 {
-  SDL_Surface *versurf = NULL;
+  SDL_Surface *versurf = nullptr;
   SDL_Rect src, des;
   Uint16 i;
   Uint16 start_y;
@@ -102,7 +102,7 @@ static SDL_Surface *create_vertical_surface(SDL_Surface *vert_theme,
   src.y = start_y;
   src.w = vert_theme->w;
   src.h = tile_len_end;
-  alphablit(vert_theme, &src, versurf, NULL, 255);
+  alphablit(vert_theme, &src, versurf, nullptr, 255);
 
   src.y = start_y + tile_len_end;
   src.h = tile_len_midd;
@@ -203,7 +203,7 @@ static SDL_Surface *create_horizontal_surface(SDL_Surface *horiz_theme,
                                               enum widget_state state,
                                               Uint16 width)
 {
-  SDL_Surface *horsurf = NULL;
+  SDL_Surface *horsurf = nullptr;
   SDL_Rect src, des;
   Uint16 i;
   Uint16 start_x;
@@ -234,7 +234,7 @@ static SDL_Surface *create_horizontal_surface(SDL_Surface *horiz_theme,
   src.x = start_x;
   src.h = horiz_theme->h;
   src.w = tile_len_end;
-  alphablit(horiz_theme, &src, horsurf, NULL, 255);
+  alphablit(horiz_theme, &src, horsurf, nullptr, 255);
 
   src.x = start_x + tile_len_end;
   src.w = tile_len_midd;
@@ -484,9 +484,9 @@ Uint32 create_vertical_scrollbar(struct advanced_dialog *dlg,
                                  bool create_scrollbar, bool create_buttons)
 {
   Uint16 count = 0;
-  struct widget *buf = NULL, *pwindow = NULL;
+  struct widget *buf = nullptr, *pwindow = nullptr;
 
-  fc_assert_ret_val(dlg != NULL, 0);
+  fc_assert_ret_val(dlg != nullptr, 0);
 
   pwindow = dlg->end_widget_list;
 
@@ -506,9 +506,9 @@ Uint32 create_vertical_scrollbar(struct advanced_dialog *dlg,
   dlg->scroll->step = step;
 
   if (create_buttons) {
-    /* create up button */
+    /* Create up button */
     buf = create_themeicon_button(current_theme->up_icon, pwindow->dst,
-                                  NULL, WF_RESTORE_BACKGROUND);
+                                  nullptr, WF_RESTORE_BACKGROUND);
 
     buf->id = ID_BUTTON;
     buf->private_data.adv_dlg = dlg;
@@ -521,9 +521,9 @@ Uint32 create_vertical_scrollbar(struct advanced_dialog *dlg,
 
     count = buf->size.w;
 
-    /* create down button */
+    /* Create down button */
     buf = create_themeicon_button(current_theme->down_icon, pwindow->dst,
-                                  NULL, WF_RESTORE_BACKGROUND);
+                                  nullptr, WF_RESTORE_BACKGROUND);
 
     buf->id = ID_BUTTON;
     buf->private_data.adv_dlg = dlg;
@@ -536,7 +536,7 @@ Uint32 create_vertical_scrollbar(struct advanced_dialog *dlg,
   }
 
   if (create_scrollbar) {
-    /* create vscrollbar */
+    /* Create vscrollbar */
     buf = create_vertical(current_theme->vertic, pwindow->dst,
                           adj_size(10), WF_RESTORE_BACKGROUND);
 
@@ -566,12 +566,12 @@ void setup_vertical_scrollbar_area(struct scroll_bar *scroll,
 {
   bool buttons_exist;
 
-  fc_assert_ret(scroll != NULL);
+  fc_assert_ret(scroll != nullptr);
 
   buttons_exist = (scroll->down_right_button && scroll->up_left_button);
 
   if (buttons_exist) {
-    /* up */
+    /* Up */
     scroll->up_left_button->size.y = start_y;
     if (swap_start_x) {
       scroll->up_left_button->size.x = start_x -
@@ -581,7 +581,7 @@ void setup_vertical_scrollbar_area(struct scroll_bar *scroll,
     }
     scroll->min = start_y + scroll->up_left_button->size.h;
     /* -------------------------- */
-    /* down */
+    /* Down */
     scroll->down_right_button->size.y = start_y + height -
       scroll->down_right_button->size.h;
     if (swap_start_x) {
@@ -593,7 +593,7 @@ void setup_vertical_scrollbar_area(struct scroll_bar *scroll,
     scroll->max = scroll->down_right_button->size.y;
   }
   /* --------------- */
-  /* scrollbar */
+  /* Scrollbar */
   if (scroll->pscroll_bar) {
     if (swap_start_x) {
       scroll->pscroll_bar->size.x = start_x - scroll->pscroll_bar->size.w + 2;
@@ -633,17 +633,17 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
 {
   struct widget *begin = active_widget_list;
   struct widget *buf = active_widget_list;
-  struct widget *tmp = NULL;
-  int count = active; /* row */
-  int count_step = step; /* col */
+  struct widget *tmp = nullptr;
+  int count = active; /* Row */
+  int count_step = step; /* Col */
 
   if (dir < 0) {
-    /* up */
+    /* Up */
     bool real = TRUE;
 
     if (buf != end_widget_list) {
       /*
-       move pointers to positions and unhide scrolled widgets
+       Move pointers to positions and unhide scrolled widgets
        B = buf - new top
        T = tmp - current top == active_widget_list
        [B] [ ] [ ]
@@ -661,11 +661,11 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
       }
       count_step = step;
 
-      /* setup new ActiveWidget pointer */
+      /* Setup new ActiveWidget pointer */
       begin = buf;
 
       /*
-       scroll pointers up
+       Scroll pointers up
        B = buf
        T = tmp
        [B0] [B1] [B2]
@@ -697,7 +697,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
             }
           }
 
-          tmp->gfx = NULL;
+          tmp->gfx = nullptr;
 
           if (count == 1) {
             set_wflag(tmp, WF_HIDDEN);
@@ -708,7 +708,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
           tmp = tmp->prev;
         } else {
           /*
-            unsymmetric list support.
+            Unsymmetric list support.
             This is big problem because we can't take position from unexisting
             list member. We must put here some hypothetical positions
 
@@ -718,14 +718,14 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
 
           */
           if (active > 1) {
-            /* this works well if active > 1 but is buggy when active == 1 */
+            /* This works well if active > 1 but is buggy when active == 1 */
             buf->size.y += buf->size.h;
           } else {
-            /* this works well if active == 1 but may be broken if "next"
+            /* This works well if active == 1 but may be broken if "next"
                element has other "y" position */
             buf->size.y = buf->next->size.y;
           }
-          buf->gfx = NULL;
+          buf->gfx = nullptr;
         }
 
         buf = buf->prev;
@@ -737,11 +737,11 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
       }
     }
   } else {
-    /* down */
+    /* Down */
     count = active * step; /* row * col */
 
     /*
-       find end
+       Find end
        B = buf
        A - start (buf == active_widget_list)
        [ ] [ ] [ ]
@@ -758,7 +758,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
 
     if (!count && buf != begin_widget_list->prev) {
       /*
-       move pointers to positions and unhide scrolled widgets
+       Move pointers to positions and unhide scrolled widgets
        B = buf
        T = tmp
        A - start (active_widget_list)
@@ -793,7 +793,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
       */
       count = count_step;
       while (count) {
-        /* hack - clear area under unexisting list members */
+        /* Hack - clear area under unexisting list members */
         widget_undraw(tmp);
         widget_mark_dirty(tmp);
         FREESURFACE(tmp->gfx);
@@ -804,7 +804,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
         count--;
       }
 
-      /* reset counters */
+      /* Reset counters */
       count = active;
       if (count_step) {
         count_step = step - count_step;
@@ -813,7 +813,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
       }
 
       /*
-        scroll pointers down
+        Scroll pointers down
         B = buf
         T = tmp
         [  ] [  ] [  ]
@@ -836,7 +836,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
           }
         }
 
-        tmp->gfx = NULL;
+        tmp->gfx = nullptr;
 
         if (count == 1) {
           set_wflag(tmp, WF_HIDDEN);
@@ -850,7 +850,7 @@ static struct widget *vertical_scroll_widget_list(struct widget *active_widget_l
           count--;
         }
       }
-      /* setup new ActiveWidget pointer */
+      /* Setup new ActiveWidget pointer */
       begin = buf->prev;
     }
   }
@@ -1067,8 +1067,9 @@ static struct widget *down_scroll_widget_list(struct scroll_bar *vscroll,
   down.end_widget_list = end_widget_list;
   down.vscroll = vscroll;
 
-  gui_event_loop((void *)&down, inside_scroll_down_loop, NULL, NULL, NULL,
-                 NULL, NULL, NULL, NULL, scroll_mouse_button_up, NULL);
+  gui_event_loop((void *)&down, inside_scroll_down_loop,
+                 nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+                 nullptr, scroll_mouse_button_up, nullptr);
 
   return down.begin;
 }
@@ -1089,8 +1090,9 @@ static struct widget *up_scroll_widget_list(struct scroll_bar *vscroll,
   up.end_widget_list = end_widget_list;
   up.vscroll = vscroll;
 
-  gui_event_loop((void *)&up, inside_scroll_up_loop, NULL, NULL, NULL,
-                 NULL, NULL, NULL, NULL, scroll_mouse_button_up, NULL);
+  gui_event_loop((void *)&up, inside_scroll_up_loop,
+                 nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+                 nullptr, scroll_mouse_button_up, nullptr);
 
   return up.begin;
 }
@@ -1117,11 +1119,12 @@ static struct widget *vertic_scroll_widget_list(struct scroll_bar *vscroll,
   MOVE_STEP_X = 0;
   MOVE_STEP_Y = 3;
   /* Filter mouse motion events */
-  SDL_SetEventFilter(FilterMouseMotionEvents, NULL);
-  gui_event_loop((void *)&motion, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  SDL_SetEventFilter(FilterMouseMotionEvents, nullptr);
+  gui_event_loop((void *)&motion, nullptr, nullptr, nullptr, nullptr,
+                 nullptr, nullptr, nullptr, nullptr,
                  scroll_mouse_button_up, scroll_mouse_motion_handler);
   /* Turn off Filter mouse motion events */
-  SDL_SetEventFilter(NULL, NULL);
+  SDL_SetEventFilter(nullptr, nullptr);
   MOVE_STEP_X = DEFAULT_MOVE_STEP;
   MOVE_STEP_Y = DEFAULT_MOVE_STEP;
 
@@ -1145,12 +1148,12 @@ bool add_widget_to_vertical_scroll_widget_list(struct advanced_dialog *dlg,
                                                bool dir,
                                                Sint16 start_x, Sint16 start_y)
 {
-  struct widget *buf = NULL;
-  struct widget *end = NULL, *old_end = NULL;
+  struct widget *buf = nullptr;
+  struct widget *end = nullptr, *old_end = nullptr;
   bool last = FALSE, seen = TRUE;
 
-  fc_assert_ret_val(dlg != NULL, FALSE);
-  fc_assert_ret_val(dlg->scroll != NULL, FALSE);
+  fc_assert_ret_val(dlg != nullptr, FALSE);
+  fc_assert_ret_val(dlg->scroll != nullptr, FALSE);
 
   if (!add_dock) {
     add_dock = dlg->begin_widget_list; /* Last item */
@@ -1250,7 +1253,7 @@ bool add_widget_to_vertical_scroll_widget_list(struct advanced_dialog *dlg,
           new_widget->size.x = add_dock->size.x;
           new_widget->size.y = add_dock->size.y;
           new_widget->gfx = add_dock->gfx;
-          add_dock->gfx = NULL;
+          add_dock->gfx = nullptr;
           set_wflag(add_dock, WF_HIDDEN);
         } else {
           /* Reposition all widgets */
@@ -1259,10 +1262,10 @@ bool add_widget_to_vertical_scroll_widget_list(struct advanced_dialog *dlg,
             buf->size.x = buf->next->size.x;
             buf->size.y = buf->next->size.y;
             buf->gfx = buf->next->gfx;
-            buf->next->gfx = NULL;
+            buf->next->gfx = nullptr;
             buf = buf->next;
           } while (buf != dlg->active_widget_list);
-          buf->gfx = NULL;
+          buf->gfx = nullptr;
           set_wflag(buf, WF_HIDDEN);
           dlg->active_widget_list = dlg->active_widget_list->prev;
         }
@@ -1295,7 +1298,7 @@ bool add_widget_to_vertical_scroll_widget_list(struct advanced_dialog *dlg,
             buf->size.x = buf->prev->size.x;
             buf->size.y = buf->prev->size.y;
             buf->gfx = buf->prev->gfx;
-            buf->prev->gfx = NULL;
+            buf->prev->gfx = nullptr;
             if (buf == end) {
               break;
             }
@@ -1342,7 +1345,7 @@ bool del_widget_from_vertical_scroll_widget_list(struct advanced_dialog *dlg,
 {
   struct widget *buf = pwidget;
 
-  fc_assert_ret_val(dlg != NULL, FALSE);
+  fc_assert_ret_val(dlg != nullptr, FALSE);
 
   /* If begin == end -> size = 1 */
   if (dlg->begin_active_widget_list == dlg->end_active_widget_list) {
@@ -1359,9 +1362,9 @@ bool del_widget_from_vertical_scroll_widget_list(struct advanced_dialog *dlg,
       dlg->end_widget_list = dlg->end_widget_list->prev;
     }
 
-    dlg->begin_active_widget_list = NULL;
-    dlg->active_widget_list = NULL;
-    dlg->end_active_widget_list = NULL;
+    dlg->begin_active_widget_list = nullptr;
+    dlg->active_widget_list = nullptr;
+    dlg->end_active_widget_list = nullptr;
 
     widget_undraw(pwidget);
     widget_mark_dirty(pwidget);
@@ -1413,7 +1416,7 @@ bool del_widget_from_vertical_scroll_widget_list(struct advanced_dialog *dlg,
         if (!widget_found) {
           while (buf != pwidget) {
             buf->gfx = buf->prev->gfx;
-            buf->prev->gfx = NULL;
+            buf->prev->gfx = nullptr;
             buf->size.x = buf->prev->size.x;
             buf->size.y = buf->prev->size.y;
             buf = buf->prev;
@@ -1432,7 +1435,7 @@ bool del_widget_from_vertical_scroll_widget_list(struct advanced_dialog *dlg,
 
 std:  while (buf != pwidget) {
         buf->gfx = buf->next->gfx;
-        buf->next->gfx = NULL;
+        buf->next->gfx = nullptr;
         buf->size.x = buf->next->size.x;
         buf->size.y = buf->next->size.y;
         buf = buf->next;
@@ -1442,7 +1445,7 @@ std:  while (buf != pwidget) {
     if ((dlg->scroll->count - 1) <= (dlg->scroll->active * dlg->scroll->step)) {
       /* Scrollbar not needed anymore */
       hide_scrollbar(dlg->scroll);
-      dlg->active_widget_list = NULL;
+      dlg->active_widget_list = nullptr;
     }
     dlg->scroll->count--;
 
@@ -1465,7 +1468,7 @@ std:  while (buf != pwidget) {
 
     while (buf != pwidget) {
       buf->gfx = buf->next->gfx;
-      buf->next->gfx = NULL;
+      buf->next->gfx = nullptr;
       buf->size.x = buf->next->size.x;
       buf->size.y = buf->next->size.y;
       buf = buf->next;
@@ -1517,7 +1520,7 @@ std:  while (buf != pwidget) {
 **************************************************************************/
 void setup_vertical_scrollbar_default_callbacks(struct scroll_bar *scroll)
 {
-  fc_assert_ret(scroll != NULL);
+  fc_assert_ret(scroll != nullptr);
 
   if (scroll->up_left_button) {
     scroll->up_left_button->action = std_up_advanced_dlg_callback;
@@ -1545,9 +1548,9 @@ Uint32 create_horizontal_scrollbar(struct advanced_dialog *dlg,
                                    bool swap_start_y)
 {
   Uint16 count = 0;
-  struct widget *buf = NULL, *pwindow = NULL;
+  struct widget *buf = nullptr, *pwindow = nullptr;
 
-  fc_assert_ret_val(dlg != NULL, 0);
+  fc_assert_ret_val(dlg != nullptr, 0);
 
   pwindow = dlg->end_widget_list;
 
@@ -1566,8 +1569,9 @@ Uint32 create_horizontal_scrollbar(struct advanced_dialog *dlg,
   }
 
   if (create_buttons) {
-    /* create up button */
-    buf = create_themeicon_button(current_theme->left_icon, pwindow->dst, NULL, 0);
+    /* Create up button */
+    buf = create_themeicon_button(current_theme->left_icon, pwindow->dst,
+                                  nullptr, 0);
 
     buf->id = ID_BUTTON;
     buf->data.ptr = (void *)dlg;
@@ -1587,8 +1591,9 @@ Uint32 create_horizontal_scrollbar(struct advanced_dialog *dlg,
 
     count = buf->size.h;
 
-    /* create down button */
-    buf = create_themeicon_button(current_theme->right_icon, pwindow->dst, NULL, 0);
+    /* Create down button */
+    buf = create_themeicon_button(current_theme->right_icon, pwindow->dst,
+                                  nullptr, 0);
 
     buf->id = ID_BUTTON;
     buf->data.ptr = (void *)dlg;
@@ -1608,7 +1613,7 @@ Uint32 create_horizontal_scrollbar(struct advanced_dialog *dlg,
   }
 
   if (create_scrollbar) {
-    /* create vscrollbar */
+    /* Create vscrollbar */
     buf = create_horizontal(current_theme->horiz, pwindow->dst,
                             width, WF_RESTORE_BACKGROUND);
 
