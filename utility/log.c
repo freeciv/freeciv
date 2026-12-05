@@ -357,7 +357,7 @@ bool log_do_output_for_level_at_location(enum log_level level,
 
   for (i = 0, pfile = log_files; i < log_num_files; i++, pfile++) {
     if (pfile->level >= level
-        && 0 == strcmp(pfile->name, file)
+        && nullptr != fc_strcasestr(file, pfile->name)
         && ((0 == pfile->min && 0 == pfile->max)
             || (pfile->min <= line && pfile->max >= line))) {
       return TRUE;
