@@ -6463,6 +6463,7 @@ static bool sg_load_player_unit(struct loaddata *loading,
     int len = secfile_lookup_int_default(loading->file, 0,
                                          "%s.orders_length", unitstr);
 
+    len = MIN(len, MAX_LEN_ROUTE);
     if (len > 0) {
       const char *orders_unitstr, *dir_unitstr, *act_unitstr;
       int j;
@@ -6472,6 +6473,7 @@ static bool sg_load_player_unit(struct loaddata *loading,
       punit->orders.index
         = secfile_lookup_int_default(loading->file, 0,
                                      "%s.orders_index", unitstr);
+      punit->orders.index = CLIP(0, punit->orders.index, len - 1);
       punit->orders.repeat
         = secfile_lookup_bool_default(loading->file, FALSE,
                                       "%s.orders_repeat", unitstr);
