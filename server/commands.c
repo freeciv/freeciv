@@ -35,23 +35,23 @@
 #define SYN_TRANS_(String) ('*' == String[0] ? String + 1 : _(String))
 
 struct command {
-  const char *name;       /* name - will be matched by unique prefix   */
-  enum cmdlevel level;    /* access level required to use the command  */
-  const char *synopsis;   /* one or few-line summary of usage */
-  const char *short_help; /* one line (about 70 chars) description */
-  const char *extra_help; /* extra help information; will be line-wrapped */
+  const char *name;       /* Name - will be matched by unique prefix   */
+  enum cmdlevel level;    /* Access level required to use the command  */
+  const char *synopsis;   /* One or few-line summary of usage */
+  const char *short_help; /* One line (about 70 chars) description */
+  const char *extra_help; /* Extra help information; will be line-wrapped */
   char *(*extra_help_func)(const char *cmdname);
-                          /* dynamically generated help; if non-NULL,
+                          /* Dynamically generated help; if non-nullptr,
                            * extra_help is ignored. Must be pre-translated. */
   enum cmd_echo echo;     /* Who will be notified when used. */
-  int vote_flags;         /* how to handle votes */
-  int vote_percent;       /* percent required, meaning depends on flags */
+  int vote_flags;         /* How to handle votes */
+  int vote_percent;       /* Percent required, meaning depends on flags */
 };
 
 /* Commands must match the values in enum command_id. */
 static struct command commands[] = {
-  {"start",	ALLOW_BASIC,
-   /* no translatable parameters */
+  {"start",     ALLOW_BASIC,
+   /* No translatable parameters */
    SYN_ORIG_("start"),
    N_("Start the game, or restart after loading a savegame."),
    N_("This command starts the game. When starting a new game, "
@@ -62,12 +62,12 @@ static struct command commands[] = {
       "choose their nation, and then the game will begin. "
       "This command is also required after loading a savegame "
       "for the game to recommence. Once the game is running this command "
-      "is no longer available, since it would have no effect."), NULL,
+      "is no longer available, since it would have no effect."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
 
-  {"help",	ALLOW_INFO,
-   /* TRANS: translate text between <> only */
+  {"help",      ALLOW_INFO,
+   /* TRANS: Translate text between <> only */
    N_("help\n"
       "help commands\n"
       "help options\n"
@@ -80,11 +80,11 @@ static struct command commands[] = {
       "Otherwise the argument is taken as a command name or option name, "
       "and help is given for that command or option. For options, the help "
       "information includes the current and default values for that option. "
-      "The argument may be abbreviated where unambiguous."), NULL,
+      "The argument may be abbreviated where unambiguous."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
 
-  {"list",	ALLOW_INFO,
+  {"list",      ALLOW_INFO,
    /* No translatable parameters */
    SYN_ORIG_("list\n"
              "list ais\n"
@@ -115,28 +115,28 @@ static struct command commands[] = {
       " - the teams of players or\n"
       " - the running votes.\n"
       "The argument may be abbreviated, and defaults to 'players' if "
-      "absent."), NULL,
+      "absent."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
-  {"quit",	ALLOW_HACK,
-   /* no translatable parameters */
+  {"quit",      ALLOW_HACK,
+   /* No translatable parameters */
    SYN_ORIG_("quit"),
-   N_("Quit the game and shutdown the server."), NULL, NULL,
+   N_("Quit the game and shutdown the server."), nullptr, nullptr,
    CMD_ECHO_ALL, VCF_NONE, 0
   },
-  {"cut",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"cut",       ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("cut <connection-name>"),
    N_("Cut a client's connection to server."),
    N_("Cut specified client's connection to the server, removing that client "
       "from the game. If the game has not yet started that client's player "
       "is removed from the game, otherwise there is no effect on the player. "
       "Note that this command now takes connection names, not player names."),
-   NULL,
+   nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"explain",	ALLOW_INFO,
-   /* TRANS: translate text between <> only */
+  {"explain",   ALLOW_INFO,
+   /* TRANS: Translate text between <> only */
    N_("explain\n"
       "explain <option-name>"),
    N_("Explain server options."),
@@ -144,11 +144,11 @@ static struct command commands[] = {
       "and is included for backward compatibility. With no arguments it "
       "gives a list of options (like 'help options'), and with an argument "
       "it gives help for a particular option (like 'help <option-name>')."),
-   NULL,
+   nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
-  {"show",	ALLOW_INFO,
-   /* TRANS: translate text between <> only */
+  {"show",      ALLOW_INFO,
+   /* TRANS: Translate text between <> only */
    N_("show\n"
       "show <option-name>\n"
       "show <option-prefix>\n"
@@ -167,27 +167,27 @@ static struct command commands[] = {
       "options with this level. With \"changed\", it shows only the options "
       "which have been modified, while with \"locked\" all settings locked "
       "by the ruleset will be listed. With \"ruleset\", it will show the "
-      "current ruleset directory name."), NULL,
+      "current ruleset directory name."), nullptr,
     CMD_ECHO_NONE, VCF_NONE, 0
   },
-  {"wall",	ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+  {"wall",      ALLOW_ADMIN,
+   /* TRANS: Translate text between <> only */
    N_("wall <message>"),
    N_("Send message to all connections."),
    N_("For each connected client, pops up a window showing the message "
-      "entered."), NULL,
+      "entered."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"connectmsg", ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("connectmsg <message>"),
    N_("Set message to show to connecting players."),
    N_("Set message to send to clients when they connect.\n"
-      "Empty message means that no message is sent."), NULL,
+      "Empty message means that no message is sent."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"vote",	ALLOW_BASIC,
-   /* TRANS: translate text between [] only; "vote" is as a process */
+  {"vote",      ALLOW_BASIC,
+   /* TRANS: Translate text between [] only; "vote" is as a process */
    N_("vote yes|no|abstain [vote number]"),
    /* TRANS: "vote" as an instance of voting */
    N_("Cast a vote."),
@@ -200,11 +200,11 @@ static struct command commands[] = {
       "The vote will pass immediately if more than half of the voters "
       "who have not abstained vote for it, or fail immediately if at "
       "least half of the voters who have not abstained vote against it."),
-   NULL,
+   nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
-  {"debug",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"debug",     ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("debug diplomacy <player>\n"
       "debug ferries\n"
       "debug tech <player>\n"
@@ -215,24 +215,24 @@ static struct command commands[] = {
       "debug info"),
    N_("Turn on or off AI debugging of given entity."),
    N_("Print AI debug information about given entity and turn continuous "
-      "debugging output for this entity on or off."), NULL,
+      "debugging output for this entity on or off."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"set",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"set",       ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("set <option-name> <value>"),
    N_("Set server option."),
-   /* TRANS: don't translate text in '' */
+   /* TRANS: Don't translate text in '' */
    N_("Set an option on the server. The syntax and legal values depend "
       "on the option; see the help for each option. Some options are "
       "\"bitwise\", in that they consist of a choice from a set of values; "
       "separate these with |, for instance, '/set topology wrapx|iso'. For "
       "these options, use syntax like '/set topology \"\"' to set no "
-      "values."), NULL,
+      "values."), nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"team",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"team",      ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("team <player> <team>"),
    N_("Change a player's team affiliation."),
    N_("A team is a group of players that start out allied, with shared "
@@ -240,20 +240,20 @@ static struct command commands[] = {
       "with averaged individual scores. Each player is always a member "
       "of a team (possibly the only member). This command changes which "
       "team a player is a member of. Use \"\" if names contain whitespace."),
-   NULL,
+   nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
   {"rulesetdir", ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("rulesetdir <directory>"),
    N_("Choose new ruleset directory or modpack."),
-   NULL, NULL,
+   nullptr, nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
   {"metapatches", ALLOW_HACK,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("metapatches <meta-line>"),
-   N_("Set metaserver patches line."), NULL, NULL,
+   N_("Set metaserver patches line."), nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"metaconnection", ALLOW_ADMIN,
@@ -267,23 +267,23 @@ static struct command commands[] = {
       "'metaconnection down' or 'metac d' brings the metaserver connection down. "
       "'metaconnection up' or 'metac u' brings the metaserver connection up. "
       "'metaconnection persistent' or 'metac p' is like 'up', but keeps trying after failures. "),
-   NULL,
+   nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"metaserver",	ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+  {"metaserver", ALLOW_ADMIN,
+   /* TRANS: Translate text between <> only */
    N_("metaserver <address>"),
-   N_("Set address (URL) for metaserver to report to."), NULL, NULL,
+   N_("Set address (URL) for metaserver to report to."), nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"aitoggle",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"aitoggle",  ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("aitoggle <player-name>"),
-   N_("Toggle AI status of player."), NULL, NULL,
+   N_("Toggle AI status of player."), nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
   {"take",    ALLOW_INFO,
-   /* TRANS: translate text between [] and <> only */
+   /* TRANS: Translate text between [] and <> only */
    N_("take [connection-name] <player-name>"),
    N_("Take over a player's place in the game."),
    /* TRANS: Don't translate text between '' */
@@ -293,11 +293,11 @@ static struct command commands[] = {
       "player name and the connection does not already control a player, one "
       "is created and assigned to the connection. The 'allowtake' option "
       "controls which players may be taken and in what circumstances."),
-   NULL,
+   nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"observe",    ALLOW_INFO,
-   /* TRANS: translate text between [] only */
+   /* TRANS: Translate text between [] only */
    N_("observe [connection-name] [player-name]"),
    N_("Observe a player or the whole game."),
    /* TRANS: Don't translate text between '' */
@@ -306,22 +306,22 @@ static struct command commands[] = {
       "only the [player-name] argument is allowed. If the console gives no "
       "player-name or the connection uses no arguments, then the connection "
       "is attached to a global observer. The 'allowtake' option controls "
-      "which players may be observed and in what circumstances."), NULL,
+      "which players may be observed and in what circumstances."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"detach",    ALLOW_INFO,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("detach <connection-name>"),
    N_("Detach from a player."),
    N_("Only the console and connections with cmdlevel 'hack' can force "
-      "other connections to detach from a player."), NULL,
+      "other connections to detach from a player."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"create",	ALLOW_CTRL,
-   /* TRANS: translate text between <> and [] only */
+  {"create",    ALLOW_CTRL,
+   /* TRANS: Translate text between <> and [] only */
    N_("create <player-name> [ai type]"),
    N_("Create an AI player with a given name."),
-   /* TRANS: don't translate text between single quotes */
+   /* TRANS: Don't translate text between single quotes */
    N_("With the 'create' command a new player with the given name is "
       "created.\n"
       "If 'player-name' is empty, a random name will be assigned when the "
@@ -333,76 +333,76 @@ static struct command commands[] = {
       "If the game has already started, the new player will have no units or "
       "cities; also, if no free player slots are available, the slot of a "
       "dead player can be reused (removing all record of that player from the "
-      "running game)."), NULL,
+      "running game)."), nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"away",	ALLOW_BASIC,
-   /* no translatable parameters */
+  {"away",      ALLOW_BASIC,
+   /* No translatable parameters */
    SYN_ORIG_("away"),
    N_("Set yourself in away mode. The AI will watch your back."),
-   NULL, ai_level_help,
+   nullptr, ai_level_help,
    CMD_ECHO_NONE, VCF_NONE, 50
   },
-  {"restricted",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"restricted", ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("restricted\n"
       "restricted <player-name>"),
-   /* TRANS: translate 'Restricted' as AI skill level */
-   N_("Set one or all AI players to 'Restricted'."), NULL, ai_level_help,
+   /* TRANS: Translate 'Restricted' as AI skill level */
+   N_("Set one or all AI players to 'Restricted'."), nullptr, ai_level_help,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"novice",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"novice",    ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("novice\n"
       "novice <player-name>"),
-   /* TRANS: translate 'Novice' as AI skill level */
-   N_("Set one or all AI players to 'Novice'."), NULL, ai_level_help,
+   /* TRANS: Translate 'Novice' as AI skill level */
+   N_("Set one or all AI players to 'Novice'."), nullptr, ai_level_help,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"easy",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"easy",      ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("easy\n"
       "easy <player-name>"),
-   /* TRANS: translate 'Easy' as AI skill level */
-   N_("Set one or all AI players to 'Easy'."), NULL, ai_level_help,
+   /* TRANS: Translate 'Easy' as AI skill level */
+   N_("Set one or all AI players to 'Easy'."), nullptr, ai_level_help,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"normal",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"normal",    ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("normal\n"
       "normal <player-name>"),
-   /* TRANS: translate 'Normal' as AI skill level */
-   N_("Set one or all AI players to 'Normal'."), NULL, ai_level_help,
+   /* TRANS: Translate 'Normal' as AI skill level */
+   N_("Set one or all AI players to 'Normal'."), nullptr, ai_level_help,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"hard",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"hard",      ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("hard\n"
       "hard <player-name>"),
-   /* TRANS: translate 'Hard' as AI skill level */
-   N_("Set one or all AI players to 'Hard'."), NULL, ai_level_help,
+   /* TRANS: Translate 'Hard' as AI skill level */
+   N_("Set one or all AI players to 'Hard'."), nullptr, ai_level_help,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
   {"cheating",  ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("cheating\n"
       "cheating <player-name>"),
-   /* TRANS: translate 'Cheating' as AI skill level */
-   N_("Set one or all AI players to 'Cheating'."), NULL, ai_level_help,
+   /* TRANS: Translate 'Cheating' as AI skill level */
+   N_("Set one or all AI players to 'Cheating'."), nullptr, ai_level_help,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
 #ifdef FREECIV_DEBUG
-  {"experimental",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"experimental", ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("experimental\n"
       "experimental <player-name>"),
-   /* TRANS: translate 'Experimental' as AI skill level */
-   N_("Set one or all AI players to 'Experimental'."), NULL, ai_level_help,
+   /* TRANS: Translate 'Experimental' as AI skill level */
+   N_("Set one or all AI players to 'Experimental'."), nullptr, ai_level_help,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
 #endif /* FREECIV_DEBUG */
-  {"cmdlevel",	ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+  {"cmdlevel",  ALLOW_ADMIN,
+   /* TRANS: Translate text between <> only */
    N_("cmdlevel\n"
       "cmdlevel <level>\n"
       "cmdlevel <level> new\n"
@@ -429,27 +429,27 @@ static struct command commands[] = {
       "Command access levels do not persist if a client disconnects, "
       "because some untrusted person could reconnect with the same name. "
       "Note that this command now takes connection names, not player names."
-      ), NULL,
+      ), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
   {"first", ALLOW_BASIC,
-   /* no translatable parameters */
+   /* No translatable parameters */
    SYN_ORIG_("first"),
    N_("If there is none, become the game organizer with increased permissions."),
-   NULL, NULL,
+   nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
   {"timeoutincrease", ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("timeoutincrease <turn> <turninc> <value> <valuemult>"),
    N_("See \"/help timeoutincrease\"."),
    N_("Every <turn> turns, add <value> to timeout timer, then add <turninc> "
       "to <turn> and multiply <value> by <valuemult>. Use this command in "
-      "concert with the option \"timeout\". Defaults are 0 0 0 1"), NULL,
+      "concert with the option \"timeout\". Defaults are 0 0 0 1"), nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
   {"cancelvote", ALLOW_BASIC,
-   /* TRANS: translate text between <> only; "vote" is as a process */
+   /* TRANS: Translate text between <> only; "vote" is as a process */
    N_("cancelvote\n"
       "cancelvote <vote number>\n"
       "cancelvote all\n"),
@@ -458,11 +458,11 @@ static struct command commands[] = {
    /* TRANS: "vote" as a process */
    N_("With no arguments this command removes your own vote. If you have "
       "an admin access level, you can cancel any vote by vote number, or "
-      "all votes with the \'all\' argument."), NULL,
+      "all votes with the \'all\' argument."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"ignore", ALLOW_INFO,
-   /* TRANS: translate text between <> and [] only */
+   /* TRANS: Translate text between <> and [] only */
    N_("ignore [type=]<pattern>"),
    N_("Block all messages from users matching the pattern."),
    N_("The given pattern will be added to your ignore list; you will not "
@@ -471,11 +471,11 @@ static struct command commands[] = {
       "(if omitted) is to match against the username. The pattern supports "
       "unix glob style wildcards, i.e., * matches zero or more character, ? "
       "exactly one character, [abc] exactly one of 'a' 'b' or 'c', etc. "
-      "To access your current ignore list, issue \"/list ignore\"."), NULL,
+      "To access your current ignore list, issue \"/list ignore\"."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
   {"unignore", ALLOW_INFO,
-   /* TRANS: translate text between <> */
+   /* TRANS: Translate text between <> only */
    N_("unignore <range>"),
    N_("Remove ignore list entries."),
    N_("The ignore list entries in the given range will be removed; "
@@ -484,11 +484,11 @@ static struct command commands[] = {
       "separated by a dash '-'. If the first number is omitted, it is "
       "assumed to be 1; if the last is omitted, it is assumed to be "
       "the last valid ignore list index. To access your current ignore "
-      "list, issue \"/list ignore\"."), NULL,
+      "list, issue \"/list ignore\"."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
   {"playercolor", ALLOW_ADMIN,
-   /* TRANS: translate text between <> */
+   /* TRANS: Translate text between <> only */
    N_("playercolor <player-name> <color>\n"
       "playercolor <player-name> reset"),
    N_("Define the color of a player."),
@@ -506,45 +506,45 @@ static struct command commands[] = {
       "unset again by specifying 'reset'.\n"
       "Once the game has started and colors have been assigned, this command "
       "changes the player color in any mode; 'reset' cannot be used.\n"
-      "To list the player colors, use 'list colors'."), NULL,
+      "To list the player colors, use 'list colors'."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
   {"playernation", ALLOW_ADMIN,
-   /* TRANS: translate text between <> and [] only */
+   /* TRANS: Translate text between <> and [] only */
    N_("playernation <player-name> [nation] [is-male] [leader] [style]"),
    N_("Define the nation of a player."),
    N_("This command sets the nation, leader name, style, and gender of a "
       "specific player.\nThe gender parameter should be 1 if male, "
       "otherwise 0. Omitting any of the player settings will reset the "
       "player to defaults.\n"
-      "This command may not be used once the game has started."), NULL,
+      "This command may not be used once the game has started."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
-  {"endgame",	ALLOW_ADMIN,
-   /* no translatable parameters */
+  {"endgame",   ALLOW_ADMIN,
+   /* No translatable parameters */
    SYN_ORIG_("endgame"),
-   N_("End the game immediately in a draw."), NULL, NULL,
+   N_("End the game immediately in a draw."), nullptr, nullptr,
    CMD_ECHO_ALL, VCF_NONE, 0
   },
-  {"surrender",	ALLOW_BASIC,
-   /* no translatable parameters */
+  {"surrender", ALLOW_BASIC,
+   /* No translatable parameters */
    SYN_ORIG_("surrender"),
    N_("Concede the game."),
    N_("This tells everyone else that you concede the game, and if all "
       "but one player (or one team) have conceded the game in this way "
-      "then the game ends."), NULL,
+      "then the game ends."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
-  {"remove",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"remove",    ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("remove <player-name>"),
    N_("Fully remove player from game."),
    N_("This *completely* removes a player from the game, including "
-      "all cities and units etc. Use with care!"), NULL,
+      "all cities and units etc. Use with care!"), nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"save",	ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+  {"save",      ALLOW_ADMIN,
+   /* TRANS: Translate text between <> only */
    N_("save\n"
       "save <file-name>"),
    N_("Save game to file."),
@@ -553,11 +553,11 @@ static struct command commands[] = {
       "To reload a savegame created by 'save', start the server with "
       "the command-line argument:\n"
       "    '--file <filename>' or '-f <filename>'\n"
-      "and use the 'start' command once players have reconnected."), NULL,
+      "and use the 'start' command once players have reconnected."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"scensave",	ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+  {"scensave",  ALLOW_ADMIN,
+   /* TRANS: Translate text between <> only */
    N_("scensave\n"
       "scensave <file-name>"),
    N_("Save game to file as scenario."),
@@ -566,32 +566,32 @@ static struct command commands[] = {
       "To reload a savegame created by 'scensave', start the server with "
       "the command-line argument:\n"
       "    '--file <filename>' or '-f <filename>'\n"
-      "and use the 'start' command once players have reconnected."), NULL,
+      "and use the 'start' command once players have reconnected."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"load",      ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("load\n"
       "load <file-name>"),
    N_("Load game from file."),
    N_("Load a game from <file-name>. Any current data including players, "
-      "rulesets and server options are lost."), NULL,
+      "rulesets and server options are lost."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
-  {"read",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"read",      ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("read <file-name>"),
-   N_("Process server commands from file."), NULL, NULL,
+   N_("Process server commands from file."), nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
-  {"write",	ALLOW_HACK,
-   /* TRANS: translate text between <> only */
+  {"write",     ALLOW_HACK,
+   /* TRANS: Translate text between <> only */
    N_("write <file-name>"),
-   N_("Write current settings as server commands to file."), NULL, NULL,
+   N_("Write current settings as server commands to file."), nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"reset",	ALLOW_CTRL,
-   /* no translatable parameters */
+  {"reset",     ALLOW_CTRL,
+   /* No translatable parameters */
    SYN_ORIG_("reset [game|ruleset|script|default]"),
    N_("Reset all server settings."),
    N_("Reset all settings if it is possible. The following levels are "
@@ -599,20 +599,20 @@ static struct command commands[] = {
       "  game     - using the values defined at the game start\n"
       "  ruleset  - using the values defined in the ruleset\n"
       "  script   - using default values and rereading the start script\n"
-      "  default  - using default values\n"), NULL,
+      "  default  - using default values\n"), nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
-  {"default",	ALLOW_CTRL,
-   /* TRANS: translate text between <> only */
+  {"default",   ALLOW_CTRL,
+   /* TRANS: Translate text between <> only */
    N_("default <option name>"),
    N_("Set option to its default value"),
    N_("Reset the option to its default value. If the default ever changes "
       "in a future version, the option's value will follow that change."),
-      NULL,
+      nullptr,
    CMD_ECHO_ALL, VCF_NONE, 50
   },
   {"lua", ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("lua cmd <script line>\n"
       "lua unsafe-cmd <script line>\n"
       "lua file <script file>\n"
@@ -625,20 +625,20 @@ static struct command commands[] = {
       "separate from the ruleset. This instance doesn't restrict access "
       "to Lua functions that can be used to hack the computer running "
       "the Freeciv server. Access to it is therefore limited to the console "
-      "and connections with cmdlevel 'hack'"), NULL,
+      "and connections with cmdlevel 'hack'"), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"kick", ALLOW_CTRL,
-   /* TRANS: translate text between <> */
+   /* TRANS: Translate text between <> only */
     N_("kick <user>"),
     N_("Cut a connection and disallow reconnect."),
     N_("The connection given by the 'user' argument will be cut from the "
        "server and not allowed to reconnect. The time the user wouldn't be "
-       "able to reconnect is controlled by the 'kicktime' setting."), NULL,
+       "able to reconnect is controlled by the 'kicktime' setting."), nullptr,
    CMD_ECHO_ADMINS, VCF_NOPASSALONE, 50
   },
   {"delegate", ALLOW_BASIC,
-   /* TRANS: translate only text between [] and <> */
+   /* TRANS: Translate only text between [] and <> only */
    N_("delegate to <username> [player-name]\n"
       "delegate cancel [player-name]\n"
       "delegate take <player-name>\n"
@@ -660,62 +660,62 @@ static struct command commands[] = {
       "delegated to, if anyone.\n"
       "The [player-name] argument can only be used by connections with "
       "cmdlevel 'admin' or above to force the corresponding change of the "
-      "delegation status."), NULL,
+      "delegation status."), nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   },
   {"aicmd", ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("aicmd <player> <command>"),
    N_("Execute AI command"),
    N_("Execute a command in the context of the AI for the given player"),
-   NULL,
+   nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"fcdb", ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("fcdb reload\n"
       "fcdb lua <script>"),
    N_("Manage the authentication database."),
    N_("The argument 'reload' causes the database script file to be re-read "
       "after a change, while the argument 'lua' evaluates a line of Lua "
-      "script in the context of the Lua instance for the database."), NULL,
+      "script in the context of the Lua instance for the database."), nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
   {"mapimg",   ALLOW_ADMIN,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("mapimg define <mapdef>\n"
       "mapimg show <id>|all\n"
       "mapimg create <id>|all\n"
       "mapimg delete <id>|all\n"
       "mapimg colortest"),
    N_("Create image files of the world/player map."),
-   NULL, mapimg_help,
+   nullptr, mapimg_help,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
   {"lock",   ALLOW_HACK,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("lock <setting>"),
    N_("Lock setting so that non-admins can't change it."),
-   NULL, NULL,
+   nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
   {"unlock",   ALLOW_HACK,
-   /* TRANS: translate text between <> only */
+   /* TRANS: Translate text between <> only */
    N_("unlock <setting>"),
    N_("Unlock setting so that non-admins can change it."),
-   NULL, NULL,
+   nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 50
   },
-  {"rfcstyle",	ALLOW_HACK,
-   /* no translatable parameters */
+  {"rfcstyle",  ALLOW_HACK,
+   /* No translatable parameters */
    SYN_ORIG_("rfcstyle"),
-   N_("Switch server output between 'RFC-style' and normal style."), NULL, NULL,
+   N_("Switch server output between 'RFC-style' and normal style."), nullptr, nullptr,
    CMD_ECHO_ADMINS, VCF_NONE, 0
   },
-  {"serverid",	ALLOW_INFO,
-   /* no translatable parameters */
+  {"serverid",  ALLOW_INFO,
+   /* No translatable parameters */
    SYN_ORIG_("serverid"),
-   N_("Simply returns the id of the server."), NULL, NULL,
+   N_("Simply returns the id of the server."), nullptr, nullptr,
    CMD_ECHO_NONE, VCF_NONE, 0
   }
 };
@@ -725,7 +725,8 @@ static struct command commands[] = {
 **************************************************************************/
 const struct command *command_by_number(int i)
 {
-  fc_assert_ret_val(i >= 0 && i < CMD_NUM, NULL);
+  fc_assert_ret_val(i >= 0 && i < CMD_NUM, nullptr);
+
   return &commands[i];
 }
 
@@ -768,12 +769,14 @@ const char *command_short_help(const struct command *pcommand)
 char *command_extra_help(const struct command *pcommand)
 {
   if (pcommand->extra_help_func) {
-    fc_assert(pcommand->extra_help == NULL);
+
+    fc_assert(pcommand->extra_help == nullptr);
+
     return pcommand->extra_help_func(pcommand->name);
   } else if (pcommand->extra_help) {
     return fc_strdup(_(pcommand->extra_help));
   } else {
-    return NULL;
+    return nullptr;
   }
 }
 
