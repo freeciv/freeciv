@@ -102,6 +102,7 @@ static void diplomacy_dialog_tech_callback(GSimpleAction *action,
 static void diplomacy_dialog_city_callback(GSimpleAction *action,
                                            GVariant *parameter,
                                            gpointer data);
+static void city_deal_free(gpointer data, GClosure *closure);
 static void diplomacy_dialog_vision_callback(GSimpleAction *action,
                                              GVariant *parameter,
                                              gpointer data);
@@ -446,9 +447,9 @@ static GMenu *create_clause_menu(GActionGroup *group,
           deal->id = city_list_ptrs[j]->id;
 
           g_action_map_add_action(G_ACTION_MAP(group), G_ACTION(act));
-          g_signal_connect(act, "activate",
-                           G_CALLBACK(diplomacy_dialog_city_callback),
-                           (gpointer)deal);
+          g_signal_connect_data(act, "activate",
+                                G_CALLBACK(diplomacy_dialog_city_callback),
+                                deal, city_deal_free, 0);
 
           fc_snprintf(act_name, sizeof(act_name), "win.city%s%d",
                       act_plr_part, j);
@@ -1141,8 +1142,14 @@ static void diplomacy_dialog_city_callback(GSimpleAction *action,
 
   dsend_packet_diplomacy_create_clause_req(&client.conn, other, deal_data->giver,
                                            CLAUSE_CITY, deal_data->id);
+}
 
-  free(deal_data);
+/************************************************************************//**
+  Free the city deal of a clause menu action, when the action goes.
+****************************************************************************/
+static void city_deal_free(gpointer data, GClosure *closure)
+{
+  free(data);
 }
 
 /************************************************************************//**
