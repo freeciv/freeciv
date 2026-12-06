@@ -3173,10 +3173,10 @@ static void draw_map_canvas(struct city_dialog *pdialog)
 **************************************************************************/
 static void buy_callback_response(GtkWidget *w, gint response, gpointer data)
 {
-  struct city_dialog *pdialog = data;
+  struct city *pcity = game_city_by_number(GPOINTER_TO_INT(data));
 
-  if (response == GTK_RESPONSE_YES) {
-    city_buy_production(pdialog->pcity);
+  if (response == GTK_RESPONSE_YES && pcity != NULL) {
+    city_buy_production(pcity);
   }
   gtk_widget_destroy(w);
 }
@@ -3213,7 +3213,7 @@ static void buy_callback(GtkWidget *w, gpointer data)
     gtk_window_set_title(GTK_WINDOW(shell), _("Buy It!"));
     gtk_dialog_set_default_response(GTK_DIALOG(shell), GTK_RESPONSE_NO);
     g_signal_connect(shell, "response", G_CALLBACK(buy_callback_response),
-	pdialog);
+                     GINT_TO_POINTER(pdialog->pcity->id));
     gtk_window_present(GTK_WINDOW(shell));
   } else {
     shell = gtk_message_dialog_new(NULL,
