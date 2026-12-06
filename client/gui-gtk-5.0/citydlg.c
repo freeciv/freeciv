@@ -3605,9 +3605,11 @@ static void buy_callback_response(GObject *dialog, GAsyncResult *result,
                                               result, NULL);
 
   if (button == 0) {
-    struct city_dialog *pdialog = data;
+    struct city *pcity = game_city_by_number(GPOINTER_TO_INT(data));
 
-    city_buy_production(pdialog->pcity);
+    if (pcity != nullptr) {
+      city_buy_production(pcity);
+    }
   }
 }
 
@@ -3644,7 +3646,8 @@ static void buy_callback(GtkWidget *w, gpointer data)
     gtk_dialog_set_default_response(GTK_DIALOG(shell), GTK_RESPONSE_NO);
 
     gtk_alert_dialog_choose(shell, GTK_WINDOW(toplevel), NULL,
-                            buy_callback_response, pdialog);
+                            buy_callback_response,
+                            GINT_TO_POINTER(pdialog->pcity->id));
   } else {
     const char *buttons[] = { _("Close"), NULL };
 
