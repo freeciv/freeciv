@@ -153,10 +153,6 @@ static void make_rivers(void);
 
 static void river_types_init(void);
 
-/* Note: Only use after calling generator_init_topology() */
-#define HAS_POLES \
-  (MIN(COLD_LEVEL, 2 * ICE_BASE_LEVEL) > MIN_REAL_COLATITUDE(wld.map))
-
 /* These are the old parameters of terrains types in %
    TODO: they depend on the hardcoded terrains */
 static int forest_pct = 0;

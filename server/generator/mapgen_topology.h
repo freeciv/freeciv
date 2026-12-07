@@ -62,6 +62,11 @@ int get_sqsize(void);
 extern int ice_base_colatitude;
 #define ICE_BASE_LEVEL ice_base_colatitude
 
+/* Whether the map reaches the frozen zone.
+ * Note: Only use after calling generator_init_topology() */
+#define HAS_POLES \
+  (MIN(COLD_LEVEL, 2 * ICE_BASE_LEVEL) > MIN_REAL_COLATITUDE(wld.map))
+
 int map_colatitude(const struct tile *ptile);
 bool near_singularity(const struct tile *ptile);
 void generator_init_topology(bool autosize);
