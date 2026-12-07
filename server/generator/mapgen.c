@@ -29,6 +29,7 @@
 #include "nation.h"
 #include "rand.h"
 #include "shared.h"
+#include "timing.h"
 
 /* common */
 #include "game.h"
@@ -1197,10 +1198,59 @@ static void remove_tiny_islands(void)
 }
 
 /**********************************************************************//**
+  Log the river systems of the map: the number of river tiles, of systems
+  (river tiles joined cardinally), the longest system, and how many
+  systems touch water cardinally, as a river should at its mouth.
+**************************************************************************/
+static void print_mapgen_rivers(void)
+{
+  int *stack = fc_malloc(MAP_INDEX_SIZE * sizeof(*stack));
+  struct dbv seen;
+  int tiles = 0, systems = 0, to_water = 0, longest = 0;
+
+  dbv_init(&seen, MAP_INDEX_SIZE);
+  whole_map_iterate(&(wld.map), ptile) {
+    int top = 0, size = 0;
+    bool wet = FALSE;
+
+    if (!tile_has_river(ptile) || dbv_isset(&seen, tile_index(ptile))) {
+      continue;
+    }
+    dbv_set(&seen, tile_index(ptile));
+    stack[top++] = tile_index(ptile);
+    while (top > 0) {
+      struct tile *rtile = index_to_tile(&(wld.map), stack[--top]);
+
+      size++;
+      cardinal_adjc_iterate(&(wld.map), rtile, adj) {
+        if (is_ocean_tile(adj)) {
+          wet = TRUE;
+        } else if (tile_has_river(adj)
+                   && !dbv_isset(&seen, tile_index(adj))) {
+          dbv_set(&seen, tile_index(adj));
+          stack[top++] = tile_index(adj);
+        }
+      } cardinal_adjc_iterate_end;
+    }
+    tiles += size;
+    systems++;
+    longest = MAX(longest, size);
+    if (wet) {
+      to_water++;
+    }
+  } whole_map_iterate_end;
+  dbv_free(&seen);
+  free(stack);
+
+  log_verbose("  %-20s : %6d tiles, %d systems (%d reach water), "
+              "longest %d", "rivers", tiles, systems, to_water, longest);
+}
+
+/**********************************************************************//**
   Debugging function to print information about the map that's been
   generated.
 **************************************************************************/
-static void print_mapgen_map(void)
+static void print_mapgen_map(double seconds)
 {
   int terrain_counts[terrain_count()];
   int total = 0, ocean = 0;
@@ -1246,6 +1296,13 @@ static void print_mapgen_map(void)
                   / (total - ocean));
     }
   } terrain_type_iterate_end;
+
+  log_verbose("  %-20s : %6d %5.1f%% (landmass setting: %d%%)", "land",
+              total - ocean, (float) (total - ocean) * 100 / total,
+              wld.map.server.landpercent);
+  print_mapgen_rivers();
+  log_verbose("  %-20s : %6d", "start positions", map_startpos_count());
+  log_verbose("  %-20s : %6.3f s", "generation time", seconds);
 }
 
 /**********************************************************************//**
@@ -1266,6 +1323,10 @@ bool map_fractal_generate(bool autosize, struct unit_type *initial_unit)
   /* Save the current random state: */
   RANDOM_STATE rstate;
   RANDOM_TYPE seed_rand;
+  struct timer *gen_timer = timer_new(TIMER_USER, TIMER_ACTIVE,
+                                      "map generation");
+
+  timer_start(gen_timer);
 
   /* Call fc_rand() even when result is not needed to make sure
    * random state proceeds equally for random seeds and explicitly
@@ -1474,6 +1535,7 @@ bool map_fractal_generate(bool autosize, struct unit_type *initial_unit)
         default:
           log_error(_("The server couldn't allocate starting positions."));
           destroy_tmap();
+          timer_destroy(gen_timer);
           return FALSE;
       }
     }
@@ -1482,7 +1544,9 @@ bool map_fractal_generate(bool autosize, struct unit_type *initial_unit)
   /* Destroy temperature map */
   destroy_tmap();
 
-  print_mapgen_map();
+  timer_stop(gen_timer);
+  print_mapgen_map(timer_read_seconds(gen_timer));
+  timer_destroy(gen_timer);
 
   return TRUE;
 }
