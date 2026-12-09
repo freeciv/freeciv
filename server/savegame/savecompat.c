@@ -660,6 +660,23 @@ static char *revolentype_str(enum revolen_type type)
 }
 
 /************************************************************************//**
+  Convert old barbarian type value to barbarian_type
+****************************************************************************/
+static enum barbarian_type barb_type_convert(int old_type)
+{
+  switch (old_type) {
+  case 0:
+    return NOT_A_BARBARIAN;
+  case 1:
+    return LAND_BARBARIAN;
+  case 2:
+    return SEA_BARBARIAN;
+  }
+
+  return barbarian_type_invalid();
+}
+
+/************************************************************************//**
   Translate savegame secfile data from 2.5.x to 2.6.0 format.
 ****************************************************************************/
 static void compat_load_020600(struct loaddata *loading,
@@ -2759,19 +2776,3 @@ static void compat_post_load_dev(struct loaddata *loading)
 }
 #endif /* FREECIV_DEV_SAVE_COMPAT */
 
-/************************************************************************//**
-  Convert old barbarian type value to barbarian_type
-****************************************************************************/
-enum barbarian_type barb_type_convert(int old_type)
-{
-  switch (old_type) {
-  case 0:
-    return NOT_A_BARBARIAN;
-  case 1:
-    return LAND_BARBARIAN;
-  case 2:
-    return SEA_BARBARIAN;
-  }
-
-  return barbarian_type_invalid();
-}
