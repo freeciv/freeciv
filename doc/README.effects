@@ -384,7 +384,7 @@ Enemy_Citizen_Unhappy_Pct
     of enemy nationality in the city.
 
 Fanatics
-    Units with "Fanatics" flag incur no upkeep.
+    Units with "Fanatic" flag incur no upkeep.
 
 Force_Content
     Make amount' unhappy citizens content. Applied after martial law and unit
