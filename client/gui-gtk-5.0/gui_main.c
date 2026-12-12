@@ -1954,7 +1954,7 @@ int ui_main(int argc, char **argv)
     menus_set_initial_toggle_values();
 
     gui_up = TRUE;
-    fc_app = gtk_application_new(NULL, 0);
+    fc_app = gtk_application_new("org.freeciv.gtk5", G_APPLICATION_NON_UNIQUE);
     g_signal_connect(fc_app, "activate", G_CALLBACK(activate_gui), NULL);
     g_application_run(G_APPLICATION(fc_app), 0, NULL);
     gui_up = FALSE;
@@ -2091,7 +2091,7 @@ static void activate_gui(GtkApplication *app, gpointer data)
 #ifndef FREECIV_MSWINDOWS
   {
     /* Only call this after tileset_load_tiles is called. */
-    gtk_window_set_icon_name(GTK_WINDOW(toplevel), "freeciv");
+    gtk_window_set_icon_name(GTK_WINDOW(toplevel), "freeciv-client");
   }
 #endif /* FREECIV_MSWINDOWS */
 
