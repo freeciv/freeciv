@@ -91,7 +91,7 @@ void real_tech_log(struct ai_type *ait, const char *file, const char *function,
 
   cat_snprintf(buffer, sizeof(buffer), "%s", buffer2);
   if (send_notify) {
-    notify_conn(NULL, NULL, E_AI_DEBUG, ftc_log, "%s", buffer);
+    notify_conn(nullptr, nullptr, E_AI_DEBUG, ftc_log, "%s", buffer);
   }
   do_log(file, function, line, FALSE, level, "%s", buffer);
 }
@@ -130,7 +130,7 @@ void real_diplo_log(struct ai_type *ait, const char *file,
 
   cat_snprintf(buffer, sizeof(buffer), "%s", buffer2);
   if (send_notify) {
-    notify_conn(NULL, NULL, E_AI_DEBUG, ftc_log, "%s", buffer);
+    notify_conn(nullptr, nullptr, E_AI_DEBUG, ftc_log, "%s", buffer);
   }
   do_log(file, function, line, FALSE, level, "%s", buffer);
 }
@@ -187,7 +187,7 @@ void real_bodyguard_log(struct ai_type *ait, const char *file,
 
   cat_snprintf(buffer, sizeof(buffer), "%s", buffer2);
   if (send_notify) {
-    notify_conn(NULL, NULL, E_AI_DEBUG, ftc_log, "%s", buffer);
+    notify_conn(nullptr, nullptr, E_AI_DEBUG, ftc_log, "%s", buffer);
   }
   do_log(file, function, line, FALSE, level, "%s", buffer);
 }

@@ -221,7 +221,7 @@ adv_want dai_effect_value(struct player *pplayer,
   case EFT_MAKE_HAPPY:
     v += (get_entertainers(pcity) + pcity->feel[CITIZEN_UNHAPPY][FEELING_FINAL]) * 5 * amount;
     if (city_list_size(pplayer->cities)
-	> get_player_bonus(pplayer, EFT_EMPIRE_SIZE_BASE)) {
+        > get_player_bonus(pplayer, EFT_EMPIRE_SIZE_BASE)) {
       v += c * amount; /* Offset large empire size */
     }
     v += c * amount;
@@ -241,7 +241,7 @@ adv_want dai_effect_value(struct player *pplayer,
   case EFT_MAKE_CONTENT_MIL_PER:
     if (get_city_bonus(pcity, EFT_NO_UNHAPPY) <= 0) {
       v += MIN(pcity->feel[CITIZEN_UNHAPPY][FEELING_FINAL] + get_entertainers(pcity),
-	       amount) * 25;
+               amount) * 25;
       v += MIN(amount, 5) * c;
     }
     break;
@@ -404,10 +404,10 @@ adv_want dai_effect_value(struct player *pplayer,
       }
 
       if (amount > 0 && !city_can_grow_to(pcity, city_size_get(pcity) + 1)) {
-	v += extra_food * adv->food_priority * amount;
-	if (city_size_get(pcity) == aqueduct_size) {
-	  v += 30 * extra_food;
-	}
+        v += extra_food * adv->food_priority * amount;
+        if (city_size_get(pcity) == aqueduct_size) {
+          v += 30 * extra_food;
+        }
       }
       v += c * amount * 4 / aqueduct_size;
     }
@@ -563,11 +563,11 @@ adv_want dai_effect_value(struct player *pplayer,
   case EFT_GAIN_AI_LOVE:
     players_iterate(aplayer) {
       if (is_ai(aplayer)) {
-	if (has_handicap(pplayer, H_DEFENSIVE)) {
-	  v += amount / 10;
-	} else {
-	  v += amount / 20;
-	}
+        if (has_handicap(pplayer, H_DEFENSIVE)) {
+          v += amount / 10;
+        } else {
+          v += amount / 20;
+        }
       }
     } players_iterate_end;
     break;
@@ -711,20 +711,20 @@ adv_want dai_effect_value(struct player *pplayer,
       const struct unit_type *van = best_role_unit(pcity, trr);
       int bonus;
 
-      if (NULL == van){
+      if (van == nullptr) {
         if (0 < num_role_units(trr)) {
           van = get_role_unit(trr, 0);
         }
       }
-      /* NOTE: if you have "DiplRel" in reqs, becomes 0 */
+      /* NOTE: If you have "DiplRel" in reqs, becomes 0 */
       bonus =
-        get_target_bonus_effects(NULL,
+        get_target_bonus_effects(nullptr,
                                  &(const struct req_context) {
                                    .player = city_owner(pcity),
                                    .city = pcity,
                                    .tile = city_tile(pcity),
                                    .unittype = van
-                                 }, NULL, EFT_TRADE_REVENUE_BONUS);
+                                 }, nullptr, EFT_TRADE_REVENUE_BONUS);
 
       trait = ai_trait_get_value(TRAIT_TRADER, pplayer);
       v += amount
@@ -819,7 +819,7 @@ static bool have_better_government(const struct player *pplayer,
   function to determine if a currently *inactive* requirement could
   be met in the future.
 
-  City may be NULL, so request pplayer separately.
+  City may be nullptr, so request pplayer separately.
 **************************************************************************/
 bool dai_can_requirement_be_met_in_city(const struct requirement *preq,
                                         const struct player *pplayer,
@@ -843,7 +843,7 @@ bool dai_can_requirement_be_met_in_city(const struct requirement *preq,
         && improvement_obsolete(pplayer, pimprove, pcity)) {
       /* Would need to unobsolete a building, which is too hard. */
       return FALSE;
-    } else if (!preq->present && pcity != NULL
+    } else if (!preq->present && pcity != nullptr
                && I_NEVER < pcity->built[improvement_index(pimprove)].turn
                && (preq->source.kind != VUT_IMPROVEMENT
                    || !can_improvement_go_obsolete(pimprove))) {
@@ -883,9 +883,9 @@ bool dai_can_requirement_be_met_in_city(const struct requirement *preq,
     return FALSE;
 
   case VUT_CITYSTATUS:
-    if (pcity != NULL) {
+    if (pcity != nullptr) {
       if (preq->source.value.citystatus == CITYS_OWNED_BY_ORIGINAL
-          && pcity->original != NULL) {
+          && pcity->original != nullptr) {
         if (preq->present) {
           return city_owner(pcity) == pcity->original;
         } else {

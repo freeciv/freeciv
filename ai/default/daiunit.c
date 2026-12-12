@@ -1095,7 +1095,7 @@ static bool invasion_funct(struct ai_type *ait, struct unit *punit,
   CHECK_UNIT(punit);
 
   if (dest) {
-    fc_assert_ret_val(punit->goto_tile != NULL, FALSE);
+    fc_assert_ret_val(punit->goto_tile != nullptr, FALSE);
 
     ptile = punit->goto_tile;
   } else {
