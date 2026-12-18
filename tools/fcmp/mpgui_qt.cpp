@@ -121,6 +121,7 @@ int main(int argc, char **argv)
     load_install_info_lists(&fcmp);
 
     qapp = new QApplication(ui_options, argv);
+    QGuiApplication::setDesktopFileName("org.freeciv.qt.mp");
     central = new QWidget;
     main_window = new mpgui_main(qapp, central);
 
