@@ -580,19 +580,12 @@ static void activate_gui(GtkApplication *app, gpointer data)
   gtk_window_set_title(GTK_WINDOW(toplevel),
                        _("Freeciv modpack installer (gtk4)"));
 
-#if 0
     /* Keep the icon of the executable on Windows */
 #ifndef FREECIV_MSWINDOWS
   {
-    /* Unlike main client, this only works if installed. Ignore any
-     * errors loading the icon. */
-    GError *err;
-
-    (void) gtk_window_set_icon_from_file(GTK_WINDOW(toplevel), MPICON_PATH,
-                                         &err);
+    gtk_window_set_icon_name(GTK_WINDOW(toplevel), "freeciv-modpack");
   }
 #endif /* FREECIV_MSWINDOWS */
-#endif /* 0 */
 
   g_signal_connect(toplevel, "close_request",
                    G_CALLBACK(quit_dialog_callback), nullptr);
@@ -637,7 +630,7 @@ int main(int argc, char *argv[])
     load_install_info_lists(&fcmp);
 
     if (gtk_init_check()) {
-      fcmp_app = gtk_application_new(nullptr, 0);
+      fcmp_app = gtk_application_new("org.freeciv.gtk4.mp", G_APPLICATION_NON_UNIQUE);
       g_signal_connect(fcmp_app, "activate", G_CALLBACK(activate_gui), nullptr);
       g_application_run(G_APPLICATION(fcmp_app), 0, nullptr);
 
