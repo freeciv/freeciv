@@ -15,6 +15,8 @@
 #include <fc_config.h>
 #endif
 
+#include <utility>
+
 // Qt
 #include <QApplication>
 #include <QHeaderView>
@@ -550,14 +552,8 @@ void city_widget::display_list_menu(const QPoint &)
     enum menu_labels m_state;
     cid id;
     struct universal target;
-    char buf[200];
-    const char *imprname;
-    const struct impr_type *building_outer;
-    Impr_type_id impr_id;
     struct city *pcity_mid;
-    int city_id;
     bool need_clear = true;
-    bool sell_ask = true;
 
     if (!act) {
       return;
@@ -568,6 +564,49 @@ void city_widget::display_list_menu(const QPoint &)
     qvar = act->data();
     id = qvar.toInt();
     target = cid_decode(id);
+
+    if (m_state == SELL) {
+      QList<int> city_ids;
+      Impr_type_id impr_id = improvement_number(target.value.building);
+      char buf[200];
+
+      for (const auto *pcity : std::as_const(selected_cities)) {
+        if (pcity && !pcity->did_sell
+            && can_city_sell_universal(pcity, &target)) {
+          city_ids.append(pcity->id);
+        }
+      }
+      if (city_ids.isEmpty()) {
+        return;
+      }
+
+      auto *ask = new hud_message_box(gui()->central_wdg);
+
+      fc_snprintf(buf, sizeof(buf),
+                  _("Are you sure you want to sell those %s?"),
+                  improvement_name_translation(target.value.building));
+      ask->setStandardButtons(QMessageBox::Cancel | QMessageBox::Ok);
+      ask->setDefaultButton(QMessageBox::Cancel);
+      ask->set_text_title(buf, _("Sell?"));
+      ask->setAttribute(Qt::WA_DeleteOnClose);
+      connect(ask, &hud_message_box::accepted, this, [city_ids, impr_id]() {
+        const auto *building = improvement_by_number(impr_id);
+
+        if (!can_client_issue_orders() || !building) {
+          return;
+        }
+        for (int city_id : city_ids) {
+          auto *pcity = player_city_by_number(client_player(), city_id);
+
+          if (pcity && test_player_sell_building_now(client_player(), pcity,
+                                                     building) == TR_SUCCESS) {
+            city_sell_improvement(pcity, impr_id);
+          }
+        }
+      });
+      ask->show();
+      return;
+    }
 
     city_list_iterate(client_player()->cities, iter_city) {
       if (iter_city != nullptr) {
@@ -659,36 +698,6 @@ void city_widget::display_list_menu(const QPoint &)
           break;
         case CHANGE_PROD_LAST:
           city_queue_insert(pcity_mid, -1, &target);
-          break;
-        case SELL:
-          building_outer = target.value.building;
-          if (sell_ask) {
-            hud_message_box *ask = new hud_message_box(gui()->central_wdg);
-
-            imprname = improvement_name_translation(building_outer);
-            fc_snprintf(buf, sizeof(buf),
-                        _("Are you sure you want to sell those %s?"),
-                        imprname);
-            sell_ask = false;
-            ask->setStandardButtons(QMessageBox::Cancel | QMessageBox::Ok);
-            ask->setDefaultButton(QMessageBox::Cancel);
-            ask->set_text_title(buf, _("Sell?"));
-            ask->setAttribute(Qt::WA_DeleteOnClose);
-            city_id = pcity_mid->id;
-            impr_id = improvement_number(building_outer);
-            connect(ask, &hud_message_box::accepted, this, [=]() {
-              struct city *pcity = game_city_by_number(city_id);
-              struct impr_type *building = improvement_by_number(impr_id);
-
-              if (!pcity || !building) {
-                return;
-              }
-              if (!pcity->did_sell && city_has_building(pcity, building)) {
-                city_sell_improvement(pcity, impr_id);
-              }
-            });
-            ask->show();
-          }
           break;
         case CMA:
           if (pcity_mid != nullptr) {
