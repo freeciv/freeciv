@@ -487,7 +487,6 @@ void units_reports::update_units(bool show)
   free(unit_array);
 
   setUpdatesEnabled(false);
-  hide();
   i = unittype_list.count();
   for (j = 0; j < i; j++) {
     ui = unittype_list[j];
