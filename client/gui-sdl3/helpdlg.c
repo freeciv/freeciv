@@ -45,7 +45,7 @@
 
 #include "helpdlg.h"
 
-static struct advanced_dialog *help_dlg = NULL;
+static struct advanced_dialog *help_dlg = nullptr;
 
 struct techs_buttons {
   struct widget *targets[6], *sub_targets[6];
@@ -200,17 +200,17 @@ void popup_impr_info(Impr_type_id impr)
   SDL_Color bg_color = {255, 255, 255, 128};
   struct widget *pwindow;
   struct units_buttons *store;
-  struct widget *close_button = NULL;
-  struct widget *list_toggle_button = NULL;
-  struct widget *improvement_button = NULL;
-  struct widget *impr_name_label = NULL;
-  struct widget *cost_label = NULL;
-  struct widget *upkeep_label = NULL;
-  struct widget *requirement_label = NULL;
-  struct widget *requirement_label2 = NULL;
-  struct widget *obsolete_by_label = NULL;
-  struct widget *obsolete_by_label2 = NULL;
-  struct widget *help_text_label = NULL;
+  struct widget *close_button = nullptr;
+  struct widget *list_toggle_button = nullptr;
+  struct widget *improvement_button = nullptr;
+  struct widget *impr_name_label = nullptr;
+  struct widget *cost_label = nullptr;
+  struct widget *upkeep_label = nullptr;
+  struct widget *requirement_label = nullptr;
+  struct widget *requirement_label2 = nullptr;
+  struct widget *obsolete_by_label = nullptr;
+  struct widget *obsolete_by_label2 = nullptr;
+  struct widget *help_text_label = nullptr;
   struct widget *dock;
   utf8_str *title;
   utf8_str *pstr;
@@ -221,7 +221,7 @@ void popup_impr_info(Impr_type_id impr)
   struct impr_type *pimpr_type;
   char buffer[64000];
   SDL_Rect area;
-  struct advance *obsTech = NULL;
+  struct advance *obsTech = nullptr;
 
   if (current_help_dlg != HELP_IMPROVEMENT) {
     popdown_help_dialog();
@@ -243,9 +243,9 @@ void popup_impr_info(Impr_type_id impr)
                                         FONTO_ATTENTION);
     title->style |= TTF_STYLE_BOLD;
 
-    pwindow = create_window_skeleton(NULL, title, WF_FREE_DATA);
+    pwindow = create_window_skeleton(nullptr, title, WF_FREE_DATA);
     pwindow->action = help_dlg_window_callback;
-    set_wstate(pwindow , FC_WS_NORMAL);
+    set_wstate(pwindow, FC_WS_NORMAL);
     pwindow->data.ptr = (void *)store;
     add_to_gui_list(ID_WINDOW, pwindow);
 
@@ -271,12 +271,12 @@ void popup_impr_info(Impr_type_id impr)
     /* ------------------ */
     dock = close_button;
 
-    pstr = create_utf8_str_fonto(NULL, 0, FONTO_DEFAULT);
+    pstr = create_utf8_str_fonto(nullptr, 0, FONTO_DEFAULT);
     pstr->style |= (TTF_STYLE_BOLD | SF_CENTER);
 
     /* Background template for entries in scroll list */
     background_tmpl = create_surf(adj_size(135), adj_size(40));
-    SDL_FillSurfaceRect(background_tmpl, NULL,
+    SDL_FillSurfaceRect(background_tmpl, nullptr,
                         map_rgba(background_tmpl->format, bg_color));
 
     create_frame(background_tmpl,
@@ -294,7 +294,7 @@ void popup_impr_info(Impr_type_id impr)
       impr_name = create_text_surf_smaller_than_w(pstr, adj_size(100 - 4));
       dst.x = adj_size(40) + (background->w - impr_name->w - adj_size(40)) / 2;
       dst.y = (background->h - impr_name->h) / 2;
-      alphablit(impr_name, NULL, background, &dst, 255);
+      alphablit(impr_name, nullptr, background, &dst, 255);
       FREESURFACE(impr_name);
 
       /* Blit improvement icon */
@@ -302,7 +302,7 @@ void popup_impr_info(Impr_type_id impr)
                                 adj_size(36), adj_size(36), 1, TRUE, TRUE);
       dst.x = adj_size(5);
       dst.y = (background->h - icon->h) / 2;
-      alphablit(icon, NULL, background, &dst, 255);
+      alphablit(icon, nullptr, background, &dst, 255);
       FREESURFACE(icon);
 
       improvement_button = create_icon2(background, pwindow->dst,
@@ -373,7 +373,7 @@ void popup_impr_info(Impr_type_id impr)
     = create_iconlabel_from_chars_fonto(resize_surface_box(surf, adj_size(64),
                                                            adj_size(48), 1, TRUE, TRUE),
                                         pwindow->dst,
-                                        city_improvement_name_translation(NULL, pimpr_type),
+                                        city_improvement_name_translation(nullptr, pimpr_type),
                                         FONTO_MAX, WF_FREE_THEME);
 
   impr_name_label->id = ID_LABEL;
@@ -383,7 +383,7 @@ void popup_impr_info(Impr_type_id impr)
   if (!is_convert_improvement(pimpr_type)) {
     sprintf(buffer, "%s %d", _("Base Cost:"),
             impr_base_build_shield_cost(pimpr_type));
-    cost_label = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+    cost_label = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                    buffer,
                                                    FONTO_ATTENTION, 0);
     cost_label->id = ID_LABEL;
@@ -392,7 +392,7 @@ void popup_impr_info(Impr_type_id impr)
 
     if (!is_wonder(pimpr_type)) {
       sprintf(buffer, "%s %d", _("Upkeep:"), pimpr_type->upkeep);
-      upkeep_label = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+      upkeep_label = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                        buffer,
                                                        FONTO_ATTENTION, 0);
       upkeep_label->id = ID_LABEL;
@@ -402,21 +402,21 @@ void popup_impr_info(Impr_type_id impr)
   }
 
   /* Requirement */
-  requirement_label = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+  requirement_label = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                         _("Requirement:"),
                                                         FONTO_ATTENTION, 0);
   requirement_label->id = ID_LABEL;
   widget_add_as_prev(requirement_label, dock);
   dock = requirement_label;
 
-  /* FIXME: this should show ranges, negated reqs, and all the reqs.
+  /* FIXME: This should show ranges, negated reqs, and all the reqs.
    * Currently it's limited to 1 req. */
   requirement_vector_iterate(&pimpr_type->reqs, preq) {
     if (!preq->present) {
       continue;
     }
     requirement_label2
-      = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+      = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                              universal_name_translation(&preq->source, buffer, sizeof(buffer)),
                                           FONTO_ATTENTION,
                                           WF_RESTORE_BACKGROUND);
@@ -431,8 +431,8 @@ void popup_impr_info(Impr_type_id impr)
     break;
   } requirement_vector_iterate_end;
 
-  if (requirement_label2 == NULL) {
-    requirement_label2 = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+  if (requirement_label2 == nullptr) {
+    requirement_label2 = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                            Q_("?req:None"),
                                                            FONTO_ATTENTION, 0);
     requirement_label2->id = ID_LABEL;
@@ -443,7 +443,7 @@ void popup_impr_info(Impr_type_id impr)
   store->requirement_button = requirement_label2;
 
   /* Obsolete by */
-  obsolete_by_label = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+  obsolete_by_label = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                         _("Obsolete by:"),
                                                         FONTO_ATTENTION, 0);
   obsolete_by_label->id = ID_LABEL;
@@ -457,14 +457,14 @@ void popup_impr_info(Impr_type_id impr)
     }
   } requirement_vector_iterate_end;
 
-  if (obsTech == NULL) {
-    obsolete_by_label2 = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+  if (obsTech == nullptr) {
+    obsolete_by_label2 = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                            _("Never"),
                                                            FONTO_ATTENTION, 0);
     obsolete_by_label2->id = ID_LABEL;
   } else {
     obsolete_by_label2
-      = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+      = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                           advance_name_translation(obsTech),
                                           FONTO_ATTENTION,
                                           WF_RESTORE_BACKGROUND);
@@ -482,13 +482,13 @@ void popup_impr_info(Impr_type_id impr)
   start_x = (area.x + 1 + scrollbar_width + help_dlg->end_active_widget_list->size.w + adj_size(20));
 
   buffer[0] = '\0';
-  helptext_building(buffer, sizeof(buffer), client.conn.playing, NULL,
+  helptext_building(buffer, sizeof(buffer), client.conn.playing, nullptr,
                     pimpr_type);
   if (buffer[0] != '\0') {
     utf8_str *bstr = create_utf8_from_char_fonto(buffer, FONTO_ATTENTION);
 
     convert_utf8_str_to_const_surface_width(bstr, adj_size(640) - start_x - adj_size(20));
-    help_text_label = create_iconlabel(NULL, pwindow->dst, bstr, 0);
+    help_text_label = create_iconlabel(nullptr, pwindow->dst, bstr, 0);
     help_text_label->id = ID_LABEL;
     widget_add_as_prev(help_text_label, dock);
     text = TRUE;
@@ -499,7 +499,7 @@ void popup_impr_info(Impr_type_id impr)
   /* --------------------------------------------------------- */
   if (created) {
     surf = theme_get_background(active_theme, BACKGROUND_HELPDLG);
-    if (resize_window(pwindow, surf, NULL, adj_size(640), adj_size(480))) {
+    if (resize_window(pwindow, surf, nullptr, adj_size(640), adj_size(480))) {
       FREESURFACE(surf);
     }
 
@@ -629,16 +629,16 @@ void popup_unit_info(Unit_type_id type_id)
   SDL_Color bg_color = {255, 255, 255, 128};
   struct widget *pwindow;
   struct units_buttons *store;
-  struct widget *close_button = NULL;
-  struct widget *list_toggle_button = NULL;
-  struct widget *unit_button = NULL;
-  struct widget *unit_name_label = NULL;
-  struct widget *unit_info_label = NULL;
-  struct widget *requirement_label = NULL;
-  struct widget *requirement_label2 = NULL;
-  struct widget *obsolete_by_label = NULL;
-  struct widget *obsolete_by_label2 = NULL;
-  struct widget *help_text_label = NULL;
+  struct widget *close_button = nullptr;
+  struct widget *list_toggle_button = nullptr;
+  struct widget *unit_button = nullptr;
+  struct widget *unit_name_label = nullptr;
+  struct widget *unit_info_label = nullptr;
+  struct widget *requirement_label = nullptr;
+  struct widget *requirement_label2 = nullptr;
+  struct widget *obsolete_by_label = nullptr;
+  struct widget *obsolete_by_label2 = nullptr;
+  struct widget *help_text_label = nullptr;
   struct widget *dock;
   utf8_str *title;
   utf8_str *pstr;
@@ -671,9 +671,9 @@ void popup_unit_info(Unit_type_id type_id)
     title = create_utf8_from_char_fonto(_("Help : Units"), FONTO_ATTENTION);
     title->style |= TTF_STYLE_BOLD;
 
-    pwindow = create_window_skeleton(NULL, title, WF_FREE_DATA);
+    pwindow = create_window_skeleton(nullptr, title, WF_FREE_DATA);
     pwindow->action = help_dlg_window_callback;
-    set_wstate(pwindow , FC_WS_NORMAL);
+    set_wstate(pwindow, FC_WS_NORMAL);
     pwindow->data.ptr = (void *)store;
     add_to_gui_list(ID_WINDOW, pwindow);
 
@@ -701,12 +701,12 @@ void popup_unit_info(Unit_type_id type_id)
 
     /* --- Create scrollable unit list on the left side ---*/
 
-    pstr = create_utf8_str_fonto(NULL, 0, FONTO_DEFAULT);
+    pstr = create_utf8_str_fonto(nullptr, 0, FONTO_DEFAULT);
     pstr->style |= (TTF_STYLE_BOLD | SF_CENTER);
 
     /* Background template for entries in scroll list */
     background_tmpl = create_surf(adj_size(135), adj_size(40));
-    SDL_FillSurfaceRect(background_tmpl, NULL,
+    SDL_FillSurfaceRect(background_tmpl, nullptr,
                         map_rgba(background_tmpl->format, bg_color));
 
     create_frame(background_tmpl,
@@ -724,7 +724,7 @@ void popup_unit_info(Unit_type_id type_id)
       unit_name = create_text_surf_smaller_than_w(pstr, adj_size(100 - 4));
       dst.x = adj_size(35) + (background->w - unit_name->w - adj_size(35)) / 2;
       dst.y = (background->h - unit_name->h) / 2;
-      alphablit(unit_name, NULL, background, &dst, 255);
+      alphablit(unit_name, nullptr, background, &dst, 255);
       FREESURFACE(unit_name);
 
       /* Blit unit icon */
@@ -732,7 +732,7 @@ void popup_unit_info(Unit_type_id type_id)
                                 adj_size(36), adj_size(36), 1, TRUE, TRUE);
       dst.x = (adj_size(35) - icon->w) / 2;
       dst.y = (background->h - icon->h) / 2;
-      alphablit(icon, NULL, background, &dst, 255);
+      alphablit(icon, nullptr, background, &dst, 255);
       FREESURFACE(icon);
 
       unit_button = create_icon2(background, pwindow->dst,
@@ -851,7 +851,7 @@ void popup_unit_info(Unit_type_id type_id)
               _("Firepower:"), punittype->firepower,
               _("Hitpoints:"), punittype->hp);
 
-    unit_info_label = create_iconlabel_from_chars_fonto(NULL, pwindow->dst, buf,
+    unit_info_label = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst, buf,
                                                         FONTO_ATTENTION, 0);
     unit_info_label->id = ID_LABEL;
     widget_add_as_prev(unit_info_label, dock);
@@ -859,7 +859,7 @@ void popup_unit_info(Unit_type_id type_id)
   }
 
   /* Requirement */
-  requirement_label = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+  requirement_label = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                         _("Requirement:"),
                                                         FONTO_ATTENTION, 0);
   requirement_label->id = ID_LABEL;
@@ -869,7 +869,7 @@ void popup_unit_info(Unit_type_id type_id)
   req = utype_primary_tech_req(punittype);
 
   if (advance_number(req) == A_NONE) {
-    requirement_label2 = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+    requirement_label2 = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                            Q_("?tech:None"),
                                                            FONTO_ATTENTION, 0);
     requirement_label2->id = ID_LABEL;
@@ -877,7 +877,7 @@ void popup_unit_info(Unit_type_id type_id)
     Tech_type_id req_id = advance_number(req);
 
     requirement_label2
-      = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+      = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                           advance_name_translation(req),
                                           FONTO_ATTENTION,
                                           WF_RESTORE_BACKGROUND);
@@ -891,7 +891,7 @@ void popup_unit_info(Unit_type_id type_id)
   store->requirement_button = requirement_label2;
 
   /* Obsolete by */
-  obsolete_by_label = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+  obsolete_by_label = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                         _("Obsolete by:"),
                                                         FONTO_ATTENTION, 0);
   obsolete_by_label->id = ID_LABEL;
@@ -899,7 +899,7 @@ void popup_unit_info(Unit_type_id type_id)
   dock = obsolete_by_label;
 
   if (punittype->obsoleted_by == U_NOT_OBSOLETED) {
-    obsolete_by_label2 = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+    obsolete_by_label2 = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                                            Q_("?utype:None"),
                                                            FONTO_ATTENTION, 0);
     obsolete_by_label2->id = ID_LABEL;
@@ -908,7 +908,7 @@ void popup_unit_info(Unit_type_id type_id)
     struct advance *obs_req = utype_primary_tech_req(utype);
 
     obsolete_by_label2
-      = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+      = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                                           utype_name_translation(utype),
                                           FONTO_ATTENTION,
                                           WF_RESTORE_BACKGROUND);
@@ -932,7 +932,7 @@ void popup_unit_info(Unit_type_id type_id)
     utf8_str *ustr = create_utf8_from_char_fonto(buffer, FONTO_ATTENTION);
 
     convert_utf8_str_to_const_surface_width(ustr, adj_size(640) - start_x - adj_size(20));
-    help_text_label = create_iconlabel(NULL, pwindow->dst, ustr, 0);
+    help_text_label = create_iconlabel(nullptr, pwindow->dst, ustr, 0);
     help_text_label->id = ID_LABEL;
     widget_add_as_prev(help_text_label, dock);
     text = TRUE;
@@ -944,7 +944,7 @@ void popup_unit_info(Unit_type_id type_id)
   if (created) {
 
     surf = theme_get_background(active_theme, BACKGROUND_HELPDLG);
-    if (resize_window(pwindow, surf, NULL, adj_size(640), adj_size(480))) {
+    if (resize_window(pwindow, surf, nullptr, adj_size(640), adj_size(480))) {
       FREESURFACE(surf);
     }
 
@@ -1059,7 +1059,7 @@ static void redraw_tech_info_dlg(void)
   SDL_Color bg_color = {255, 255, 255, 64};
   struct widget *pwindow = help_dlg->end_widget_list;
   struct techs_buttons *store = (struct techs_buttons *)pwindow->data.ptr;
-  SDL_Surface *text0, *text1 = NULL;
+  SDL_Surface *text0, *text1 = nullptr;
   utf8_str *pstr;
   SDL_Rect dst;
 
@@ -1089,7 +1089,7 @@ static void redraw_tech_info_dlg(void)
               + store->dock->prev->prev->size.h + adj_size(10);
   }
 
-  alphablit(text0, NULL, pwindow->dst->surface, &dst, 255);
+  alphablit(text0, nullptr, pwindow->dst->surface, &dst, 255);
   FREESURFACE(text0);
 
   if (store->sub_targets[0]) {
@@ -1107,11 +1107,11 @@ static void redraw_tech_info_dlg(void)
       dst.x = store->sub_targets[i]->size.x - text0->w;
       dst.y = store->sub_targets[i]->size.y;
 
-      alphablit(text0, NULL, pwindow->dst->surface, &dst, 255);
+      alphablit(text0, nullptr, pwindow->dst->surface, &dst, 255);
       dst.x = store->sub_targets[i]->size.x + store->sub_targets[i]->size.w;
       dst.y = store->sub_targets[i]->size.y;
 
-      alphablit(text1, NULL, pwindow->dst->surface, &dst, 255);
+      alphablit(text1, nullptr, pwindow->dst->surface, &dst, 255);
       i++;
     }
 
@@ -1169,7 +1169,7 @@ static struct widget *create_tech_info(Tech_type_id tech, int width,
         && (advance_required(aidx, AR_ONE) == tech
             || advance_required(aidx, AR_TWO) == tech)) {
       pwidget
-        = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+        = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
                  advance_name_translation(advance_by_number(aidx)),
                                             FONTO_ATTENTION,
                                             WF_RESTORE_BACKGROUND);
@@ -1184,7 +1184,7 @@ static struct widget *create_tech_info(Tech_type_id tech, int width,
     }
   } advance_index_iterate_end;
   if (targets_count < 6) {
-    store->targets[targets_count] = NULL;
+    store->targets[targets_count] = nullptr;
   }
 
   sub_targets_count = 0;
@@ -1203,7 +1203,7 @@ static struct widget *create_tech_info(Tech_type_id tech, int width,
         continue;
       }
       pwidget
-        = create_iconlabel_from_chars_fonto(NULL, pwindow->dst,
+        = create_iconlabel_from_chars_fonto(nullptr, pwindow->dst,
               advance_name_translation(advance_by_number(sub_tech)),
                                             FONTO_ATTENTION,
                                             WF_RESTORE_BACKGROUND);
@@ -1217,7 +1217,7 @@ static struct widget *create_tech_info(Tech_type_id tech, int width,
     }
   }
   if (sub_targets_count < 6) {
-    store->sub_targets[sub_targets_count] = NULL;
+    store->sub_targets[sub_targets_count] = nullptr;
   }
 
   /* Fill array with iprvm. icons */
@@ -1304,7 +1304,7 @@ static struct widget *create_tech_info(Tech_type_id tech, int width,
     utf8_str *pstr = create_utf8_from_char_fonto(buffer, FONTO_ATTENTION);
 
     convert_utf8_str_to_const_surface_width(pstr, adj_size(640) - start_x - adj_size(20));
-    pwidget = create_iconlabel(NULL, pwindow->dst, pstr, 0);
+    pwidget = create_iconlabel(nullptr, pwindow->dst, pstr, 0);
     pwidget->id = ID_LABEL;
     widget_add_as_prev(pwidget, dock);
     flags_count = 1;
@@ -1353,7 +1353,7 @@ static struct widget *create_tech_info(Tech_type_id tech, int width,
 
     start_y += adj_size(10);
   }
-  pwidget = NULL;
+  pwidget = nullptr;
 
   if (gov_count) {
     pwidget = budynki->prev;
@@ -1447,7 +1447,7 @@ static void redraw_tech_tree_dlg(void)
 
     /* Find sub req's */
     if (i) {
-      sub0 = NULL;
+      sub0 = nullptr;
       for (j = count - 1; j >= 0; j--) {
         if (MAX_ID - store->sub_req[j]->id == advance_required(tech, AR_ONE)) {
           sub0 = store->sub_req[j];
@@ -1455,7 +1455,7 @@ static void redraw_tech_tree_dlg(void)
         }
       }
 
-      sub1 = NULL;
+      sub1 = nullptr;
       for (j = count - 1; j >= 0; j--) {
         if (MAX_ID - store->sub_req[j]->id == advance_required(tech, AR_TWO)) {
           sub1 = store->sub_req[j];
@@ -1463,7 +1463,7 @@ static void redraw_tech_tree_dlg(void)
         }
       }
     } else {
-      sub0 = NULL;
+      sub0 = nullptr;
       for (j = 0; j < 4 && store->sub_req[j]; j++) {
         if (MAX_ID - store->sub_req[j]->id == advance_required(tech, AR_ONE)) {
           sub0 = store->sub_req[j];
@@ -1471,7 +1471,7 @@ static void redraw_tech_tree_dlg(void)
         }
       }
 
-      sub1 = NULL;
+      sub1 = nullptr;
       for (j = 0; j < 4 && store->sub_req[j]; j++) {
         if (MAX_ID - store->sub_req[j]->id == advance_required(tech, AR_TWO)) {
           sub1 = store->sub_req[j];
@@ -1562,7 +1562,7 @@ static void redraw_tech_tree_dlg(void)
     if (advance_required(tech, AR_ONE) == MAX_ID - ptech->id) {
       sub0 = ptech;
     } else {
-      sub0 = NULL;
+      sub0 = nullptr;
       for (j = 0; j < 6 && store->sub_targets[j]; j++) {
         if (MAX_ID - store->sub_targets[j]->id == advance_required(tech, AR_ONE)) {
           sub0 = store->sub_targets[j];
@@ -1574,7 +1574,7 @@ static void redraw_tech_tree_dlg(void)
     if (advance_required(tech, AR_TWO) == MAX_ID - ptech->id) {
       sub1 = ptech;
     } else {
-      sub1 = NULL;
+      sub1 = nullptr;
       for (j = 0; j < 6 && store->sub_targets[j]; j++) {
         if (MAX_ID - store->sub_targets[j]->id == advance_required(tech, AR_TWO)) {
           sub1 = store->sub_targets[j];
@@ -1680,7 +1680,7 @@ static struct widget *create_tech_tree(Tech_type_id tech, int width,
   SDL_Surface *surf;
   struct widget *dock = store->dock;
 
-  pstr = create_utf8_str_fonto(NULL, 0, FONTO_DEFAULT);
+  pstr = create_utf8_str_fonto(nullptr, 0, FONTO_DEFAULT);
   pstr->style |= (TTF_STYLE_BOLD | SF_CENTER);
 
   copy_chars_to_utf8_str(pstr, advance_name_translation(advance_by_number(tech)));
@@ -1700,7 +1700,7 @@ static struct widget *create_tech_tree(Tech_type_id tech, int width,
     Tech_type_id ar = advance_required(tech, i);
     struct advance *vap = valid_advance_by_number(ar);
 
-    if (NULL != vap && A_NONE != ar) {
+    if (vap != nullptr && A_NONE != ar) {
       copy_chars_to_utf8_str(pstr, advance_name_translation(vap));
       surf = create_select_tech_icon(pstr, ar, TIM_SMALL_MODE);
       pwidget = create_icon2(surf, pwindow->dst,
@@ -1725,7 +1725,7 @@ static struct widget *create_tech_tree(Tech_type_id tech, int width,
         Tech_type_id ar = advance_required(sub_tech, i);
         struct advance *vap = valid_advance_by_number(ar);
 
-        if (NULL != vap && A_NONE != ar) {
+        if (vap != nullptr && A_NONE != ar) {
           copy_chars_to_utf8_str(pstr, advance_name_translation(vap));
           surf = create_select_tech_icon(pstr, ar, TIM_SMALL_MODE);
           pwidget = create_icon2(surf, pwindow->dst,
@@ -1742,7 +1742,7 @@ static struct widget *create_tech_tree(Tech_type_id tech, int width,
   }
 
   if (sub_req_count < 4) {
-    store->sub_req[sub_req_count] = NULL;
+    store->sub_req[sub_req_count] = nullptr;
   }
 
   targets_count = 0;
@@ -1764,7 +1764,7 @@ static struct widget *create_tech_tree(Tech_type_id tech, int width,
     }
   } advance_index_iterate_end;
   if (targets_count < 6) {
-    store->targets[targets_count] = NULL;
+    store->targets[targets_count] = nullptr;
   }
 
   sub_targets_count = 0;
@@ -1796,7 +1796,7 @@ static struct widget *create_tech_tree(Tech_type_id tech, int width,
     }
   }
   if (sub_targets_count < 6) {
-    store->sub_targets[sub_targets_count] = NULL;
+    store->sub_targets[sub_targets_count] = nullptr;
   }
 
   FREEUTF8STR(pstr);
@@ -1932,9 +1932,9 @@ void popup_tech_info(Tech_type_id tech)
 {
   struct widget *pwindow;
   struct techs_buttons *store;
-  struct widget *close_button = NULL;
-  struct widget *advance_label = NULL;
-  struct widget *list_toggle_button = NULL;
+  struct widget *close_button = nullptr;
+  struct widget *advance_label = nullptr;
+  struct widget *list_toggle_button = nullptr;
   struct widget *dock;
   utf8_str *title;
   utf8_str *pstr;
@@ -1965,7 +1965,7 @@ void popup_tech_info(Tech_type_id tech)
                                         FONTO_ATTENTION);
     title->style |= TTF_STYLE_BOLD;
 
-    pwindow = create_window_skeleton(NULL, title, WF_FREE_DATA);
+    pwindow = create_window_skeleton(nullptr, title, WF_FREE_DATA);
     pwindow->data.ptr = (void *)store;
     pwindow->action = help_dlg_window_callback;
     set_wstate(pwindow, FC_WS_NORMAL);
@@ -1992,7 +1992,7 @@ void popup_tech_info(Tech_type_id tech)
     dock = close_button;
 
     /* --- Create scrollable advance list on the left side ---*/
-    pstr = create_utf8_str_fonto(NULL, 0, FONTO_DEFAULT);
+    pstr = create_utf8_str_fonto(nullptr, 0, FONTO_DEFAULT);
     pstr->style |= (TTF_STYLE_BOLD | SF_CENTER);
 
     tech_count = 0;
@@ -2074,7 +2074,7 @@ void popup_tech_info(Tech_type_id tech)
       int count = help_dlg->scroll->active;
 
       advance_label = help_dlg->active_widget_list;
-      while (advance_label->prev != NULL && --count > 0) {
+      while (advance_label->prev != nullptr && --count > 0) {
         advance_label = advance_label->prev;
       }
       show_group(advance_label, help_dlg->active_widget_list);
@@ -2086,7 +2086,7 @@ void popup_tech_info(Tech_type_id tech)
   if (created) {
 
     surf = theme_get_background(active_theme, BACKGROUND_HELPDLG);
-    if (resize_window(pwindow, surf, NULL, adj_size(640), adj_size(480))) {
+    if (resize_window(pwindow, surf, nullptr, adj_size(640), adj_size(480))) {
       FREESURFACE(surf);
     }
 
