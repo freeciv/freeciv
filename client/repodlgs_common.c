@@ -105,7 +105,7 @@ void get_economy_report_data(struct improvement_entry *entries,
 void get_economy_report_units_data(struct unit_entry *entries,
                                    int *num_entries_used, int *total_cost)
 {
-  int count, cost, partial_cost;
+  struct unit_entry by_type[U_LAST] = { 0 };
 
   *num_entries_used = 0;
   *total_cost = 0;
@@ -114,39 +114,35 @@ void get_economy_report_units_data(struct unit_entry *entries,
     return;
   }
 
+  /* Type-only estimates miss effects that require a home city. Collect
+   * the actual charges before deciding which types to display. */
+  city_list_iterate(client_player()->cities, pcity) {
+    unit_list_iterate(pcity->units_supported, punit) {
+      struct unit_entry *entry = &by_type[utype_index(unit_type_get(punit))];
+
+      entry->count++;
+      entry->cost = MAX(entry->cost, punit->upkeep[O_GOLD]);
+      entry->total_cost += punit->upkeep[O_GOLD];
+    } unit_list_iterate_end;
+  } city_list_iterate_end;
+
   unit_type_iterate(unittype) {
-    cost = utype_upkeep_cost(unittype, nullptr, client_player(), O_GOLD);
+    struct unit_entry *entry = &by_type[utype_index(unittype)];
 
-    if (cost == 0) {
-      /* Short-circuit all of the following checks. */
+    if (entry->count == 0) {
       continue;
     }
 
-    count = 0;
-    partial_cost = 0;
-
-    city_list_iterate(client.conn.playing->cities, pcity) {
-      unit_list_iterate(pcity->units_supported, punit) {
-        if (unit_type_get(punit) == unittype) {
-          count++;
-          partial_cost += punit->upkeep[O_GOLD];
-        }
-
-      } unit_list_iterate_end;
-    } city_list_iterate_end;
-
-    if (count == 0) {
-      continue;
+    /* Keep the normal price visible even with free unit support. */
+    if (entry->cost == 0) {
+      entry->cost = utype_upkeep_cost(unittype, nullptr, client_player(),
+                                      O_GOLD);
     }
-
-    (*total_cost) += partial_cost;
-
-    entries[*num_entries_used].type = unittype;
-    entries[*num_entries_used].count = count;
-    entries[*num_entries_used].cost = cost;
-    entries[*num_entries_used].total_cost = partial_cost;
-    (*num_entries_used)++;
-
+    if (entry->cost > 0) {
+      entry->type = unittype;
+      *total_cost += entry->total_cost;
+      entries[(*num_entries_used)++] = *entry;
+    }
   } unit_type_iterate_end;
 }
 
