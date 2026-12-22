@@ -892,7 +892,7 @@ static void real_activeunits_report_dialog_update(struct units_entry *units,
 **************************************************************************/
 void real_units_report_dialog_update(void *unused)
 {
-  if (units_dlg) {
+  if (units_dlg && client_has_player()) {
     struct units_entry units[U_LAST];
     struct units_entry units_total;
     struct widget *pwidget, *pbuf;
@@ -1089,7 +1089,7 @@ void units_report_dialog_popup(bool make_modal)
   struct units_entry units[U_LAST];
   struct units_entry units_total;
 
-  if (units_dlg) {
+  if (units_dlg || !client_has_player()) {
     return;
   }
 
