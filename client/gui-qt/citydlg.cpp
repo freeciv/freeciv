@@ -2202,7 +2202,6 @@ void city_dialog::update_disabled()
       || city_owner(dlgcity) != pplayer) {
     prev_city_but->setDisabled(true);
     next_city_but->setDisabled(true);
-    buy_button->setDisabled(true);
     cma_enable_but->setDisabled(true);
     production_combo_p->setDisabled(true);
     current_units->setDisabled(true);
@@ -2211,7 +2210,6 @@ void city_dialog::update_disabled()
   } else {
     prev_city_but->setEnabled(true);
     next_city_but->setEnabled(true);
-    buy_button->setEnabled(true);
     cma_enable_but->setEnabled(true);
     production_combo_p->setEnabled(true);
     current_units->setEnabled(true);
@@ -2889,7 +2887,7 @@ void city_dialog::update_buy_button()
     str = QString(PL_("Buy (%1 gold)", "Buy (%1 gold)",
                       value)).arg(QString::number(value));
 
-    if (pplayer->economic.gold >= value && value != 0) {
+    if (city_can_buy(dlgcity) && pplayer->economic.gold >= value) {
       buy_button->setEnabled(true);
     }
   } else {
