@@ -1138,7 +1138,7 @@ bool is_city_report_open(void)
 **************************************************************************/
 void city_report_dialog_popup(bool make_modal)
 {
-  if (!city_rep) {
+  if (!city_rep && client_has_player()) {
     real_info_city_report_dialog_update();
   }
 }
@@ -1148,7 +1148,7 @@ void city_report_dialog_popup(bool make_modal)
 **************************************************************************/
 void real_city_report_dialog_update(void *unused)
 {
-  if (city_rep) {
+  if (city_rep && client_has_player()) {
     struct widget *pwidget;
     int count;
 
@@ -1194,7 +1194,7 @@ void real_city_report_dialog_update(void *unused)
 **************************************************************************/
 void real_city_report_update_city(struct city *pcity)
 {
-  if (city_rep && pcity) {
+  if (city_rep && pcity && client_has_player()) {
     struct widget *buf = city_rep->end_active_widget_list;
 
     while (pcity->id != MAX_ID - buf->id
