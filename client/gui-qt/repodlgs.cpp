@@ -275,6 +275,11 @@ void unittype_item::wheelEvent(QWheelEvent *event)
 {
   int unit_count = 0;
 
+  if (!client_has_player()) {
+    event->ignore();
+    return;
+  }
+
   unit_list_iterate(client_player()->units, punit) {
     if (punit->utype != utype) {
       continue;
