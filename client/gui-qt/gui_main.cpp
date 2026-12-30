@@ -173,6 +173,8 @@ int qtg_ui_main(int argc, char *argv[])
     QIcon app_icon;
     int tsret;
 
+    QGuiApplication::setDesktopFileName("org.freeciv.qt");
+
     tsret = default_tileset_select();
     if (tsret != EXIT_SUCCESS) {
       return tsret;
