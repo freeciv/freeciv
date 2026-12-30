@@ -135,6 +135,9 @@ void dai_calc_data(const struct player *pplayer, int *trade, int *expenses,
 
     if (expenses != nullptr) {
       *expenses += pcity->usage[O_GOLD];
+      if (game.info.gold_upkeep_style == GOLD_UPKEEP_NATION) {
+        *expenses += city_total_impr_gold_upkeep(pcity);
+      }
     }
 
     if (income != nullptr) {
@@ -143,16 +146,11 @@ void dai_calc_data(const struct player *pplayer, int *trade, int *expenses,
     }
   } city_list_iterate_end;
 
-  switch (game.info.gold_upkeep_style) {
-  case GOLD_UPKEEP_CITY:
-    break;
-  case GOLD_UPKEEP_MIXED:
-  case GOLD_UPKEEP_NATION:
+  if (expenses != nullptr && game.info.gold_upkeep_style != GOLD_UPKEEP_CITY) {
     /* Account for units with gold upkeep paid for by the nation. */
     unit_list_iterate(pplayer->units, punit) {
       *expenses += punit->upkeep[O_GOLD];
     } unit_list_iterate_end;
-    break;
   }
 }
 
